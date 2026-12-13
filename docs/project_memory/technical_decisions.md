@@ -52,6 +52,10 @@
 | NASA POWER (processed) | CSV, NetCDF | data/processed/nasa_power/ |
 | NBSS&LUP soil (raw) | Shapefile, GeoPackage, GeoParquet | data/raw/nbss_lup/ |
 | NBSS&LUP soil (processed) | GeoPackage, CSV, NetCDF | data/processed/nbss_lup/ |
+| Bhuvan LULC (raw) | GeoTIFF via WMS | data/raw/bhuvan/ |
+| Bhuvan LULC (processed) | NetCDF, GeoTIFF | data/processed/bhuvan/ |
+| SRTM DEM (raw) | GeoTIFF via EarthExplorer | data/raw/srtm/ |
+| SRTM DEM (processed) | NetCDF, GeoTIFF | data/processed/srtm/ |
 | Configuration | YAML | configs/ |
 | Environment variables | .env | (not committed) |
 
@@ -62,6 +66,8 @@
 - IMD data: EPSG:4326 (0.25° grid)
 - NASA POWER data: EPSG:4326 (0.5° × 0.625° grid)
 - NBSS&LUP soil data: EPSG:4326 (1:250K GeoParquet dataset)
+- Bhuvan LULC data: EPSG:4326 (WMS GetMap CRS)
+- SRTM DEM data: EPSG:4326 (WGS84 horizontal datum)
 
 ## Soil-Specific Decisions
 
@@ -70,7 +76,21 @@
 3. **Source values preserved** — Soil classifications are never modified or interpolated.
 4. **Runoff/recharge class mapping** — Simplified classification based on texture/depth/drainage; documented as classification only, not measured rates.
 
-## Ontology Namespaces (Planned — not implemented)
+## Bhuvan NRSC-Specific Decisions
+
+1. **WMS API access** — Bhuvan LULC accessed via WMS GetMap at https://bhuvan-vec2.nrsc.gov.in/bhuvan/wms. Registration required per NGP 2022. Direct automated download not implemented.
+2. **Classification preservation** — LULC class codes (1-16, 99) preserved as integers from Bhuvan legend. NOT modified or interpolated.
+3. **No infiltration from LULC** — Bhuvan LULC provides land cover classification only, not infiltration rates or terrain properties.
+
+## SRTM DEM-Specific Decisions
+
+1. **USGS EarthExplorer/M2M API** — SRTM DEM accessed via EarthExplorer with ERS registration. M2M API documented at https://m2m.cr.usgs.gov/. Direct automated download not implemented without credentials.
+2. **Measured vs. derived** — Elevation is directly measured (meters above EGM96). Slope, aspect, flow direction, flow accumulation are DERIVED using finite difference and D8 algorithms.
+3. **Slope derivation** — Finite difference (Horn's method), output in degrees or percent.
+4. **Aspect derivation** — Finite difference, degrees from north (0=N, 90=E, 180=S, 270=W), flat areas = -1.
+5. **Flow direction** — D8 algorithm (steepest downslope neighbor), standard ESRI codes (1,2,4,8,16,32,64,128).
+6. **Flow accumulation** — D8 upstream cell counting (iterative approach).
+7. **Vertical datum** — EGM96; Horizontal datum — WGS84 (EPSG:4326).
 - SWEET — water cycles & climate terminology
 - GeoSPARQL — spatial reasoning
 - SSN/SOSA — sensor data
@@ -106,3 +126,5 @@ All 8 AI techniques listed in model_config.yaml are marked "unresolved":
 8. **geopandas 1.2.1** — Vector geospatial data ingestion for NBSS&LUP shapefile/GeoPackage/GeoParquet files
 9. **No NBSS&LUP automated API** — Direct download not implemented; manual download from Bhoomi Geoportal or formal request to ICAR/NBSS&LUP required
 10. **Infiltration not directly available** — NBSS&LUP soil map provides classification attributes only; infiltration estimation requires pedotransfer functions with authoritative references
+11. **Bhuvan WMS API** — LULC data accessed via WMS GetMap; registration required per NGP 2022; classification codes preserved from source legend
+12. **SRTM USGS M2M API** — DEM data accessed via EarthExplorer with ERS registration; elevation measured in meters (EGM96); terrain variables derived, not measured

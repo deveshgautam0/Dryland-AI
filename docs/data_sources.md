@@ -99,18 +99,28 @@ This document investigates each of the six original data sources identified in t
 |-------|-------|
 | Original PDF reference | Page 1, Section 2.1 — "Land Use & Vegetation | Bhuvan NRSC | GeoTIFF" |
 | Official provider | Bhuvan, National Remote Sensing Centre (NRSC), ISRO |
-| Data type | Land use and vegetation |
-| Available format | GeoTIFF (per proposal) |
-| Spatial resolution | Requires investigation |
-| Temporal resolution | Requires investigation |
+| Data type | Land use and vegetation classification |
+| Available format | GeoTIFF (via WMS), Shapefile (via ALanCRIT) |
+| Spatial resolution | 1:50,000 (25m), 1:250,000 (~250m), 1:10,000 (SIS-DP) |
+| Temporal resolution | Periodic (2005-06, 2011-12, 2015-16 for 50K; up to 2022-23 for 250K) |
 | Geographic coverage | India |
-| Access method | Requires investigation — Bhuvan portal (bhuvan.nrsc.gov.in) |
-| Authentication/registration | Requires investigation |
-| Licensing/usage restrictions | Requires investigation |
-| Download/API integration feasibility | Requires investigation |
-| Potential technical limitations | Bhuvan data access may require registration; bulk download mechanism unclear |
+| Access method | Bhuvan WMS GetMap (https://bhuvan-vec2.nrsc.gov.in/bhuvan/wms), ALanCRIT download portal, Bhuvan API |
+| Authentication/registration | Registration required per National Geospatial Policy 2022 |
+| Licensing/usage restrictions | Requires verification with NRSC/ISRO |
+| Download/API integration feasibility | WMS API publicly documented; download requires registration |
+| Potential technical limitations | WMS GetMap returns GeoTIFF with watermark; class codes require legend lookup; single WMS request = AOI, not full watershed |
 
-**Status:** Access method not verified. Must investigate Bhuvan NRSC portal data download and registration requirements.
+**Status:** PARTIALLY VERIFIED. Bhuvan WMS API documented at bhuvan-app1.nrsc.gov.in/api/. WMS endpoint: https://bhuvan-vec2.nrsc.gov.in/bhuvan/wms. LULC products at 50K/250K scales verified. ALanCRIT download portal: https://bhuvan-app1.nrsc.gov.in/2dresources/datadownload/. Registration required.
+
+**Critical distinction — Classification only:**
+- Bhuvan LULC provides LAND USE/LAND COVER CLASSIFICATION only
+- Classes: Built-up, Agriculture (Kharif/Rabi/Zaid), Plantation, Fallow, Forest types, Grazing, Barren/Wasteland, Snow/Glacier, Water bodies, No Data (99)
+- NOT infiltration rates, soil properties, or terrain elevation
+- Classification codes must be preserved as-is from the source legend
+
+**Implementation:** `src/data_acquisition/bhuvan_client.py` provides `BhuvanClient` with `download_lulc_geotiff()` (WMS GetMap), `get_lulc_legend()` (GetLegendGraphic), caching. Processing in `src/data_acquisition/bhuvan_processor.py` (classification preservation, missing value ID, hydrological grouping, spatial alignment, NetCDF/GeoTIFF output, metadata). Tests in `tests/test_bhuvan_client.py` and `tests/test_bhuvan_processor.py`. Notebook: `notebooks/04_bhuvan_srtm_exploration.ipynb`.
+
+**Access notes:** Data must be accessed via Bhuvan WMS API or downloaded from ALanCRIT portal. Registration required. No scraping of restricted websites or bypassing access controls. Place downloaded files in `data/raw/bhuvan/`.
 
 ---
 
@@ -121,17 +131,27 @@ This document investigates each of the six original data sources identified in t
 | Original PDF reference | Page 1, Section 2.1 — "Elevation & Slope | SRTM DEM | GeoTIFF" |
 | Official provider | NASA / USGS (Shuttle Radar Topography Mission) |
 | Data type | Elevation (DEM); slope derived from DEM |
-| Available format | GeoTIFF (per proposal); SRTM typically distributed as GeoTIFF or HGT |
-| Spatial resolution | Requires investigation (SRTM typically 30 m or 90 m depending on product) |
-| Temporal resolution | Static (single acquisition period) |
-| Geographic coverage | Global between 56°S and 60°N (includes India) |
-| Access method | USGS EarthExplorer, NASA Earthdata, or OpenTopography — requires investigation |
-| Authentication/registration | Requires investigation (Earthdata Login typically required) |
-| Licensing/usage restrictions | SRTM is publicly available; requires verification |
-| Download/API integration feasibility | Requires investigation |
-| Potential technical limitations | 30 m resolution may be coarse for fine-scale structure siting; void filling may be needed |
+| Available format | GeoTIFF (per proposal); also DTED, BIL |
+| Spatial resolution | 1 arc-second (~30m) US only; 3 arc-seconds (~90m) global |
+| Temporal resolution | Static (acquired 2000) |
+| Geographic coverage | Global between 60°N and 56°S (includes India) |
+| Access method | USGS EarthExplorer, M2M API (https://m2m.cr.usgs.gov/) |
+| Authentication/registration | USGS EROS Registration System (ERS) account required |
+| Licensing/usage restrictions | SRTM is publicly available; verify USGS terms of use |
+| Download/API integration feasibility | M2M API documented; requires ERS credentials |
+| Potential technical limitations | 3 arc-second (~90m) for global coverage outside US; some tiles may contain voids; elevation referenced to EGM96 geoid |
 
-**Status:** SRTM is publicly accessible via Earthdata/USGS but exact access mechanism, registration, and resolution product need verification.
+**Status:** PARTIALLY VERIFIED. USGS EarthExplorer and M2M API documented. SRTM 1 Arc-Second Global DOI: /10.5066/F7PR7TFT. Product specs: Geographic projection, WGS84 horizontal datum, EGM96 vertical datum, meters vertical units, 1-degree tiles.
+
+**Critical distinction — Measured vs. Derived:**
+- ELEVATION is directly measured by SRTM (meters above EGM96)
+- SLOPE and ASPECT are DERIVED from elevation using finite difference methods
+- FLOW DIRECTION and FLOW ACCUMULATION are DERIVED using D8 algorithm
+- These terrain derivatives are NOT direct SRTM measurements
+
+**Implementation:** `src/data_acquisition/srtm_client.py` provides `SRTMClient` with `ingest_file()` (GeoTIFF), CRS inspection, bounds inspection, resolution documentation, acquisition checklist. Processing in `src/data_acquisition/srtm_processor.py` (slope, aspect, flow direction D8, flow accumulation, NetCDF/GeoTIFF output, metadata). Tests in `tests/test_srtm_client.py` and `tests/test_srtm_processor.py`. Notebook: `notebooks/04_bhuvan_srtm_exploration.ipynb`.
+
+**Access notes:** Data must be manually downloaded from USGS EarthExplorer with ERS registration. No scraping of restricted websites or bypassing access controls. Place downloaded files in `data/raw/srtm/`.
 
 ---
 
@@ -184,8 +204,8 @@ This document investigates each of the six original data sources identified in t
 | IMD | Partially | Yes (.grd via imdlib; CSV export) | 0.25° × 0.25° | imdlib 0.4.0 installed; server download untested (no credentials) |
 | NASA POWER | Partially | Yes (JSON, CSV via REST API) | 0.5° × 0.625° | Public API accessible; ET parameters documented; no direct mm/day ET |
 | NBSS&LUP ICAR | Partially | Yes (Shapefile, GeoPackage, GeoParquet) | 1:250K national; 1:50K districts; 1:10K blocks | Bhoomi Geoportal verified; manual download only; classification attributes only (no direct infiltration) |
-| Bhuvan NRSC | No | Yes (GeoTIFF per proposal) | No | Registration may be required |
-| SRTM DEM | No | Yes (GeoTIFF per proposal) | No | Publicly available via Earthdata/USGS |
+| Bhuvan NRSC | Partially | Yes (GeoTIFF via WMS; Shapefile via ALanCRIT) | 25m (50K); ~250m (250K) | WMS API verified; registration required; classification attributes only |
+| SRTM DEM | Partially | Yes (GeoTIFF via EarthExplorer/M2M) | 30m (1-arc-sec US); 90m (3-arc-sec global) | M2M API documented; ERS registration required; elevation in meters |
 | CGWB | No | Yes (CSV per proposal) | No | May be restricted/station-sparse |
 | India Water Portal | No | Yes (Shapefile, GeoJSON per proposal) | No | Must investigate portal |
 

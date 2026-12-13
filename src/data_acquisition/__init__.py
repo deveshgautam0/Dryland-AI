@@ -23,6 +23,24 @@ from .soil_processor import (
     SoilProcessor,
     SoilProcessorError,
 )
+from .bhuvan_client import (
+    BhuvanClient,
+    BhuvanClientError,
+    BhuvanDataNotAvailableError,
+)
+from .bhuvan_processor import (
+    BhuvanProcessor,
+    BhuvanProcessorError,
+)
+from .srtm_client import (
+    SRTMClient,
+    SRTMClientError,
+    SRTMDataNotAvailableError,
+)
+from .srtm_processor import (
+    SRTMProcessor,
+    SRTMProcessorError,
+)
 
 __all__ = [
     "IMDClient",
@@ -43,4 +61,14 @@ __all__ = [
     "SoilDataNotAvailableError",
     "SoilProcessor",
     "SoilProcessorError",
+    "BhuvanClient",
+    "BhuvanClientError",
+    "BhuvanDataNotAvailableError",
+    "BhuvanProcessor",
+    "BhuvanProcessorError",
+    "SRTMClient",
+    "SRTMClientError",
+    "SRTMDataNotAvailableError",
+    "SRTMProcessor",
+    "SRTMProcessorError",
 ]
