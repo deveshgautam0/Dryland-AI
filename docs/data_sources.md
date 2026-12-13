@@ -68,18 +68,28 @@ This document investigates each of the six original data sources identified in t
 |-------|-------|
 | Original PDF reference | Page 1, Section 2.1 — "Soil Type & Infiltration | NBSS&LUP (ICAR) | Shapefile" |
 | Official provider | National Bureau of Soil Survey and Land Use Planning (NBSS&LUP), Indian Council of Agricultural Research (ICAR) |
-| Data type | Soil type and infiltration |
-| Available format | Shapefile (per proposal) |
-| Spatial resolution | Requires investigation |
+| Data type | Soil type and infiltration (classification attributes) |
+| Available format | Shapefile, GeoPackage, GeoParquet |
+| Spatial resolution | 1:250,000 scale (national); 1:50K (50 districts); 1:10K (146 blocks) |
 | Temporal resolution | Static (soil maps are generally static) |
-| Geographic coverage | India |
-| Access method | Requires investigation — NBSS&LUP website or direct request |
-| Authentication/registration | Requires investigation |
-| Licensing/usage restrictions | Requires investigation |
-| Download/API integration feasibility | Requires investigation |
-| Potential technical limitations | Soil data may not be openly downloadable; may require formal request to ICAR/NBSS&LUP |
+| Geographic coverage | India (all 36 States & Union Territories) |
+| Access method | Manual download from Bhoomi Geoportal (https://bhoomigeoportal-nbsslup.in/) or formal request to ICAR/NBSS&LUP |
+| Authentication/registration | May require portal registration |
+| Licensing/usage restrictions | Requires verification with NBSS&LUP; some data available on payment basis |
+| Download/API integration feasibility | Manual download only; no automated API |
+| Potential technical limitations | Soil map provides CLASSIFICATION attributes (texture class, depth class, drainage class) but NOT direct infiltration rates (mm/hr). Infiltration must be estimated using pedotransfer functions with authoritative hydrological references. |
 
-**Status:** Access method not verified. Must investigate NBSS&LUP (nbsslup.in) data availability and request process.
+**Status:** PARTIALLY VERIFIED. Bhoomi Geoportal verified at https://bhoomigeoportal-nbsslup.in/. 1:250K soil map has 41,984 polygons with 38 attributes (taxonomy, depth, texture, pH, drainage, slope, erosion, salinity, parent material, stoniness, flooding, temperature regime). CRS: EPSG:4326. A Hugging Face mirror hosts the 1:250K GeoParquet dataset.
+
+**Critical distinction — Infiltration:**
+- NBSS&LUP soil map provides SOIL CLASSIFICATION attributes only
+- NO direct infiltration rate parameter (mm/hr or mm/day)
+- Infiltration must be estimated using pedotransfer functions or lookup tables with authoritative references
+- Do NOT automatically convert soil texture to infiltration rates
+
+**Implementation:** `src/data_acquisition/soil_client.py` provides `SoilClient` with `ingest_file()` (shapefile/GeoPackage/GeoParquet), attribute inspection, CRS inspection, geometry validation, spatial clipping, and soil classification extraction. Processing in `src/data_acquisition/soil_processor.py` (soil property interpretation, runoff/recharge class mapping, spatial processing, metadata). Tests in `tests/test_soil_client.py` and `tests/test_soil_processor.py`.
+
+**Access notes:** Data must be manually downloaded from Bhoomi Geoportal or obtained via formal request to director-nbsslup@icar.org.in. No scraping of restricted websites or bypassing access controls. Place downloaded files in `data/raw/nbss_lup/`.
 
 ---
 
@@ -173,7 +183,7 @@ This document investigates each of the six original data sources identified in t
 |--------|----------------------|------------------|---------------------|-------|
 | IMD | Partially | Yes (.grd via imdlib; CSV export) | 0.25° × 0.25° | imdlib 0.4.0 installed; server download untested (no credentials) |
 | NASA POWER | Partially | Yes (JSON, CSV via REST API) | 0.5° × 0.625° | Public API accessible; ET parameters documented; no direct mm/day ET |
-| NBSS&LUP ICAR | No | Yes (Shapefile per proposal) | No | May require formal request |
+| NBSS&LUP ICAR | Partially | Yes (Shapefile, GeoPackage, GeoParquet) | 1:250K national; 1:50K districts; 1:10K blocks | Bhoomi Geoportal verified; manual download only; classification attributes only (no direct infiltration) |
 | Bhuvan NRSC | No | Yes (GeoTIFF per proposal) | No | Registration may be required |
 | SRTM DEM | No | Yes (GeoTIFF per proposal) | No | Publicly available via Earthdata/USGS |
 | CGWB | No | Yes (CSV per proposal) | No | May be restricted/station-sparse |
