@@ -37,18 +37,28 @@ This document investigates each of the six original data sources identified in t
 |-------|-------|
 | Original PDF reference | Page 1, Section 2.1 — "Rainfall, Evapotranspiration | IMD, NASA POWER | CSV, GeoTIFF" |
 | Official provider | NASA POWER (Prediction Of Worldwide Energy Resources), NASA |
-| Data type | Evapotranspiration (and related meteorological parameters) |
-| Available format | CSV, GeoTIFF (per proposal) |
-| Spatial resolution | Requires investigation (NASA POWER typically provides ~0.5° or 1° grid) |
-| Temporal resolution | Requires investigation (NASA POWER typically provides daily, monthly, annual) |
+| Data type | Evapotranspiration-related and supporting meteorological parameters |
+| Available format | JSON, CSV (via REST API) |
+| Spatial resolution | 0.5° × 0.625° (meteorology) |
+| Temporal resolution | Daily |
 | Geographic coverage | Global (includes India) |
-| Access method | NASA POWER API (https://power.larc.nasa.gov) — requires investigation for exact endpoints and parameters |
-| Authentication/registration | Requires investigation (NASA POWER API may require API key) |
-| Licensing/usage restrictions | NASA data typically public domain; requires verification |
-| Download/API integration feasibility | Requires investigation |
-| Potential technical limitations | Spatial/temporal resolution may be coarse for watershed-scale modelling |
+| Access method | NASA POWER REST API: https://power.larc.nasa.gov/api/temporal/daily/point |
+| Authentication/registration | No (public API, no API key required) |
+| Licensing/usage restrictions | NASA data - public domain; verify with NASA POWER terms of use |
+| Download/API integration feasibility | Yes - public REST API, coordinate-based point requests |
+| Potential technical limitations | No direct mm/day ET parameter; EVPTRNS is W/m² energy flux; single point = one grid cell, not a watershed |
 
-**Status:** NASA POWER API is publicly documented but exact parameters for evapotranspiration and access/authentication requirements need verification.
+**Status:** PARTIALLY VERIFIED. API documented and accessible (public, no key required). Parameters verified from official NASA POWER documentation and parameter dictionary.
+
+**ET parameter distinction (critical):**
+- `EVPTRNS` - Evapotranspiration Energy Flux (W/m²) — energy flux, NOT mm/day. Requires physical conversion.
+- `EVLAND` - Evaporation Land — units vary by community; may or may not be mm/day.
+- `PRECTOTCORR` - Precipitation Corrected (mm/day) — supplements IMD rainfall, does not replace it.
+- No direct "mm/day ET" parameter exists; ET estimates require Penman-Monteith or energy-balance derivation.
+
+**Implementation:** `src/data_acquisition/nasa_power_client.py` provides `NASAPowerClient` with `fetch()` method (API requests, retry, caching). Processing in `src/data_acquisition/nasa_power_processor.py` (parsing, aggregation, ET conversion, metadata). Alignment with IMD in `src/preprocessing/meteorological_alignment.py`. Visualization in `notebooks/02_nasa_power_exploration.ipynb`. Tests in `tests/test_nasa_power_client.py` and `tests/test_nasa_power_processor.py`.
+
+**Access notes:** Public API at power.larc.nasa.gov. No authentication required. Max 20 parameters per point request. Coverage: 1981/01/01 to Near Real Time. Single point = one ~0.5°×0.625° grid cell, NOT a watershed.
 
 ---
 
@@ -162,7 +172,7 @@ This document investigates each of the six original data sources identified in t
 | Source | Access Method Verified | Format Confirmed | Resolution Verified | Notes |
 |--------|----------------------|------------------|---------------------|-------|
 | IMD | Partially | Yes (.grd via imdlib; CSV export) | 0.25° × 0.25° | imdlib 0.4.0 installed; server download untested (no credentials) |
-| NASA POWER | No | Yes (CSV, GeoTIFF per proposal) | No | API endpoints need verification |
+| NASA POWER | Partially | Yes (JSON, CSV via REST API) | 0.5° × 0.625° | Public API accessible; ET parameters documented; no direct mm/day ET |
 | NBSS&LUP ICAR | No | Yes (Shapefile per proposal) | No | May require formal request |
 | Bhuvan NRSC | No | Yes (GeoTIFF per proposal) | No | Registration may be required |
 | SRTM DEM | No | Yes (GeoTIFF per proposal) | No | Publicly available via Earthdata/USGS |

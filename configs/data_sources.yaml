@@ -24,21 +24,21 @@ sources:
 
   evapotranspiration_nasa_power:
     id: DATA-002
-    name: "Evapotranspiration"
+    name: "Evapotranspiration & Meteorology"
     provider: "NASA POWER"
     provider_full: "NASA Prediction Of Worldwide Energy Resources"
-    data_type: "evapotranspiration and related meteorological parameters"
-    format: "CSV, GeoTIFF"
-    spatial_resolution: null
-    temporal_resolution: null
+    data_type: "evapotranspiration-related and supporting meteorological parameters"
+    format: "JSON, CSV (via API)"
+    spatial_resolution: "0.5 x 0.625 degree (meteorology)"
+    temporal_resolution: "daily"
     geographic_coverage: "Global (includes India)"
-    access_method: null
-    authentication_required: null
-    licensing: null
-    download_feasible: null
-    api_endpoint: null
-    status: "unverified"
-    notes: "NASA POWER API publicly documented but exact parameters and auth requirements need verification."
+    access_method: "NASA POWER REST API (https://power.larc.nasa.gov/api/temporal/daily/point)"
+    authentication_required: "No (public API, no API key required)"
+    licensing: "NASA data - public domain; verify with NASA POWER terms of use"
+    download_feasible: "Yes - public REST API, coordinate-based point requests"
+    api_endpoint: "https://power.larc.nasa.gov/api/temporal/daily/point"
+    status: "partially_verified"
+    notes: "API documented and accessible. ET-related parameters: EVLAND (evaporation land), EVPTRNS (ET energy flux W/m² - NOT mm/day). No direct mm/day ET parameter. PRECTOTCORR provides precipitation (mm/day) to supplement IMD. Max 20 parameters per point request. Coverage: 1981/01/01 to Near Real Time."
 
   soil_type_infiltration_nbsslup:
     id: DATA-003
