@@ -134,7 +134,17 @@ class ConfigLoader:
         with open(config_path, "r", encoding="utf-8") as f:
             raw = yaml.safe_load(f)
 
-        self._project_config = ProjectConfig(**raw)
+        # settings.yaml nests core project fields under a "project" key,
+        # while study_area, directories, logging, and metadata are top-level.
+        # Merge them into a single dict for ProjectConfig validation.
+        merged: Dict[str, Any] = {}
+        if "project" in raw:
+            merged.update(raw["project"])
+        for key in ("study_area", "directories", "logging", "metadata"):
+            if key in raw:
+                merged[key] = raw[key]
+
+        self._project_config = ProjectConfig(**merged)
         return self._project_config
 
     def load_data_sources(self, path: Path | str | None = None) -> DataSourcesConfig:
