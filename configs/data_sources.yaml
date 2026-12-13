@@ -63,18 +63,18 @@ sources:
     name: "Land Use & Vegetation"
     provider: "Bhuvan NRSC"
     provider_full: "Bhuvan, National Remote Sensing Centre (NRSC), ISRO"
-    data_type: "land use and vegetation"
-    format: "GeoTIFF"
-    spatial_resolution: null
-    temporal_resolution: null
+    data_type: "land use and vegetation classification"
+    format: "GeoTIFF (via WMS); Shapefile (via ALanCRIT)"
+    spatial_resolution: "25m (1:50,000); ~250m (1:250,000)"
+    temporal_resolution: "periodic (2005-06, 2011-12, 2015-16 for 50K; up to 2022-23 for 250K)"
     geographic_coverage: "India"
-    access_method: null
-    authentication_required: null
-    licensing: null
-    download_feasible: null
-    api_endpoint: null
-    status: "unverified"
-    notes: "Bhuvan data access may require registration; bulk download mechanism unclear."
+    access_method: "Bhuvan WMS GetMap (https://bhuvan-vec2.nrsc.gov.in/bhuvan/wms); ALanCRIT download portal; Bhuvan API"
+    authentication_required: "Registration required per National Geospatial Policy 2022"
+    licensing: "Requires verification with NRSC/ISRO"
+    download_feasible: "WMS API documented; download requires registration"
+    api_endpoint: "https://bhuvan-vec2.nrsc.gov.in/bhuvan/wms"
+    status: "partially_verified"
+    notes: "Bhuvan WMS API documented at bhuvan-app1.nrsc.gov.in/api/. LULC products at 50K/250K scales verified. ALanCRIT download portal: https://bhuvan-app1.nrsc.gov.in/2dresources/datadownload/. Registration required per NGP 2022. CRITICAL: Bhuvan LULC provides classification only (built-up, forest, agriculture, water, wasteland) - NOT infiltration rates or terrain. Class codes preserved from legend. Contact: bhuvan@nrsc.gov.in."
 
   elevation_slope_srtm:
     id: DATA-005
@@ -82,17 +82,17 @@ sources:
     provider: "SRTM DEM"
     provider_full: "NASA / USGS Shuttle Radar Topography Mission"
     data_type: "elevation (DEM); slope derived from DEM"
-    format: "GeoTIFF"
-    spatial_resolution: null
-    temporal_resolution: "static"
-    geographic_coverage: "Global between 56S and 60N (includes India)"
-    access_method: null
-    authentication_required: null
-    licensing: null
-    download_feasible: null
-    api_endpoint: null
-    status: "unverified"
-    notes: "SRTM publicly accessible via Earthdata/USGS but exact access mechanism and resolution product need verification."
+    format: "GeoTIFF (per proposal); also DTED, BIL"
+    spatial_resolution: "30m (1 arc-second, US); 90m (3 arc-seconds, global)"
+    temporal_resolution: "static (acquired 2000)"
+    geographic_coverage: "Global between 60N and 56S (includes India)"
+    access_method: "USGS EarthExplorer; M2M API (https://m2m.cr.usgs.gov/)"
+    authentication_required: "USGS EROS Registration System (ERS) account required"
+    licensing: "SRTM publicly available; verify USGS terms of use"
+    download_feasible: "M2M API documented; requires ERS credentials"
+    api_endpoint: "https://m2m.cr.usgs.gov/"
+    status: "partially_verified"
+    notes: "USGS EarthExplorer and M2M API documented. SRTM 1 Arc-Second Global DOI: /10.5066/F7PR7TFT. Product specs: Geographic projection, WGS84 horizontal datum, EGM96 vertical datum, meters vertical units, 1-degree tiles. CRITICAL: Elevation is directly measured; slope, aspect, flow direction, flow accumulation are DERIVED from elevation using finite difference and D8 algorithms. Contact: custserv@usgs.gov."
 
   groundwater_cgwb:
     id: DATA-006

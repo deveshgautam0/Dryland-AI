@@ -6,37 +6,33 @@
 
 2. **Resolve TD-003 (CGWB Groundwater Observations)** — Investigate CGWB groundwater data availability for validation (VALID-001).
 
-3. **Prompt 6 — Bhuvan NRSC Land Use Integration** — Implement client and processor for Bhuvan NRSC land use and vegetation data (DATA-004). Investigate official access method, download/GeoTIFF handling, and metadata.
+3. **Prompt 7 — CGWB Groundwater Integration** — Implement client and processor for CGWB groundwater levels (DATA-006). Needed for validation (VALID-001).
 
-4. **Prompt 7 — SRTM DEM Integration** — Implement client and processor for SRTM DEM elevation/slope data (DATA-005). Generate slope and aspect layers.
+4. **Prompt 8 — India Water Portal Integration** — Implement client and processor for administrative/hydrological units (DATA-007). Needed for watershed boundaries.
 
-5. **Prompt 8 — CGWB Groundwater Integration** — Implement client and processor for CGWB groundwater levels (DATA-006). Needed for validation (VALID-001).
-
-6. **Prompt 9 — India Water Portal Integration** — Implement client and processor for administrative/hydrological units (DATA-007). Needed for watershed boundaries.
-
-7. **Prompt 10 — STAGE 1 Completion** — Verify all data acquisition and preprocessing; update requirements matrix; confirm STAGE 1 completion criteria met.
+5. **Prompt 9 — STAGE 1 Completion** — Verify all data acquisition and preprocessing; update requirements matrix; confirm STAGE 1 completion criteria met.
 
 ## STAGE 2 Tasks (after STAGE 1 complete)
 
-8. **Prompt 11 — Ontology Layer** — Build DrylandHarvesting.owl in Protégé; import SWEET, GeoSPARQL, SSN/SOSA, AGRIF, WaterML; select Jena or RDF4J; implement SPARQL reasoning.
+6. **Prompt 10 — Ontology Layer** — Build DrylandHarvesting.owl in Protégé; import SWEET, GeoSPARQL, SSN/SOSA, AGRIF, WaterML; select Jena or RDF4J; implement SPARQL reasoning.
 
-9. **Prompt 12 — RDF Export** — Export simulation findings in RDF for semantic web usage.
+7. **Prompt 11 — RDF Export** — Export simulation findings in RDF for semantic web usage.
 
 ## STAGE 3 Tasks (after STAGE 2 complete)
 
-10. **Prompt 13 — AI Models** — Implement all 8 techniques: LSTM, GRU, Random Forest, XGBoost, Genetic Algorithms, Reinforcement Learning, CNN, Decision Trees.
+8. **Prompt 12 — AI Models** — Implement all 8 techniques: LSTM, GRU, Random Forest, XGBoost, Genetic Algorithms, Reinforcement Learning, CNN, Decision Trees.
 
-11. **Prompt 14 — Hydrological Simulation** — Simulate check dams, farm ponds; predict water retention and groundwater recharge impact; seasonal/annual outcomes.
+9. **Prompt 13 — Hydrological Simulation** — Simulate check dams, farm ponds; predict water retention and groundwater recharge impact; seasonal/annual outcomes.
 
-12. **Prompt 15 — Validation** — Compare predictions with CGWB observations; cross-validation across dryland regions.
+10. **Prompt 14 — Validation** — Compare predictions with CGWB observations; cross-validation across dryland regions.
 
 ## STAGE 4 Tasks (after STAGE 3 complete)
 
-13. **Prompt 16 — Visualization & Dashboard** — QGIS/GeoServer, Dash/Streamlit, CesiumJS/Kepler.gl; recharge volume maps; year-wise availability; per-village reports.
+11. **Prompt 15 — Visualization & Dashboard** — QGIS/GeoServer, Dash/Streamlit, CesiumJS/Kepler.gl; recharge volume maps; year-wise availability; per-village reports.
 
 ## STAGE 5 Tasks (after STAGE 4 complete)
 
-14. **Prompt 17 — Final Validation & Delivery** — Full pipeline integration test; requirements traceability audit; scientific integrity review; final delivery package.
+12. **Prompt 16 — Final Validation & Delivery** — Full pipeline integration test; requirements traceability audit; scientific integrity review; final delivery package.
 
 ## Rules for Marking Complete
 - Do NOT mark a task complete unless its implementation AND verification (tests) have actually occurred.

@@ -1,12 +1,12 @@
 # Current State
 
 ## Last Completed Prompt
-Prompt 5b — NBSS&LUP (ICAR) soil data integration (completed 2026-12-13)
+Prompt 6 — Bhuvan NRSC land use & SRTM DEM elevation integration (completed 2026-12-13)
 
 ## What Is Working
 
-- Python 3.11 environment with core dependencies installed (including geopandas, shapely, pyarrow)
-- Git repository initialized (6 commits)
+- Python 3.11 environment with core dependencies installed (including geopandas, shapely, pyarrow, rasterio)
+- Git repository initialized (7 commits)
 - All configuration files (settings.yaml, data_sources.yaml, model_config.yaml, .env.example)
 - Config loading with pydantic validation
 - Path management and directory creation
@@ -20,8 +20,12 @@ Prompt 5b — NBSS&LUP (ICAR) soil data integration (completed 2026-12-13)
 - Meteorological alignment: date range alignment, missing-date detection, IMD vs NASA POWER comparison (values preserved, never merged)
 - NBSS&LUP client: shapefile/GeoPackage/GeoParquet ingestion, attribute inspection, CRS inspection, geometry validation, spatial clipping, soil classification extraction, acquisition checklist
 - NBSS&LUP processor: soil property interpretation, runoff/recharge class mapping, spatial processing, CRS validation, missing attribute identification, GeoPackage/CSV/NetCDF output, metadata
-- 3 demonstration notebooks (01 IMD, 02 NASA POWER, 03 NBSS&LUP soil)
-- 126 tests passing across 7 test files
+- Bhuvan NRSC client: WMS GetMap LULC download, GetLegendGraphic class codes, request caching, acquisition checklist
+- Bhuvan NRSC processor: classification preservation, missing value ID (class 99), class code→name mapping, hydrological grouping, spatial alignment, NetCDF/GeoTIFF output, metadata
+- SRTM DEM client: GeoTIFF ingestion, CRS inspection, bounds inspection, resolution documentation, product type detection, acquisition checklist
+- SRTM DEM processor: slope derivation (degrees/percent, finite difference), aspect derivation (degrees from north), flow direction (D8), flow accumulation (D8), terrain variable derivation, NetCDF/GeoTIFF output, metadata
+- 4 demonstration notebooks (01 IMD, 02 NASA POWER, 03 NBSS&LUP soil, 04 Bhuvan & SRTM)
+- 190 tests passing across 9 test files
 
 ## What Is Incomplete
 
@@ -48,6 +52,10 @@ Prompt 5b — NBSS&LUP (ICAR) soil data integration (completed 2026-12-13)
 - src/data_acquisition/nasa_power_processor.py — NASA POWER data processing
 - src/data_acquisition/soil_client.py — NBSS&LUP soil data ingestion
 - src/data_acquisition/soil_processor.py — NBSS&LUP soil data processing
+- src/data_acquisition/bhuvan_client.py — Bhuvan NRSC LULC data access
+- src/data_acquisition/bhuvan_processor.py — Bhuvan NRSC LULC data processing
+- src/data_acquisition/srtm_client.py — SRTM DEM data ingestion
+- src/data_acquisition/srtm_processor.py — SRTM DEM terrain derivation
 - src/preprocessing/meteorological_alignment.py — IMD/NASA POWER comparison
 - src/visualization/rainfall_visualizer.py — rainfall visualization
 - All package __init__.py files (10 packages)
@@ -76,20 +84,27 @@ Prompt 5b — NBSS&LUP (ICAR) soil data integration (completed 2026-12-13)
 - tests/test_nasa_power_processor.py (16 tests)
 - tests/test_soil_client.py (19 tests)
 - tests/test_soil_processor.py (17 tests)
+- tests/test_bhuvan_client.py (20 tests)
+- tests/test_bhuvan_processor.py (16 tests)
+- tests/test_srtm_client.py (14 tests)
+- tests/test_srtm_processor.py (16 tests)
 
 ### Notebooks
 - notebooks/01_imd_rainfall_exploration.ipynb
 - notebooks/02_nasa_power_exploration.ipynb
 - notebooks/03_soil_data_exploration.ipynb
+- notebooks/04_bhuvan_srtm_exploration.ipynb
 
 ### Data Directories (empty — no genuine data)
 - data/raw/imd/, data/processed/imd/
 - data/raw/nasa_power/, data/processed/nasa_power/
 - data/raw/nbss_lup/, data/processed/nbss_lup/
+- data/raw/bhuvan/, data/processed/bhuvan/
+- data/raw/srtm/, data/processed/srtm/
 - data/raw/, data/processed/, data/outputs/ (other sources not yet created)
 
 ## Tests Executed
-- All 126 tests pass (pytest tests/)
+- All 190 tests pass (pytest tests/)
 - 0 tests failing
 
 ## Current Blockers
@@ -99,4 +114,4 @@ Prompt 5b — NBSS&LUP (ICAR) soil data integration (completed 2026-12-13)
 - Ontology triple store (TD-007) not selected
 
 ## Next Immediate Action
-Prompt 5b complete. Next development prompt should be Prompt 6 — Bhuvan NRSC land use & vegetation integration (DATA-004), or resolve TD-001/TD-003 before continuing data acquisition.
+Prompt 6 complete. Next development prompt should be Prompt 7 — CGWB groundwater data integration (DATA-006), or resolve TD-001/TD-003 before continuing data acquisition.

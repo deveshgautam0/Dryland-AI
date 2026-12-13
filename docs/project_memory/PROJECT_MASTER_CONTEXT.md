@@ -35,9 +35,9 @@ Nine-layer system architecture (see docs/system_architecture.md):
 |----|--------|-----------|--------|--------|
 | DATA-001 | IMD (India Meteorological Dept) | Rainfall | .grd binary, CSV | Partially verified (imdlib 0.4.0) |
 | DATA-002 | NASA POWER | ET + meteorology | JSON, CSV via API | Partially verified (public REST API) |
-| DATA-003 | NBSS&LUP (ICAR) | Soil type & infiltration | Shapefile | Unverified |
-| DATA-004 | Bhuvan NRSC | Land use & vegetation | GeoTIFF | Unverified |
-| DATA-005 | SRTM DEM | Elevation & slope | GeoTIFF | Unverified |
+| DATA-003 | NBSS&LUP (ICAR) | Soil type & infiltration | Shapefile, GeoPackage, GeoParquet | Partially verified |
+| DATA-004 | Bhuvan NRSC | Land use & vegetation | GeoTIFF, Shapefile | Partially verified (WMS API) |
+| DATA-005 | SRTM DEM | Elevation & slope | GeoTIFF | Partially verified (M2M API) |
 | DATA-006 | CGWB | Groundwater levels | CSV | Unverified |
 | DATA-007 | India Water Portal | Admin & hydrological units | Shapefile, GeoJSON | Unverified |
 

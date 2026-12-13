@@ -4,16 +4,28 @@
 - No genuine IMD rainfall data downloaded (access unverified — may require IMD portal registration)
 - No genuine NASA POWER data downloaded (API accessible but no retrieval attempted)
 - No genuine NBSS&LUP soil data downloaded (Bhoomi Geoportal verified but manual download or formal request required)
-- No genuine data from Bhuvan NRSC, SRTM DEM, CGWB, or India Water Portal (all 4 sources unverified)
+- No genuine Bhuvan LULC data downloaded (WMS API verified but registration required)
+- No genuine SRTM DEM data downloaded (M2M API verified but ERS registration required)
+- No genuine data from CGWB or India Water Portal (both sources unverified)
 
 ## API Access Problems
 - **IMD:** imdlib.get_data() attempts server download but may fail without IMD registration/credentials. Local .grd files must be manually downloaded and placed in data/raw/imd/rain/
 - **NASA POWER:** Public API, no key required, but actual retrieval not yet tested with live requests
 - **NBSS&LUP:** Bhoomi Geoportal verified at https://bhoomigeoportal-nbsslup.in/. Manual download required or formal request to director-nbsslup@icar.org.in. No automated API. Some data available on payment basis.
-- **Bhuvan NRSC:** May require registration; bulk download mechanism unclear
-- **SRTM DEM:** Access via USGS EarthExplorer/NASA Earthdata; Earthdata Login may be required
+- **Bhuvan NRSC:** WMS API verified at https://bhuvan-vec2.nrsc.gov.in/bhuvan/wms. Registration required per National Geospatial Policy 2022. ALanCRIT download portal: https://bhuvan-app1.nrsc.gov.in/2dresources/datadownload/. Contact: bhuvan@nrsc.gov.in.
+- **SRTM DEM:** USGS EarthExplorer and M2M API verified at https://m2m.cr.usgs.gov/. ERS registration required. DOI: /10.5066/F7PR7TFT. Contact: custserv@usgs.gov.
 - **CGWB:** May be restricted; station-sparse in dryland areas
 - **India Water Portal:** Access method unknown; boundary data vintage and completeness unverified
+
+## Bhuvan-Specific Issues
+- **Classification only** — Bhuvan LULC provides land use/land cover classes (built-up, forest, agriculture, water, wasteland) but NOT infiltration rates or terrain elevation.
+- **Watermark** — WMS GetMap responses may contain Bhuvan watermark; class code 99 = No Data.
+- **Scale options** — 1:50K (25m), 1:250K (~250m), 1:10K (SIS-DP, 637 districts).
+
+## SRTM-Specific Issues
+- **Measured vs. derived** — Elevation is directly measured (meters above EGM96). Slope, aspect, flow direction, flow accumulation are DERIVED from elevation using finite difference and D8 algorithms — NOT direct SRTM measurements.
+- **Resolution** — 1 arc-second (~30m) for US only; 3 arc-seconds (~90m) for global coverage outside US.
+- **Voids** — Some tiles may contain void (no-data) values.
 
 ## Soil-Specific Issues
 - **Infiltration not directly available** — NBSS&LUP soil map provides classification attributes (texture, depth, drainage classes) but NOT direct infiltration rates (mm/hr). Infiltration must be estimated using pedotransfer functions with authoritative hydrological references.

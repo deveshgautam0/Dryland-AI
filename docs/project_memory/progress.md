@@ -10,6 +10,7 @@
 | Prompt 4 | NASA POWER meteorological and ET data integration | COMPLETE | 2026-12-13 |
 | Prompt 5a | Project memory and context management system | COMPLETE | 2026-12-13 |
 | Prompt 5b | NBSS&LUP (ICAR) soil data integration | COMPLETE | 2026-12-13 |
+| Prompt 6 | Bhuvan NRSC land use & SRTM DEM elevation integration | COMPLETE | 2026-12-13 |
 
 ## Files Created
 
@@ -87,6 +88,20 @@
 - data/raw/nbss_lup/, data/processed/nbss_lup/ directories
 - Updated configs/data_sources.yaml, docs/data_sources.md
 
+### Prompt 6 (Bhuvan NRSC + SRTM DEM Integration)
+- src/data_acquisition/bhuvan_client.py
+- src/data_acquisition/bhuvan_processor.py
+- src/data_acquisition/srtm_client.py
+- src/data_acquisition/srtm_processor.py
+- tests/test_bhuvan_client.py
+- tests/test_bhuvan_processor.py
+- tests/test_srtm_client.py
+- tests/test_srtm_processor.py
+- notebooks/04_bhuvan_srtm_exploration.ipynb
+- data/raw/bhuvan/, data/processed/bhuvan/ directories
+- data/raw/srtm/, data/processed/srtm/ directories
+- Updated configs/data_sources.yaml, docs/data_sources.md
+
 ## Features Implemented
 
 | Feature | Module | Status | Tests |
@@ -100,6 +115,10 @@
 | Meteorological alignment (IMD vs NASA POWER) | src/preprocessing/meteorological_alignment.py | Implemented | (via notebook) |
 | NBSS&LUP client (shapefile/GPKG/Parquet ingestion) | src/data_acquisition/soil_client.py | Implemented | 19 tests |
 | NBSS&LUP processor (property interp, mapping, output) | src/data_acquisition/soil_processor.py | Implemented | 17 tests |
+| Bhuvan NRSC client (WMS GetMap, legend, caching) | src/data_acquisition/bhuvan_client.py | Implemented | 20 tests |
+| Bhuvan NRSC processor (classification, hydro grouping, output) | src/data_acquisition/bhuvan_processor.py | Implemented | 16 tests |
+| SRTM DEM client (GeoTIFF ingestion, CRS/bounds/resolution) | src/data_acquisition/srtm_client.py | Implemented | 14 tests |
+| SRTM DEM processor (slope, aspect, D8 flow, accumulation) | src/data_acquisition/srtm_processor.py | Implemented | 16 tests |
 | Config loading & validation (pydantic) | src/utils/config_loader.py | Implemented | 5 tests |
 | Path management & directory creation | src/utils/path_manager.py | Implemented | 7 tests |
 | Logging configuration | src/utils/logging_config.py | Implemented | 4 tests |
@@ -107,8 +126,8 @@
 
 ## Features Tested
 
-- **126 tests pass** (25 project setup + 30 IMD + 34 NASA POWER + 37 soil)
-- Test categories: config loading, directory creation, logging, metadata, path handling, IMD client/processor, NASA POWER client/processor, NBSS&LUP client/processor
+- **190 tests pass** (25 project setup + 30 IMD + 34 NASA POWER + 37 soil + 36 Bhuvan + 28 SRTM)
+- Test categories: config loading, directory creation, logging, metadata, path handling, IMD client/processor, NASA POWER client/processor, NBSS&LUP client/processor, Bhuvan NRSC client/processor, SRTM DEM client/processor
 
 ## Features Not Implemented
 
@@ -119,11 +138,9 @@
 - Dashboard (Dash or Streamlit)
 - 3D visualization (CesiumJS or Kepler.gl)
 - GeoServer / QGIS integration
-- Bhuvan NRSC land use integration
-- SRTM DEM integration
 - CGWB groundwater data integration
 - India Water Portal administrative units integration
-- Remaining data source downloads (4 unverified sources)
+- Remaining data source downloads (2 unverified sources)
 
 ## Current Development Stage
 
@@ -135,5 +152,7 @@ STAGE 1 — Data acquisition and preprocessing (in progress)
 - DATA-001 (IMD): Partially implemented (client + processor ready, no genuine data downloaded)
 - DATA-002 (NASA POWER): Partially implemented (client + processor ready, no genuine data downloaded)
 - DATA-003 (NBSS&LUP): Partially implemented (client + processor ready, no genuine data downloaded)
-- DATA-004 through DATA-007: Not started
+- DATA-004 (Bhuvan NRSC): Partially implemented (client + processor ready, no genuine data downloaded)
+- DATA-005 (SRTM DEM): Partially implemented (client + processor ready, no genuine data downloaded)
+- DATA-006 through DATA-007: Not started
 - All ontology, AI, simulation, visualization, validation requirements: Not started

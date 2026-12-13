@@ -183,7 +183,47 @@
 - No genuine NBSS&LUP data downloaded (access unverified — manual download or formal request required)
 - NBSS&LUP remains the original required source; no SoilGrids substitution
 
-**Remaining Work:** Prompt 6 (Bhuvan NRSC land use integration) or resolve TD-001/TD-003 before continuing
+**Remaining Work:** Prompt 6 (Bhuvan NRSC land use + SRTM DEM elevation integration) or resolve TD-001/TD-003 before continuing
+
+---
+
+## Prompt 6 — Bhuvan NRSC Land Use & SRTM DEM Elevation Integration
+
+**Objective:** Implement Bhuvan NRSC land use/land cover (DATA-004) and SRTM DEM elevation (DATA-005) data integration as separate data-source connectors.
+
+**Execution Date:** 2026-12-13
+
+**Files Changed:**
+- Created: src/data_acquisition/bhuvan_client.py
+- Created: src/data_acquisition/bhuvan_processor.py
+- Created: src/data_acquisition/srtm_client.py
+- Created: src/data_acquisition/srtm_processor.py
+- Created: tests/test_bhuvan_client.py
+- Created: tests/test_bhuvan_processor.py
+- Created: tests/test_srtm_client.py
+- Created: tests/test_srtm_processor.py
+- Created: notebooks/04_bhuvan_srtm_exploration.ipynb
+- Created: data/raw/bhuvan/, data/processed/bhuvan/ directories
+- Created: data/raw/srtm/, data/processed/srtm/ directories
+- Updated: src/data_acquisition/__init__.py
+- Updated: configs/data_sources.yaml (Bhuvan and SRTM entries)
+- Updated: docs/data_sources.md (Bhuvan and SRTM sections)
+
+**Tests Performed:** 20 tests in tests/test_bhuvan_client.py + 16 tests in tests/test_bhuvan_processor.py + 14 tests in tests/test_srtm_client.py + 16 tests in tests/test_srtm_processor.py — all passed (66 new tests)
+
+**Results:**
+- Bhuvan NRSC source investigated: WMS API verified at https://bhuvan-vec2.nrsc.gov.in/bhuvan/wms. LULC products at 50K (25m) and 250K (~250m) scales. Years: 2005-06, 2011-12, 2015-16 (50K); up to 2022-23 (250K). ALanCRIT download portal verified. Registration required per NGP 2022.
+- Bhuvan client: download_lulc_geotiff() (WMS GetMap), get_lulc_legend() (GetLegendGraphic), request caching, acquisition checklist
+- Bhuvan processor: classification preservation (int32), missing value ID (class 99 = No Data), class code→name mapping, hydrological grouping (water, forest, agriculture, built-up, wasteland, grazing, snow), spatial alignment (nearest-neighbor), NetCDF/GeoTIFF output, metadata
+- Critical distinction documented: Bhuvan LULC provides CLASSIFICATION only — NOT infiltration rates or terrain. Class codes preserved from source legend.
+- SRTM source investigated: USGS EarthExplorer and M2M API verified at https://m2m.cr.usgs.gov/. SRTM 1 Arc-Second Global DOI: /10.5066/F7PR7TFT. Product specs: WGS84 horizontal, EGM96 vertical, meters, 30m (1-arc-sec US) / 90m (3-arc-sec global).
+- SRTM client: ingest_file() (GeoTIFF), CRS inspection, bounds inspection, resolution documentation, product type detection, acquisition checklist
+- SRTM processor: slope derivation (degrees/percent, finite difference), aspect derivation (degrees from north), flow direction (D8 algorithm), flow accumulation (D8), terrain variable derivation, NetCDF/GeoTIFF output, metadata
+- Critical distinction documented: Elevation measured (meters above EGM96); slope/aspect/flow derived using finite difference and D8 algorithms — NOT direct SRTM measurements.
+- No genuine Bhuvan or SRTM data downloaded (access unverified — registration required)
+- Bhuvan NRSC and SRTM remain the original required sources; no ESA WorldCover or other DEM substitution
+
+**Remaining Work:** Prompt 7 (CGWB groundwater integration) or resolve TD-001/TD-003 before continuing
 
 ---
 
