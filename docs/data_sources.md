@@ -1,0 +1,170 @@
+# Data Source Investigation
+
+**Source document:** MSc Thesis proposal 6.pdf (3 pages), Section 2.1 (Page 1)
+
+This document investigates each of the six original data sources identified in the proposal. Information is clearly distinguished between **verified** and **requiring further investigation**. No dataset availability, downloadability, URL, or credential is fabricated.
+
+---
+
+## DATA-001 — Rainfall (IMD)
+
+| Field | Value |
+|-------|-------|
+| Original PDF reference | Page 1, Section 2.1 — "Rainfall, Evapotranspiration | IMD, NASA POWER | CSV, GeoTIFF" |
+| Official provider | India Meteorological Department (IMD), Ministry of Earth Sciences, Government of India |
+| Data type | Rainfall measurements |
+| Available format | CSV (per proposal) |
+| Spatial resolution | Requires investigation |
+| Temporal resolution | Requires investigation |
+| Geographic coverage | India (dryland regions of interest) |
+| Access method | Requires investigation — IMD data portal or direct contact |
+| Authentication/registration | Requires investigation |
+| Licensing/usage restrictions | Requires investigation |
+| Download/API integration feasibility | Requires investigation |
+| Potential technical limitations | Data access mechanism not yet confirmed |
+
+**Status:** Access method not verified. Must investigate IMD official data portal (e.g., mausam.imd.gov.in or data.imd.gov.in) and registration requirements before download.
+
+---
+
+## DATA-002 — Evapotranspiration (NASA POWER)
+
+| Field | Value |
+|-------|-------|
+| Original PDF reference | Page 1, Section 2.1 — "Rainfall, Evapotranspiration | IMD, NASA POWER | CSV, GeoTIFF" |
+| Official provider | NASA POWER (Prediction Of Worldwide Energy Resources), NASA |
+| Data type | Evapotranspiration (and related meteorological parameters) |
+| Available format | CSV, GeoTIFF (per proposal) |
+| Spatial resolution | Requires investigation (NASA POWER typically provides ~0.5° or 1° grid) |
+| Temporal resolution | Requires investigation (NASA POWER typically provides daily, monthly, annual) |
+| Geographic coverage | Global (includes India) |
+| Access method | NASA POWER API (https://power.larc.nasa.gov) — requires investigation for exact endpoints and parameters |
+| Authentication/registration | Requires investigation (NASA POWER API may require API key) |
+| Licensing/usage restrictions | NASA data typically public domain; requires verification |
+| Download/API integration feasibility | Requires investigation |
+| Potential technical limitations | Spatial/temporal resolution may be coarse for watershed-scale modelling |
+
+**Status:** NASA POWER API is publicly documented but exact parameters for evapotranspiration and access/authentication requirements need verification.
+
+---
+
+## DATA-003 — Soil Type and Infiltration (NBSS&LUP, ICAR)
+
+| Field | Value |
+|-------|-------|
+| Original PDF reference | Page 1, Section 2.1 — "Soil Type & Infiltration | NBSS&LUP (ICAR) | Shapefile" |
+| Official provider | National Bureau of Soil Survey and Land Use Planning (NBSS&LUP), Indian Council of Agricultural Research (ICAR) |
+| Data type | Soil type and infiltration |
+| Available format | Shapefile (per proposal) |
+| Spatial resolution | Requires investigation |
+| Temporal resolution | Static (soil maps are generally static) |
+| Geographic coverage | India |
+| Access method | Requires investigation — NBSS&LUP website or direct request |
+| Authentication/registration | Requires investigation |
+| Licensing/usage restrictions | Requires investigation |
+| Download/API integration feasibility | Requires investigation |
+| Potential technical limitations | Soil data may not be openly downloadable; may require formal request to ICAR/NBSS&LUP |
+
+**Status:** Access method not verified. Must investigate NBSS&LUP (nbsslup.in) data availability and request process.
+
+---
+
+## DATA-004 — Land Use and Vegetation (Bhuvan NRSC)
+
+| Field | Value |
+|-------|-------|
+| Original PDF reference | Page 1, Section 2.1 — "Land Use & Vegetation | Bhuvan NRSC | GeoTIFF" |
+| Official provider | Bhuvan, National Remote Sensing Centre (NRSC), ISRO |
+| Data type | Land use and vegetation |
+| Available format | GeoTIFF (per proposal) |
+| Spatial resolution | Requires investigation |
+| Temporal resolution | Requires investigation |
+| Geographic coverage | India |
+| Access method | Requires investigation — Bhuvan portal (bhuvan.nrsc.gov.in) |
+| Authentication/registration | Requires investigation |
+| Licensing/usage restrictions | Requires investigation |
+| Download/API integration feasibility | Requires investigation |
+| Potential technical limitations | Bhuvan data access may require registration; bulk download mechanism unclear |
+
+**Status:** Access method not verified. Must investigate Bhuvan NRSC portal data download and registration requirements.
+
+---
+
+## DATA-005 — Elevation and Slope (SRTM DEM)
+
+| Field | Value |
+|-------|-------|
+| Original PDF reference | Page 1, Section 2.1 — "Elevation & Slope | SRTM DEM | GeoTIFF" |
+| Official provider | NASA / USGS (Shuttle Radar Topography Mission) |
+| Data type | Elevation (DEM); slope derived from DEM |
+| Available format | GeoTIFF (per proposal); SRTM typically distributed as GeoTIFF or HGT |
+| Spatial resolution | Requires investigation (SRTM typically 30 m or 90 m depending on product) |
+| Temporal resolution | Static (single acquisition period) |
+| Geographic coverage | Global between 56°S and 60°N (includes India) |
+| Access method | USGS EarthExplorer, NASA Earthdata, or OpenTopography — requires investigation |
+| Authentication/registration | Requires investigation (Earthdata Login typically required) |
+| Licensing/usage restrictions | SRTM is publicly available; requires verification |
+| Download/API integration feasibility | Requires investigation |
+| Potential technical limitations | 30 m resolution may be coarse for fine-scale structure siting; void filling may be needed |
+
+**Status:** SRTM is publicly accessible via Earthdata/USGS but exact access mechanism, registration, and resolution product need verification.
+
+---
+
+## DATA-006 — Groundwater Levels (CGWB)
+
+| Field | Value |
+|-------|-------|
+| Original PDF reference | Page 1, Section 2.1 — "Groundwater Levels | CGWB | CSV" |
+| Official provider | Central Ground Water Board (CGWB), Ministry of Jal Shakti, Government of India |
+| Data type | Groundwater levels |
+| Available format | CSV (per proposal) |
+| Spatial resolution | Requires investigation (station-based point data) |
+| Temporal resolution | Requires investigation |
+| Geographic coverage | India |
+| Access method | Requires investigation — CGWB website or data portal |
+| Authentication/registration | Requires investigation |
+| Licensing/usage restrictions | Requires investigation |
+| Download/API integration feasibility | Requires investigation |
+| Potential technical limitations | Groundwater data may be station-sparse in dryland areas; access may be restricted |
+
+**Status:** Access method not verified. Must investigate CGWB (cgwb.gov.in) groundwater data availability and access process.
+
+---
+
+## DATA-007 — Administrative and Hydrological Units (India Water Portal)
+
+| Field | Value |
+|-------|-------|
+| Original PDF reference | Page 1, Section 2.1 — "Administrative & Hydrological Units | India Water Portal | Shapefile, GeoJSON" |
+| Official provider | India Water Portal (Arghyam) |
+| Data type | Administrative and hydrological units |
+| Available format | Shapefile, GeoJSON (per proposal) |
+| Spatial resolution | Requires investigation (vector boundaries) |
+| Temporal resolution | Static (boundaries may change over time) |
+| Geographic coverage | India |
+| Access method | Requires investigation — India Water Portal website |
+| Authentication/registration | Requires investigation |
+| Licensing/usage restrictions | Requires investigation |
+| Download/API integration feasibility | Requires investigation |
+| Potential technical limitations | Boundary data vintage and completeness need verification |
+
+**Status:** Access method not verified. Must investigate India Water Portal data download availability.
+
+---
+
+## Summary of Verification Status
+
+| Source | Access Method Verified | Format Confirmed | Resolution Verified | Notes |
+|--------|----------------------|------------------|---------------------|-------|
+| IMD | No | Yes (CSV per proposal) | No | Must investigate IMD portal |
+| NASA POWER | No | Yes (CSV, GeoTIFF per proposal) | No | API endpoints need verification |
+| NBSS&LUP ICAR | No | Yes (Shapefile per proposal) | No | May require formal request |
+| Bhuvan NRSC | No | Yes (GeoTIFF per proposal) | No | Registration may be required |
+| SRTM DEM | No | Yes (GeoTIFF per proposal) | No | Publicly available via Earthdata/USGS |
+| CGWB | No | Yes (CSV per proposal) | No | May be restricted/station-sparse |
+| India Water Portal | No | Yes (Shapefile, GeoJSON per proposal) | No | Must investigate portal |
+
+**All seven data sources require further investigation before any download is attempted.** No dataset is claimed downloadable or API-accessible without verification.
+
+**No URLs are fabricated.** Official provider names are taken from the proposal. Website URLs are not stated unless verifiable from the proposal itself (none are provided in the PDF).

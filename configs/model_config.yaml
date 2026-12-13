@@ -1,0 +1,207 @@
+# Model configuration for the eight AI techniques from MSc Thesis proposal 6.pdf Section 4.1
+# All architectures and training configurations are UNRESOLVED (see TD-008 in docs/technical_decisions.md).
+# No model architecture or hyperparameter is assumed.
+
+# Water-yield prediction (time series)
+water_yield:
+  techniques:
+    - name: "LSTM"
+      id: AI-001
+      category: "water_yield_prediction"
+      framework: "tensorflow"
+      status: "unresolved"
+      parameters:
+        layers: null
+        units: null
+        sequence_length: null
+        loss_function: null
+        optimizer: null
+        epochs: null
+        batch_size: null
+        learning_rate: null
+      inputs: ["rainfall", "evapotranspiration", "time_series"]
+      outputs: ["water_yield_prediction"]
+      evaluation_metrics: null
+
+    - name: "GRU"
+      id: AI-002
+      category: "water_yield_prediction"
+      framework: "tensorflow"
+      status: "unresolved"
+      parameters:
+        layers: null
+        units: null
+        sequence_length: null
+        loss_function: null
+        optimizer: null
+        epochs: null
+        batch_size: null
+        learning_rate: null
+      inputs: ["rainfall", "evapotranspiration", "time_series"]
+      outputs: ["water_yield_prediction"]
+      evaluation_metrics: null
+
+# Runoff & recharge modelling
+runoff_recharge:
+  techniques:
+    - name: "Random Forest"
+      id: AI-003
+      category: "runoff_modelling"
+      framework: "scikit-learn"
+      status: "unresolved"
+      parameters:
+        n_estimators: null
+        max_depth: null
+        max_features: null
+        min_samples_split: null
+        min_samples_leaf: null
+        random_state: null
+      inputs: ["soil", "slope", "rainfall"]
+      outputs: ["runoff"]
+      evaluation_metrics: null
+
+    - name: "XGBoost"
+      id: AI-004
+      category: "runoff_modelling"
+      framework: "xgboost"
+      status: "unresolved"
+      parameters:
+        learning_rate: null
+        n_estimators: null
+        max_depth: null
+        subsample: null
+        colsample_bytree: null
+        random_state: null
+      inputs: ["soil", "slope", "rainfall"]
+      outputs: ["runoff"]
+      evaluation_metrics: null
+
+    - name: "Random Forest"
+      id: AI-005
+      category: "recharge_modelling"
+      framework: "scikit-learn"
+      status: "unresolved"
+      parameters:
+        n_estimators: null
+        max_depth: null
+        max_features: null
+        min_samples_split: null
+        min_samples_leaf: null
+        random_state: null
+      inputs: ["soil", "slope", "rainfall"]
+      outputs: ["recharge"]
+      evaluation_metrics: null
+
+    - name: "XGBoost"
+      id: AI-006
+      category: "recharge_modelling"
+      framework: "xgboost"
+      status: "unresolved"
+      parameters:
+        learning_rate: null
+        n_estimators: null
+        max_depth: null
+        subsample: null
+        colsample_bytree: null
+        random_state: null
+      inputs: ["soil", "slope", "rainfall"]
+      outputs: ["recharge"]
+      evaluation_metrics: null
+
+# Optimal structure siting
+structure_siting:
+  techniques:
+    - name: "Genetic Algorithms"
+      id: AI-007
+      category: "optimal_structure_siting"
+      framework: "custom"
+      status: "unresolved"
+      parameters:
+        population_size: null
+        generations: null
+        crossover_rate: null
+        mutation_rate: null
+        fitness_function: null
+      inputs: ["suitability_layers", "structure_constraints"]
+      outputs: ["siting_recommendations"]
+      evaluation_metrics: null
+
+    - name: "Reinforcement Learning"
+      id: AI-008
+      category: "optimal_structure_siting"
+      framework: "unresolved"
+      status: "unresolved"
+      parameters:
+        state_space: null
+        action_space: null
+        reward_function: null
+        algorithm: null
+        episodes: null
+        learning_rate: null
+        discount_factor: null
+      inputs: ["suitability_layers", "structure_constraints"]
+      outputs: ["siting_policy"]
+      evaluation_metrics: null
+
+# Suitability classification
+suitability_classification:
+  techniques:
+    - name: "CNN"
+      id: AI-009
+      category: "suitability_classification"
+      framework: "tensorflow"
+      status: "unresolved"
+      parameters:
+        architecture: null
+        input_raster_stack: null
+        output_classes: null
+        learning_rate: null
+        epochs: null
+        batch_size: null
+      inputs: ["raster_stack"]
+      outputs: ["suitability_class"]
+      evaluation_metrics: null
+
+    - name: "Decision Trees"
+      id: AI-010
+      category: "suitability_classification"
+      framework: "scikit-learn"
+      status: "unresolved"
+      parameters:
+        max_depth: null
+        criterion: null
+        splitter: null
+        min_samples_split: null
+        min_samples_leaf: null
+        random_state: null
+      inputs: ["tabular_suitability_features"]
+      outputs: ["suitability_class"]
+      evaluation_metrics: null
+
+# Simulation parameters (from proposal Section 4.2)
+simulation:
+  structures:
+    - name: "check_dams"
+      id: SIM-001
+    - name: "farm_ponds"
+      id: SIM-002
+  outputs:
+    - name: "water_retention"
+      id: SIM-003
+    - name: "groundwater_recharge_impact"
+      id: SIM-004
+  time_scales:
+    - name: "seasonal"
+      id: SIM-005
+    - name: "annual"
+      id: SIM-006
+
+# Validation parameters (from proposal Section 4.2)
+validation:
+  techniques:
+    - name: "CGWB comparison"
+      id: VALID-001
+      description: "Compare predicted water levels with CGWB observations"
+    - name: "Cross-validation across dryland regions"
+      id: VALID-002
+      description: "Cross-validate across dryland regions where data permits"

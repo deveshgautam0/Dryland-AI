@@ -1,0 +1,143 @@
+# Data source configuration for all six original sources from MSc Thesis proposal 6.pdf Section 2.1
+# All access methods are UNVERIFIED (see docs/data_sources.md). No dataset is assumed downloadable.
+
+# Data source entries
+sources:
+
+  rainfall_imd:
+    id: DATA-001
+    name: "Rainfall"
+    provider: "India Meteorological Department (IMD)"
+    provider_full: "India Meteorological Department, Ministry of Earth Sciences, Government of India"
+    data_type: "rainfall measurements"
+    format: "CSV"
+    spatial_resolution: null
+    temporal_resolution: null
+    geographic_coverage: "India"
+    access_method: null
+    authentication_required: null
+    licensing: null
+    download_feasible: null
+    api_endpoint: null
+    status: "unverified"
+    notes: "Must investigate IMD official data portal and registration requirements before download."
+
+  evapotranspiration_nasa_power:
+    id: DATA-002
+    name: "Evapotranspiration"
+    provider: "NASA POWER"
+    provider_full: "NASA Prediction Of Worldwide Energy Resources"
+    data_type: "evapotranspiration and related meteorological parameters"
+    format: "CSV, GeoTIFF"
+    spatial_resolution: null
+    temporal_resolution: null
+    geographic_coverage: "Global (includes India)"
+    access_method: null
+    authentication_required: null
+    licensing: null
+    download_feasible: null
+    api_endpoint: null
+    status: "unverified"
+    notes: "NASA POWER API publicly documented but exact parameters and auth requirements need verification."
+
+  soil_type_infiltration_nbsslup:
+    id: DATA-003
+    name: "Soil Type & Infiltration"
+    provider: "NBSS&LUP (ICAR)"
+    provider_full: "National Bureau of Soil Survey and Land Use Planning, Indian Council of Agricultural Research"
+    data_type: "soil type and infiltration"
+    format: "Shapefile"
+    spatial_resolution: null
+    temporal_resolution: "static"
+    geographic_coverage: "India"
+    access_method: null
+    authentication_required: null
+    licensing: null
+    download_feasible: null
+    api_endpoint: null
+    status: "unverified"
+    notes: "Soil data may not be openly downloadable; may require formal request to ICAR/NBSS&LUP."
+
+  land_use_vegetation_bhuvan:
+    id: DATA-004
+    name: "Land Use & Vegetation"
+    provider: "Bhuvan NRSC"
+    provider_full: "Bhuvan, National Remote Sensing Centre (NRSC), ISRO"
+    data_type: "land use and vegetation"
+    format: "GeoTIFF"
+    spatial_resolution: null
+    temporal_resolution: null
+    geographic_coverage: "India"
+    access_method: null
+    authentication_required: null
+    licensing: null
+    download_feasible: null
+    api_endpoint: null
+    status: "unverified"
+    notes: "Bhuvan data access may require registration; bulk download mechanism unclear."
+
+  elevation_slope_srtm:
+    id: DATA-005
+    name: "Elevation & Slope"
+    provider: "SRTM DEM"
+    provider_full: "NASA / USGS Shuttle Radar Topography Mission"
+    data_type: "elevation (DEM); slope derived from DEM"
+    format: "GeoTIFF"
+    spatial_resolution: null
+    temporal_resolution: "static"
+    geographic_coverage: "Global between 56S and 60N (includes India)"
+    access_method: null
+    authentication_required: null
+    licensing: null
+    download_feasible: null
+    api_endpoint: null
+    status: "unverified"
+    notes: "SRTM publicly accessible via Earthdata/USGS but exact access mechanism and resolution product need verification."
+
+  groundwater_cgwb:
+    id: DATA-006
+    name: "Groundwater Levels"
+    provider: "CGWB"
+    provider_full: "Central Ground Water Board, Ministry of Jal Shakti, Government of India"
+    data_type: "groundwater levels"
+    format: "CSV"
+    spatial_resolution: null
+    temporal_resolution: null
+    geographic_coverage: "India"
+    access_method: null
+    authentication_required: null
+    licensing: null
+    download_feasible: null
+    api_endpoint: null
+    status: "unverified"
+    notes: "Groundwater data may be station-sparse in dryland areas; access may be restricted."
+
+  administrative_hydrological_units_india_water_portal:
+    id: DATA-007
+    name: "Administrative & Hydrological Units"
+    provider: "India Water Portal"
+    provider_full: "India Water Portal (Arghyam)"
+    data_type: "administrative and hydrological units"
+    format: "Shapefile, GeoJSON"
+    spatial_resolution: null
+    temporal_resolution: "static"
+    geographic_coverage: "India"
+    access_method: null
+    authentication_required: null
+    licensing: null
+    download_feasible: null
+    api_endpoint: null
+    status: "unverified"
+    notes: "Boundary data vintage and completeness need verification."
+
+# Preprocessing parameters (from proposal Section 2.2)
+preprocessing:
+  common_crs: "EPSG:4326"
+  target_crs: null
+  normalize: true
+  interpolate_missing: true
+  generate_slope: true
+  generate_aspect: true
+  generate_watershed_boundaries: true
+  spatial_alignment: true
+  temporal_alignment: true
