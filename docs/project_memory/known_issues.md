@@ -1,0 +1,46 @@
+# Known Issues
+
+## Missing Datasets
+- No genuine IMD rainfall data downloaded (access unverified — may require IMD portal registration)
+- No genuine NASA POWER data downloaded (API accessible but no retrieval attempted)
+- No genuine data from NBSS&LUP, Bhuvan NRSC, SRTM DEM, CGWB, or India Water Portal (all 5 sources unverified)
+
+## API Access Problems
+- **IMD:** imdlib.get_data() attempts server download but may fail without IMD registration/credentials. Local .grd files must be manually downloaded and placed in data/raw/imd/rain/
+- **NASA POWER:** Public API, no key required, but actual retrieval not yet tested with live requests
+- **NBSS&LUP:** Access method unknown; may require formal request to ICAR/NBSS&LUP
+- **Bhuvan NRSC:** May require registration; bulk download mechanism unclear
+- **SRTM DEM:** Access via USGS EarthExplorer/NASA Earthdata; Earthdata Login may be required
+- **CGWB:** May be restricted; station-sparse in dryland areas
+- **India Water Portal:** Access method unknown; boundary data vintage and completeness unverified
+
+## Unresolved Scientific Questions (TD-001 to TD-012)
+- TD-001: Which watershed to select? (defines scope of all spatial analysis)
+- TD-002: Which years of rainfall data? (temporal scope for LSTM/GRU)
+- TD-003: Which groundwater observations? (validation ground truth from CGWB)
+- TD-004: What spatial resolutions? (determines resampling and alignment)
+- TD-005: Which AGRIF ontology? (required for ontology import)
+- TD-006: Which WaterML version? (required for time-series encoding)
+- TD-007: Jena or RDF4J? (triple store selection)
+- TD-008: Model architectures and hyperparameters? (all 8 AI techniques)
+- TD-009: Hydrological equations and parameters? (simulation fidelity)
+- TD-010: What validation data available? (VALID-001, VALID-002)
+- TD-011: Dash or Streamlit? (dashboard technology)
+- TD-012: CesiumJS or Kepler.gl? (3D visualization)
+
+## Technical Blockers
+- Watershed selection (TD-001) is a prerequisite for meaningful spatial analysis and data subsetting
+- No genuine data downloaded for any of the 7 sources; all processing tested with synthetic fixtures only
+- Hydrological equations (TD-009) not yet selected — needed for check dam, farm pond, retention, and recharge simulations
+- Java/Jena or RDF4J not yet evaluated — needed for ontology triple store (Stage 2)
+
+## Incompatible Libraries
+- None identified
+
+## Failed Installations
+- None identified
+
+## Warnings (non-blocking)
+- Pydantic V1-style @validator validators deprecated in metadata.py (will be removed in Pydantic V3) — migrate to @field_validator
+- xarray Dataset.dims return type changing in future versions — use Dataset.sizes instead
+- rasterio transform PendingDeprecationWarning — use @ matmul instead of * mul operator

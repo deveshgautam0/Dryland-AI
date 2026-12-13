@@ -1,0 +1,90 @@
+# Technical Decisions
+
+## Programming Languages
+- **Python 3.11** — primary language for all data acquisition, processing, modeling, simulation, and visualization
+- **Java 11+** — only if Apache Jena or RDF4J selected for ontology triple store (TD-007, unresolved)
+- **JavaScript** — only if CesiumJS or Kepler.gl selected for 3D visualization (TD-012, unresolved)
+
+## Frameworks and Libraries (Core — installed)
+| Library | Version | Purpose |
+|---------|---------|---------|
+| numpy | 2.4.6 | Numerical computing |
+| pandas | 3.1.2 | Data manipulation |
+| xarray | 2026.9.0 | Labeled multi-dimensional arrays |
+| netCDF4 | 1.7.5.1 | NetCDF file I/O |
+| rasterio | 1.4.4 | GeoTIFF raster I/O |
+| scipy | 1.17.1 | Scientific computing |
+| matplotlib | 3.11.2 | Plotting |
+| scikit-learn | (in requirements.txt) | ML models (RF, DT) |
+| xgboost | (in requirements-optional.txt) | Gradient boosting |
+| tensorflow | (in requirements-optional.txt) | LSTM, GRU, CNN |
+| rdflib | (in requirements.txt) | RDF handling |
+| requests | (in requirements.txt) | HTTP API client |
+| pydantic | 2.14.4 | Config validation |
+| python-dotenv | (in requirements.txt) | Environment variables |
+| pytest | 9.2.0 | Testing |
+| jupyter | (in requirements-optional.txt) | Notebooks |
+| streamlit | (in requirements-optional.txt) | Dashboard (TD-011) |
+| imdlib | 0.4.0 | IMD gridded rainfall data |
+
+## Library Versions (Optional — not installed)
+| Library | Version | Purpose |
+|---------|---------|---------|
+| tensorflow | >=2.15,<2.17 | Deep learning (LSTM, GRU, CNN) |
+| torch | >=2.1,<2.4 | Alternative deep learning |
+| torch-geometric | — | PyTorch Geometric (per proposal Page 2) |
+| xgboost | >=2.0,<3.0 | Gradient boosting |
+| streamlit | >=1.28,<2.0 | Dashboard |
+| jupyter | >=1.0,<2.0 | Notebooks |
+| plotly | >=5.0,<6.0 | Interactive plotting |
+
+## Data Formats
+| Data Type | Format | Location |
+|-----------|--------|----------|
+| IMD rainfall (raw) | .grd binary | data/raw/imd/ |
+| IMD rainfall (processed) | NetCDF, CSV, GeoTIFF | data/processed/imd/ |
+| NASA POWER (raw) | JSON | data/raw/nasa_power/ |
+| NASA POWER (processed) | CSV, NetCDF | data/processed/nasa_power/ |
+| Configuration | YAML | configs/ |
+| Environment variables | .env | (not committed) |
+
+## CRS Decisions
+- Default CRS: EPSG:4326 (WGS84)
+- Target CRS: TBD (TD-004 — spatial resolutions unresolved)
+- All spatial outputs must record CRS metadata (development rule 7)
+- IMD data: EPSG:4326 (0.25° grid)
+- NASA POWER data: EPSG:4326 (0.5° × 0.625° grid)
+
+## Ontology Namespaces (Planned — not implemented)
+- SWEET — water cycles & climate terminology
+- GeoSPARQL — spatial reasoning
+- SSN/SOSA — sensor data
+- AGRIF — agricultural ontology (exact vocabulary TBD — TD-005)
+- WaterML — hydrological time-series (version TBD — TD-006)
+- Local ontology: DrylandHarvesting.owl (Protégé)
+
+## Database Decisions
+- No database planned for current stage
+- File-based storage: data/raw/, data/processed/, data/outputs/
+- Apache Jena OR RDF4J for RDF triple store (TD-007, unresolved — Stage 2)
+
+## Model Architecture Decisions (Planned — not implemented)
+All 8 AI techniques listed in model_config.yaml are marked "unresolved":
+- LSTM: architecture TBD (TD-008)
+- GRU: architecture TBD (TD-008)
+- Random Forest (runoff/recharge): hyperparameters TBD (TD-008)
+- XGBoost (runoff/recharge): hyperparameters TBD (TD-008)
+- Genetic Algorithms: parameters TBD (TD-008)
+- Reinforcement Learning: algorithm TBD (TD-008)
+- CNN (suitability): architecture TBD (TD-008)
+- Decision Trees: hyperparameters TBD (TD-008)
+
+## Reasons Behind Key Decisions
+
+1. **Python 3.11** — Required by Prompt 2 specification; compatible with imdlib 0.4.0 and core geospatial stack
+2. **imdlib 0.4.0** — Only available Python library for IMD gridded .grd data; installed and tested
+3. **NASA POWER REST API** — Public, no authentication required; documented at power.larc.nasa.gov
+4. **No database yet** — File-based storage sufficient for Stage 1; database decision deferred to Stage 2 if needed
+5. **JSON format for NASA POWER** — Easiest to parse; CSV also available from API
+6. **EVPTRNS conversion** — W/m² energy flux converted to mm/day using latent heat of vaporization (2.45e6 J/kg) — documented as derived estimate, not direct measurement
+7. **Source values preserved** — IMD and NASA POWER rainfall never merged/averaged (meteorological_alignment.py)
