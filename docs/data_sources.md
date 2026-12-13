@@ -12,18 +12,22 @@ This document investigates each of the six original data sources identified in t
 |-------|-------|
 | Original PDF reference | Page 1, Section 2.1 — "Rainfall, Evapotranspiration | IMD, NASA POWER | CSV, GeoTIFF" |
 | Official provider | India Meteorological Department (IMD), Ministry of Earth Sciences, Government of India |
-| Data type | Rainfall measurements |
-| Available format | CSV (per proposal) |
-| Spatial resolution | Requires investigation |
-| Temporal resolution | Requires investigation |
+| Data type | Gridded daily rainfall measurements |
+| Available format | Binary .grd (IMD native); CSV via imdlib export |
+| Spatial resolution | 0.25° × 0.25° (imdlib GRIDS 'r025') |
+| Temporal resolution | Daily |
 | Geographic coverage | India (dryland regions of interest) |
-| Access method | Requires investigation — IMD data portal or direct contact |
-| Authentication/registration | Requires investigation |
-| Licensing/usage restrictions | Requires investigation |
-| Download/API integration feasibility | Requires investigation |
-| Potential technical limitations | Data access mechanism not yet confirmed |
+| Access method | imdlib.get_data() (server download) or imdlib.open_data() (local .grd files) |
+| Authentication/registration | May require IMD portal registration; server download may fail without credentials |
+| Licensing/usage restrictions | Requires verification with IMD |
+| Download/API integration feasibility | imdlib 0.4.0 available on PyPI; get_data() attempts server download, open_data() reads local files |
+| Potential technical limitations | Server download may fail if IMD changes API or requires auth; manual .grd download may be needed |
 
-**Status:** Access method not verified. Must investigate IMD official data portal (e.g., mausam.imd.gov.in or data.imd.gov.in) and registration requirements before download.
+**Status:** PARTIALLY VERIFIED. imdlib 0.4.0 installed and tested. Server download via `imdlib.get_data()` not tested (no IMD credentials). Local file ingestion via `imdlib.open_data()` implemented and tested with synthetic fixtures.
+
+**Implementation:** `src/data_acquisition/imd_client.py` provides `IMDClient` with `download()` (server) and `open_local()` (local files) methods. Processing in `src/data_acquisition/imd_processor.py`. Visualization in `src/visualization/rainfall_visualizer.py`. Tests in `tests/test_imd_client.py` and `tests/test_imd_processor.py`.
+
+**Access notes:** imdlib.get_data() contacts the IMD server directly and may fail without IMD registration. imdlib.open_data() reads locally downloaded .grd files. Users must manually download IMD .grd files from the IMD portal and place them in `data/raw/imd/rain/` if server download fails.
 
 ---
 
@@ -157,7 +161,7 @@ This document investigates each of the six original data sources identified in t
 
 | Source | Access Method Verified | Format Confirmed | Resolution Verified | Notes |
 |--------|----------------------|------------------|---------------------|-------|
-| IMD | No | Yes (CSV per proposal) | No | Must investigate IMD portal |
+| IMD | Partially | Yes (.grd via imdlib; CSV export) | 0.25° × 0.25° | imdlib 0.4.0 installed; server download untested (no credentials) |
 | NASA POWER | No | Yes (CSV, GeoTIFF per proposal) | No | API endpoints need verification |
 | NBSS&LUP ICAR | No | Yes (Shapefile per proposal) | No | May require formal request |
 | Bhuvan NRSC | No | Yes (GeoTIFF per proposal) | No | Registration may be required |

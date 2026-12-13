@@ -9,18 +9,18 @@ sources:
     name: "Rainfall"
     provider: "India Meteorological Department (IMD)"
     provider_full: "India Meteorological Department, Ministry of Earth Sciences, Government of India"
-    data_type: "rainfall measurements"
-    format: "CSV"
-    spatial_resolution: null
-    temporal_resolution: null
+    data_type: "gridded daily rainfall measurements"
+    format: "Binary .grd (IMD native); CSV via imdlib export"
+    spatial_resolution: "0.25 degree"
+    temporal_resolution: "daily"
     geographic_coverage: "India"
-    access_method: null
-    authentication_required: null
-    licensing: null
-    download_feasible: null
+    access_method: "imdlib.get_data() (server) or imdlib.open_data() (local .grd)"
+    authentication_required: "May require IMD portal registration"
+    licensing: "Requires verification with IMD"
+    download_feasible: "imdlib 0.4.0 available; server download untested without credentials"
     api_endpoint: null
-    status: "unverified"
-    notes: "Must investigate IMD official data portal and registration requirements before download."
+    status: "partially_verified"
+    notes: "imdlib 0.4.0 installed and tested. Server download via get_data() not tested (no IMD credentials). Local file ingestion via open_data() implemented and tested with synthetic fixtures."
 
   evapotranspiration_nasa_power:
     id: DATA-002
