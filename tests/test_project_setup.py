@@ -175,8 +175,8 @@ def test_load_data_sources(config_loader: ConfigLoader) -> None:
     assert isinstance(rainfall, DataSource)
     assert rainfall.id == "DATA-001"
     assert rainfall.provider == "India Meteorological Department (IMD)"
-    assert rainfall.format == "CSV"
-    assert rainfall.status == "unverified"
+    assert rainfall.format == "Binary .grd (IMD native); CSV via imdlib export"
+    assert rainfall.status == "partially_verified"
 
 
 def test_load_model_config(config_loader: ConfigLoader) -> None:
