@@ -99,36 +99,36 @@ sources:
     name: "Groundwater Levels"
     provider: "CGWB"
     provider_full: "Central Ground Water Board, Ministry of Jal Shakti, Government of India"
-    data_type: "groundwater levels"
+    data_type: "groundwater levels (observation well measurements)"
     format: "CSV"
-    spatial_resolution: null
-    temporal_resolution: null
+    spatial_resolution: "station-based point data"
+    temporal_resolution: "quarterly (manual); hourly/six-hourly (telemetry)"
     geographic_coverage: "India"
-    access_method: null
-    authentication_required: null
-    licensing: null
-    download_feasible: null
-    api_endpoint: null
-    status: "unverified"
-    notes: "Groundwater data may be station-sparse in dryland areas; access may be restricted."
+    access_method: "NWIC portal (https://nwdp.nwic.gov.in/), CGWB website (https://www.cgwb.gov.in/), India-WRIS Portal"
+    authentication_required: "May require registration"
+    licensing: "Open Data Commons Attribution License / NDSAP"
+    download_feasible: "Manual CSV download from NWIC/CGWB"
+    api_endpoint: "https://nwdp.nwic.gov.in/"
+    status: "partially_verified"
+    notes: "CGWB data sources verified through NWIC portal listing 7 CGWB datasets. 'Ground Water Level (Manual - Quarterly)' CSV files available state-wise covering ~1991-2020+. India Data Portal lists CGWB groundwater data with 22,965 observation wells, quarterly since 1969, 2013-2022 coverage. CRITICAL: CGWB groundwater levels are GENUINE MEASUREMENTS from observation wells — not model output, not synthetic data. Units: meters (depth to water level below ground level). Contact: gisndc-cgwb@nic.in."
 
   administrative_hydrological_units_india_water_portal:
     id: DATA-007
     name: "Administrative & Hydrological Units"
-    provider: "India Water Portal"
-    provider_full: "India Water Portal (Arghyam)"
-    data_type: "administrative and hydrological units"
-    format: "Shapefile, GeoJSON"
-    spatial_resolution: null
+    provider: "India Water Portal / NWIC"
+    provider_full: "India Water Portal / National Water Data Portal (NWIC), Ministry of Jal Shakti"
+    data_type: "administrative and hydrological units (vector boundaries)"
+    format: "Shapefile, GeoJSON, KML"
+    spatial_resolution: "vector boundaries (state, district, basin, sub-basin, watershed)"
     temporal_resolution: "static"
     geographic_coverage: "India"
-    access_method: null
-    authentication_required: null
-    licensing: null
-    download_feasible: null
-    api_endpoint: null
-    status: "unverified"
-    notes: "Boundary data vintage and completeness need verification."
+    access_method: "NWIC portal (https://nwdp.nwic.gov.in/), OGD Platform (https://data.gov.in/)"
+    authentication_required: "May require registration"
+    licensing: "NDSAP (National Data Sharing and Accessibility Policy)"
+    download_feasible: "Manual download from NWIC/OGD portal"
+    api_endpoint: "https://nwdp.nwic.gov.in/"
+    status: "partially_verified"
+    notes: "NWIC portal verified with boundary datasets: State Boundary, District Boundary, Basin, Hydrological Boundaries, Village Boundary, Sub District Boundary, River polygon, River Network, Surface Waterbodies, Aquifer Spread Area — all in GeoJSON, KML, and/or Shapefile formats. CRITICAL: India Water Portal provides boundaries only — not groundwater or rainfall data. Boundary vintage and completeness must be verified per study area. Watershed boundaries from India-WRIS are at 1:50,000 scale."
 
 # Preprocessing parameters (from proposal Section 2.2)
 preprocessing:

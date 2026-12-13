@@ -223,7 +223,48 @@
 - No genuine Bhuvan or SRTM data downloaded (access unverified — registration required)
 - Bhuvan NRSC and SRTM remain the original required sources; no ESA WorldCover or other DEM substitution
 
-**Remaining Work:** Prompt 7 (CGWB groundwater integration) or resolve TD-001/TD-003 before continuing
+**Remaining Work:** Prompt 8 (Ontology layer - DrylandHarvesting.owl in Protégé) or resolve TD-001/TD-003 before continuing
+
+---
+
+## Prompt 7 — CGWB Groundwater & India Water Portal Boundary Integration
+
+**Objective:** Implement CGWB groundwater data (DATA-006) and India Water Portal boundary data (DATA-007) integration, plus a common preprocessing pipeline for all data sources.
+
+**Execution Date:** 2026-12-13
+
+**Files Changed:**
+- Created: src/data_acquisition/cgwb_client.py
+- Created: src/data_acquisition/cgwb_processor.py
+- Created: src/data_acquisition/india_water_portal_client.py
+- Created: src/preprocessing/common_pipeline.py
+- Created: tests/test_cgwb_client.py
+- Created: tests/test_cgwb_processor.py
+- Created: tests/test_iwp_client.py
+- Created: tests/test_common_pipeline.py
+- Created: notebooks/05_cgwb_iwp_exploration.ipynb
+- Created: data/raw/cgwb/, data/processed/cgwb/ directories
+- Created: data/raw/india_water_portal/, data/processed/india_water_portal/ directories
+- Updated: src/data_acquisition/__init__.py
+- Updated: src/preprocessing/__init__.py
+- Updated: configs/data_sources.yaml (CGWB and India Water Portal entries)
+- Updated: docs/data_sources.md (CGWB and India Water Portal sections)
+
+**Tests Performed:** 19 tests in tests/test_cgwb_client.py + 16 tests in tests/test_cgwb_processor.py + 19 tests in tests/test_iwp_client.py + 20 tests in tests/test_common_pipeline.py — all passed (74 new tests)
+
+**Results:**
+- CGWB source investigated: NWIC portal verified at https://nwdp.nwic.gov.in/. CSV format available for "Ground Water Level (Manual - Quarterly)". 22,965 observation wells, quarterly since 1969, 2013-2022 coverage on India Data Portal. DOIs and data dictionaries verified.
+- CGWB client: ingest_file() (CSV), column standardization, date parsing, missing-value identification, spatial filtering by state/date/location, water level validation, acquisition checklist
+- CGWB processor: daily/monthly/annual aggregation, station statistics, spatial filtering, unique station extraction, NetCDF/CSV output, metadata
+- Critical distinction documented: CGWB groundwater levels are GENUINE MEASUREMENTS from observation wells — not model output, not synthetic data. Units: meters (depth to water level below ground level).
+- India Water Portal source investigated: NWIC portal verified at https://nwdp.nwic.gov.in/. Boundary datasets (State, District, Basin, Hydrological Boundaries, Village Boundary, Sub District Boundary, River polygon, River Network, Surface Waterbodies, Aquifer Spread Area) in GeoJSON, KML, SHP formats. NDSAP license.
+- India Water Portal client: ingest_file() (shapefile/GeoJSON/KML), attribute inspection, CRS inspection, geometry validation, spatial clipping, boundary type classification, acquisition checklist
+- Critical distinction documented: India Water Portal provides boundaries only — not groundwater or rainfall data. Boundary vintage/completeness must be verified per study area.
+- Common preprocessing pipeline: CRS validation/transformation, spatial alignment (rasters nearest-neighbor/bilinear, vectors clipped), temporal alignment (inner/outer join), missing-data reporting, duplicate detection, unit consistency checks, quality report generation, metadata preservation, synthetic data marking
+- No genuine CGWB or India Water Portal data downloaded (access unverified — registration/manual download required)
+- CGWB and India Water Portal remain the original required sources; no substitute datasets
+
+**Remaining Work:** Prompt 8 (Ontology layer - DrylandHarvesting.owl in Protégé) or resolve TD-001/TD-003 before continuing
 
 ---
 

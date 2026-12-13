@@ -161,18 +161,30 @@ This document investigates each of the six original data sources identified in t
 |-------|-------|
 | Original PDF reference | Page 1, Section 2.1 — "Groundwater Levels | CGWB | CSV" |
 | Official provider | Central Ground Water Board (CGWB), Ministry of Jal Shakti, Government of India |
-| Data type | Groundwater levels |
-| Available format | CSV (per proposal) |
-| Spatial resolution | Requires investigation (station-based point data) |
-| Temporal resolution | Requires investigation |
+| Data type | Groundwater levels (observation well measurements) |
+| Available format | CSV |
+| Spatial resolution | Station-based point data |
+| Temporal resolution | Quarterly (manual: Jan, Mar/Apr/May, Aug, Nov); Hourly/Six-hourly (telemetry) |
 | Geographic coverage | India |
-| Access method | Requires investigation — CGWB website or data portal |
-| Authentication/registration | Requires investigation |
-| Licensing/usage restrictions | Requires investigation |
-| Download/API integration feasibility | Requires investigation |
-| Potential technical limitations | Groundwater data may be station-sparse in dryland areas; access may be restricted |
+| Access method | National Water Data Portal (https://nwdp.nwic.gov.in/), CGWB website (https://www.cgwb.gov.in/), India-WRIS Portal (https://indiawris.gov.in/wris/#/groundWater) |
+| Authentication/registration | Registration may be required |
+| Licensing/usage restrictions | Open Data Commons Attribution License (India Data Portal); NDSAP |
+| Download/API integration feasibility | Manual CSV download from NWIC/CGWB; some regional files available |
+| Potential technical limitations | Groundwater data may be station-sparse in dryland areas; data is genuine measurements — not model output |
 
-**Status:** Access method not verified. Must investigate CGWB (cgwb.gov.in) groundwater data availability and access process.
+**Status:** PARTIALLY VERIFIED. CGWB data sources verified through NWIC portal (nwdp.nwic.gov.in) listing 7 CGWB datasets including "Ground Water Level (Manual - Quarterly)" with CSV format, state-wise files covering ~1991-2020+, and India Data Portal listing CGWB groundwater data with 22,965 observation wells, quarterly measurements since 1969, 2013-2022 coverage.
+
+**Critical distinction — Genuine measurements:**
+- CGWB provides GROUNDWATER LEVEL OBSERVATIONS (measured depth to water)
+- These are GENUINE MEASUREMENTS from observation wells — NOT model output, NOT synthetic data
+- Values must be preserved as-is; no fabrication or substitution
+- Station-sparse in some dryland areas — coverage must be verified per study area
+
+**Data fields:** Date, Station Name/Code, State/District, Latitude/Longitude, Basin/Sub-basin, Depth to Water Level (meters), Level Difference (meters)
+
+**Implementation:** `src/data_acquisition/cgwb_client.py` provides `CGWBClient` with `ingest_file()` (CSV), column standardization, date parsing, missing-value identification, spatial filtering by state/date/location, water level validation, acquisition checklist. Processing in `src/data_acquisition/cgwb_processor.py` (daily/monthly/annual aggregation, station statistics, spatial clipping, NetCDF/CSV output, metadata). Tests in `tests/test_cgwb_client.py` and `tests/test_cgwb_processor.py`. Notebook: `notebooks/05_cgwb_iwp_exploration.ipynb`.
+
+**Access notes:** Data must be manually downloaded from NWIC portal or CGWB website. No scraping of restricted websites or bypassing access controls. Place downloaded files in `data/raw/cgwb/`.
 
 ---
 
@@ -181,19 +193,29 @@ This document investigates each of the six original data sources identified in t
 | Field | Value |
 |-------|-------|
 | Original PDF reference | Page 1, Section 2.1 — "Administrative & Hydrological Units | India Water Portal | Shapefile, GeoJSON" |
-| Official provider | India Water Portal (Arghyam) |
-| Data type | Administrative and hydrological units |
-| Available format | Shapefile, GeoJSON (per proposal) |
-| Spatial resolution | Requires investigation (vector boundaries) |
+| Official provider | India Water Portal / National Water Data Portal (NWIC), Ministry of Jal Shakti |
+| Data type | Administrative and hydrological units (vector boundaries) |
+| Available format | Shapefile, GeoJSON, KML |
+| Spatial resolution | Vector boundaries (state, district, basin, sub-basin, watershed levels) |
 | Temporal resolution | Static (boundaries may change over time) |
 | Geographic coverage | India |
-| Access method | Requires investigation — India Water Portal website |
-| Authentication/registration | Requires investigation |
-| Licensing/usage restrictions | Requires investigation |
-| Download/API integration feasibility | Requires investigation |
-| Potential technical limitations | Boundary data vintage and completeness need verification |
+| Access method | National Water Data Portal (https://nwdp.nwic.gov.in/), OGD Platform (https://data.gov.in/) |
+| Authentication/registration | Registration may be required |
+| Licensing/usage restrictions | NDSAP (National Data Sharing and Accessibility Policy) |
+| Download/API integration feasibility | Manual download from NWIC/OGD portal |
+| Potential technical limitations | Boundary data vintage and completeness need verification; not all boundary types available at all scales |
 
-**Status:** Access method not verified. Must investigate India Water Portal data download availability.
+**Status:** PARTIALLY VERIFIED. NWIC portal (nwdp.nwic.gov.in) verified with boundary datasets including State Boundary, District Boundary, Basin, Hydrological Boundaries, Village Boundary, Sub District Boundary, River polygon, River Network, Surface Waterbodies, Aquifer Spread Area — all in GeoJSON, KML, and/or Shapefile formats.
+
+**Critical distinction — Boundaries only:**
+- India Water Portal/NWIC provides ADMINISTRATIVE AND HYDROLOGICAL BOUNDARIES only
+- These are vector polygon boundaries — NOT groundwater levels or rainfall
+- Boundary vintage and completeness must be verified per study area
+- Watershed boundaries from India-WRIS are at 1:50,000 scale
+
+**Implementation:** `src/data_acquisition/india_water_portal_client.py` provides `IndiaWaterPortalClient` with `ingest_file()` (shapefile/GeoJSON/KML), attribute inspection, CRS inspection, geometry validation, spatial clipping, boundary type classification, acquisition checklist. Tests in `tests/test_iwp_client.py`. Notebook: `notebooks/05_cgwb_iwp_exploration.ipynb`.
+
+**Access notes:** Data must be manually downloaded from NWIC/OGD portal. No scraping of restricted websites or bypassing access controls. Place downloaded files in `data/raw/india_water_portal/`.
 
 ---
 
@@ -206,8 +228,8 @@ This document investigates each of the six original data sources identified in t
 | NBSS&LUP ICAR | Partially | Yes (Shapefile, GeoPackage, GeoParquet) | 1:250K national; 1:50K districts; 1:10K blocks | Bhoomi Geoportal verified; manual download only; classification attributes only (no direct infiltration) |
 | Bhuvan NRSC | Partially | Yes (GeoTIFF via WMS; Shapefile via ALanCRIT) | 25m (50K); ~250m (250K) | WMS API verified; registration required; classification attributes only |
 | SRTM DEM | Partially | Yes (GeoTIFF via EarthExplorer/M2M) | 30m (1-arc-sec US); 90m (3-arc-sec global) | M2M API documented; ERS registration required; elevation in meters |
-| CGWB | No | Yes (CSV per proposal) | No | May be restricted/station-sparse |
-| India Water Portal | No | Yes (Shapefile, GeoJSON per proposal) | No | Must investigate portal |
+| CGWB | Partially | Yes (CSV via NWIC/CGWB) | Station-based point data | NWIC portal verified; CSV format; station-sparse in dryland areas; genuine measurements only |
+| India Water Portal | Partially | Yes (Shapefile, GeoJSON, KML via NWIC/OGD) | Vector boundaries (state/district/basin/watershed) | NWIC portal verified; boundary datasets available; vintage/completeness varies |
 
 **All seven data sources require further investigation before any download is attempted.** No dataset is claimed downloadable or API-accessible without verification.
 

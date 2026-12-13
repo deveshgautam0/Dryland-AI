@@ -38,8 +38,8 @@ Nine-layer system architecture (see docs/system_architecture.md):
 | DATA-003 | NBSS&LUP (ICAR) | Soil type & infiltration | Shapefile, GeoPackage, GeoParquet | Partially verified |
 | DATA-004 | Bhuvan NRSC | Land use & vegetation | GeoTIFF, Shapefile | Partially verified (WMS API) |
 | DATA-005 | SRTM DEM | Elevation & slope | GeoTIFF | Partially verified (M2M API) |
-| DATA-006 | CGWB | Groundwater levels | CSV | Unverified |
-| DATA-007 | India Water Portal | Admin & hydrological units | Shapefile, GeoJSON | Unverified |
+| DATA-006 | CGWB | Groundwater levels | CSV | Partially verified (NWIC portal) |
+| DATA-007 | India Water Portal | Admin & hydrological units | Shapefile, GeoJSON, KML | Partially verified (NWIC portal) |
 
 ## Required Ontology Technologies (5+)
 

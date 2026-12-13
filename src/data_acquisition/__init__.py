@@ -41,6 +41,20 @@ from .srtm_processor import (
     SRTMProcessor,
     SRTMProcessorError,
 )
+from .cgwb_client import (
+    CGWBClient,
+    CGWBClientError,
+    CGWBDataNotAvailableError,
+)
+from .cgwb_processor import (
+    CGWBProcessor,
+    CGWBProcessorError,
+)
+from .india_water_portal_client import (
+    IndiaWaterPortalClient,
+    IndiaWaterPortalClientError,
+    IndiaWaterPortalDataNotAvailableError,
+)
 
 __all__ = [
     "IMDClient",
@@ -71,4 +85,12 @@ __all__ = [
     "SRTMDataNotAvailableError",
     "SRTMProcessor",
     "SRTMProcessorError",
+    "CGWBClient",
+    "CGWBClientError",
+    "CGWBDataNotAvailableError",
+    "CGWBProcessor",
+    "CGWBProcessorError",
+    "IndiaWaterPortalClient",
+    "IndiaWaterPortalClientError",
+    "IndiaWaterPortalDataNotAvailableError",
 ]

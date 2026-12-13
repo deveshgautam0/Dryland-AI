@@ -26,7 +26,7 @@
 | jupyter | (in requirements-optional.txt) | Notebooks |
 | streamlit | (in requirements-optional.txt) | Dashboard (TD-011) |
 | imdlib | 0.4.0 | IMD gridded rainfall data |
-| geopandas | 1.2.1 | Vector geospatial data (NBSS&LUP shapefile/GPKG ingestion) |
+| geopandas | 1.2.1 | Vector geospatial data (NBSS&LUP, India Water Portal ingestion) |
 | shapely | 2.2.0 | Geometric operations |
 | pyogrio | 0.13.0 | Vector file I/O backend for geopandas |
 | fiona | 1.10.1 | Vector file I/O backend for geopandas |
@@ -56,6 +56,10 @@
 | Bhuvan LULC (processed) | NetCDF, GeoTIFF | data/processed/bhuvan/ |
 | SRTM DEM (raw) | GeoTIFF via EarthExplorer | data/raw/srtm/ |
 | SRTM DEM (processed) | NetCDF, GeoTIFF | data/processed/srtm/ |
+| CGWB groundwater (raw) | CSV via NWIC/CGWB | data/raw/cgwb/ |
+| CGWB groundwater (processed) | NetCDF, CSV | data/processed/cgwb/ |
+| India Water Portal boundaries (raw) | Shapefile, GeoJSON, KML | data/raw/india_water_portal/ |
+| India Water Portal boundaries (processed) | GeoPackage, CSV | data/processed/india_water_portal/ |
 | Configuration | YAML | configs/ |
 | Environment variables | .env | (not committed) |
 
@@ -68,6 +72,32 @@
 - NBSS&LUP soil data: EPSG:4326 (1:250K GeoParquet dataset)
 - Bhuvan LULC data: EPSG:4326 (WMS GetMap CRS)
 - SRTM DEM data: EPSG:4326 (WGS84 horizontal datum)
+- CGWB groundwater data: EPSG:4326 (station coordinates in degrees)
+- India Water Portal boundary data: EPSG:4326 (GeoJSON/KML/SHP downloads)
+
+## CGWB-Specific Decisions
+
+1. **No automated download** — CGWB data must be manually downloaded from NWIC portal or CGWB website. No scraping of restricted websites.
+2. **Genuine measurements** — CGWB provides groundwater level observations from monitoring wells. Values are genuine measurements — never fabricate or substitute with synthetic data.
+3. **Station-sparse coverage** — CGWB observation wells may be sparse in dryland areas. Coverage must be verified per watershed.
+4. **Units** — Depth to water level in meters below ground level.
+
+## India Water Portal-Specific Decisions
+
+1. **No automated download** — Boundary data must be manually downloaded from NWIC/OGD portal. No scraping of restricted websites.
+2. **Boundaries only** — India Water Portal provides administrative and hydrological boundaries only — not groundwater levels or rainfall.
+3. **Boundary vintage** — Completeness and vintage must be verified per study area. Watershed boundaries from India-WRIS are at 1:50,000 scale.
+4. **License** — NDSAP (National Data Sharing and Accessibility Policy).
+
+## Common Preprocessing Pipeline Decisions
+
+1. **Data categories** — raw, cleaned, derived, synthetic. Synthetic data is clearly marked and never presented as research observations.
+2. **CRS** — All spatial data reprojected to EPSG:4326 for consistency.
+3. **Spatial alignment** — Rasters aligned via nearest-neighbor (categorical) or bilinear (continuous) resampling. Vectors clipped to common bounding box.
+4. **Temporal alignment** — Time series aligned to common time axis using inner or outer join.
+5. **Missing data** — Identified but not interpolated. Quality reports document missing data percentage.
+6. **Duplicates** — Detected and can be removed with explicit configuration.
+7. **Units** — Explicitly documented and validated against expected values.
 
 ## Soil-Specific Decisions
 
