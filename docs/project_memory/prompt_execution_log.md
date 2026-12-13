@@ -151,7 +151,39 @@
 - Next steps documented in order
 - Known issues and blockers recorded
 
-**Remaining Work:** Prompt 5 (NBSS&LUP soil data integration) or resolve TD-001/TD-003 before continuing
+**Remaining Work:** Prompt 5b (NBSS&LUP soil data integration) or resolve TD-001/TD-003 before continuing
+
+---
+
+## Prompt 5b — NBSS&LUP (ICAR) Soil Data Integration
+
+**Objective:** Implement soil data ingestion from NBSS&LUP (ICAR) — Requirement DATA-003 from the original proposal.
+
+**Execution Date:** 2026-12-13
+
+**Files Changed:**
+- Created: src/data_acquisition/soil_client.py
+- Created: src/data_acquisition/soil_processor.py
+- Created: tests/test_soil_client.py
+- Created: tests/test_soil_processor.py
+- Created: notebooks/03_soil_data_exploration.ipynb
+- Created: data/raw/nbss_lup/, data/processed/nbss_lup/ directories
+- Updated: configs/data_sources.yaml (NBSS&LUP entry)
+- Updated: docs/data_sources.md (NBSS&LUP section)
+
+**Tests Performed:** 19 tests in tests/test_soil_client.py + 17 tests in tests/test_soil_processor.py — all passed
+
+**Results:**
+- NBSS&LUP source investigated: Bhoomi Geoportal verified at https://bhoomigeoportal-nbsslup.in/
+- 1:250K soil map: 41,984 polygons with 38 attributes (taxonomy, depth, texture, pH, drainage, slope, erosion, salinity, parent material, stoniness, flooding, temperature regime)
+- CRS: EPSG:4326 for the GeoParquet dataset
+- Soil client: ingest_file() (shapefile/GeoPackage/GeoParquet), attribute inspection, CRS inspection, geometry validation, spatial clipping, soil classification extraction, acquisition checklist
+- Soil processor: soil property interpretation (available vs. estimated), runoff/recharge class mapping, spatial processing, CRS validation, missing attribute identification, GeoPackage/CSV/NetCDF output, metadata
+- Critical distinction documented: NBSS&LUP provides CLASSIFICATION attributes only — NOT direct infiltration rates (mm/hr). Infiltration must be estimated using pedotransfer functions with authoritative references.
+- No genuine NBSS&LUP data downloaded (access unverified — manual download or formal request required)
+- NBSS&LUP remains the original required source; no SoilGrids substitution
+
+**Remaining Work:** Prompt 6 (Bhuvan NRSC land use integration) or resolve TD-001/TD-003 before continuing
 
 ---
 

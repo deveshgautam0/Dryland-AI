@@ -8,7 +8,8 @@
 | Prompt 2 | Project foundation, environment configuration, software architecture | COMPLETE | 2026-12-13 |
 | Prompt 3 | IMD rainfall data integration | COMPLETE | 2026-12-13 |
 | Prompt 4 | NASA POWER meteorological and ET data integration | COMPLETE | 2026-12-13 |
-| Prompt 5 | Project memory and context management | IN PROGRESS | — |
+| Prompt 5a | Project memory and context management system | COMPLETE | 2026-12-13 |
+| Prompt 5b | NBSS&LUP (ICAR) soil data integration | COMPLETE | 2026-12-13 |
 
 ## Files Created
 
@@ -68,7 +69,7 @@
 - data/raw/nasa_power/, data/processed/nasa_power/ directories
 - Updated configs/data_sources.yaml, docs/data_sources.md
 
-### Prompt 5 (Project Memory)
+### Prompt 5a (Project Memory)
 - docs/project_memory/PROJECT_MASTER_CONTEXT.md
 - docs/project_memory/progress.md
 - docs/project_memory/technical_decisions.md
@@ -76,6 +77,15 @@
 - docs/project_memory/current_state.md
 - docs/project_memory/next_steps.md
 - docs/project_memory/prompt_execution_log.md
+
+### Prompt 5b (NBSS&LUP Soil Integration)
+- src/data_acquisition/soil_client.py
+- src/data_acquisition/soil_processor.py
+- tests/test_soil_client.py
+- tests/test_soil_processor.py
+- notebooks/03_soil_data_exploration.ipynb
+- data/raw/nbss_lup/, data/processed/nbss_lup/ directories
+- Updated configs/data_sources.yaml, docs/data_sources.md
 
 ## Features Implemented
 
@@ -88,6 +98,8 @@
 | NASA POWER client (API, retry, cache) | src/data_acquisition/nasa_power_client.py | Implemented | 18 tests |
 | NASA POWER processor (parsing, ET conversion, agg) | src/data_acquisition/nasa_power_processor.py | Implemented | 16 tests |
 | Meteorological alignment (IMD vs NASA POWER) | src/preprocessing/meteorological_alignment.py | Implemented | (via notebook) |
+| NBSS&LUP client (shapefile/GPKG/Parquet ingestion) | src/data_acquisition/soil_client.py | Implemented | 19 tests |
+| NBSS&LUP processor (property interp, mapping, output) | src/data_acquisition/soil_processor.py | Implemented | 17 tests |
 | Config loading & validation (pydantic) | src/utils/config_loader.py | Implemented | 5 tests |
 | Path management & directory creation | src/utils/path_manager.py | Implemented | 7 tests |
 | Logging configuration | src/utils/logging_config.py | Implemented | 4 tests |
@@ -95,8 +107,8 @@
 
 ## Features Tested
 
-- All 89 tests pass (55 from Prompts 1-2 + 34 from Prompts 3-4)
-- Test categories: config loading, directory creation, logging, metadata, path handling, IMD client/processor, NASA POWER client/processor
+- **126 tests pass** (25 project setup + 30 IMD + 34 NASA POWER + 37 soil)
+- Test categories: config loading, directory creation, logging, metadata, path handling, IMD client/processor, NASA POWER client/processor, NBSS&LUP client/processor
 
 ## Features Not Implemented
 
@@ -107,12 +119,11 @@
 - Dashboard (Dash or Streamlit)
 - 3D visualization (CesiumJS or Kepler.gl)
 - GeoServer / QGIS integration
-- NBSS&LUP soil data integration
 - Bhuvan NRSC land use integration
 - SRTM DEM integration
 - CGWB groundwater data integration
 - India Water Portal administrative units integration
-- Remaining data source downloads (all 5 unverified sources)
+- Remaining data source downloads (4 unverified sources)
 
 ## Current Development Stage
 
@@ -123,5 +134,6 @@ STAGE 1 — Data acquisition and preprocessing (in progress)
 - Requirements matrix: 51 requirements, all NOT STARTED
 - DATA-001 (IMD): Partially implemented (client + processor ready, no genuine data downloaded)
 - DATA-002 (NASA POWER): Partially implemented (client + processor ready, no genuine data downloaded)
-- DATA-003 through DATA-007: Not started
+- DATA-003 (NBSS&LUP): Partially implemented (client + processor ready, no genuine data downloaded)
+- DATA-004 through DATA-007: Not started
 - All ontology, AI, simulation, visualization, validation requirements: Not started

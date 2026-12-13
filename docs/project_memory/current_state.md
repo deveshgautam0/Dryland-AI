@@ -1,12 +1,12 @@
 # Current State
 
 ## Last Completed Prompt
-Prompt 4 — NASA POWER meteorological and ET data integration (completed 2026-12-13)
+Prompt 5b — NBSS&LUP (ICAR) soil data integration (completed 2026-12-13)
 
 ## What Is Working
 
-- Python 3.11 environment with core dependencies installed
-- Git repository initialized (5 commits)
+- Python 3.11 environment with core dependencies installed (including geopandas, shapely, pyarrow)
+- Git repository initialized (6 commits)
 - All configuration files (settings.yaml, data_sources.yaml, model_config.yaml, .env.example)
 - Config loading with pydantic validation
 - Path management and directory creation
@@ -17,9 +17,11 @@ Prompt 4 — NASA POWER meteorological and ET data integration (completed 2026-1
 - IMD visualization: daily, monthly, annual rainfall plots, spatial maps, summary figure
 - NASA POWER client: API requests, retry/timeout handling, request caching, response validation, error handling
 - NASA POWER processor: JSON parsing, date conversion, missing-value identification, unit validation, ET conversion (W/m² → mm/day), daily/monthly/annual aggregation, NetCDF/CSV output, metadata
-- Meteorological alignment: date range alignment, missing-date detection, IMD vs NASA POWER rainfall comparison (values preserved, never merged)
-- 2 demonstration notebooks (01 IMD, 02 NASA POWER)
-- 89 tests passing across 5 test files
+- Meteorological alignment: date range alignment, missing-date detection, IMD vs NASA POWER comparison (values preserved, never merged)
+- NBSS&LUP client: shapefile/GeoPackage/GeoParquet ingestion, attribute inspection, CRS inspection, geometry validation, spatial clipping, soil classification extraction, acquisition checklist
+- NBSS&LUP processor: soil property interpretation, runoff/recharge class mapping, spatial processing, CRS validation, missing attribute identification, GeoPackage/CSV/NetCDF output, metadata
+- 3 demonstration notebooks (01 IMD, 02 NASA POWER, 03 NBSS&LUP soil)
+- 126 tests passing across 7 test files
 
 ## What Is Incomplete
 
@@ -44,6 +46,8 @@ Prompt 4 — NASA POWER meteorological and ET data integration (completed 2026-1
 - src/data_acquisition/imd_processor.py — IMD data processing
 - src/data_acquisition/nasa_power_client.py — NASA POWER API access
 - src/data_acquisition/nasa_power_processor.py — NASA POWER data processing
+- src/data_acquisition/soil_client.py — NBSS&LUP soil data ingestion
+- src/data_acquisition/soil_processor.py — NBSS&LUP soil data processing
 - src/preprocessing/meteorological_alignment.py — IMD/NASA POWER comparison
 - src/visualization/rainfall_visualizer.py — rainfall visualization
 - All package __init__.py files (10 packages)
@@ -70,18 +74,22 @@ Prompt 4 — NASA POWER meteorological and ET data integration (completed 2026-1
 - tests/test_imd_processor.py (14 tests)
 - tests/test_nasa_power_client.py (18 tests)
 - tests/test_nasa_power_processor.py (16 tests)
+- tests/test_soil_client.py (19 tests)
+- tests/test_soil_processor.py (17 tests)
 
 ### Notebooks
 - notebooks/01_imd_rainfall_exploration.ipynb
 - notebooks/02_nasa_power_exploration.ipynb
+- notebooks/03_soil_data_exploration.ipynb
 
 ### Data Directories (empty — no genuine data)
 - data/raw/imd/, data/processed/imd/
 - data/raw/nasa_power/, data/processed/nasa_power/
+- data/raw/nbss_lup/, data/processed/nbss_lup/
 - data/raw/, data/processed/, data/outputs/ (other sources not yet created)
 
 ## Tests Executed
-- All 89 tests pass (pytest tests/)
+- All 126 tests pass (pytest tests/)
 - 0 tests failing
 
 ## Current Blockers
@@ -91,4 +99,4 @@ Prompt 4 — NASA POWER meteorological and ET data integration (completed 2026-1
 - Ontology triple store (TD-007) not selected
 
 ## Next Immediate Action
-Prompt 5 (this prompt) — project memory system complete. Next development prompt should address Prompt 5 (NBSS&LUP soil data integration) or resolve TD-001/TD-003 before continuing data acquisition.
+Prompt 5b complete. Next development prompt should be Prompt 6 — Bhuvan NRSC land use & vegetation integration (DATA-004), or resolve TD-001/TD-003 before continuing data acquisition.

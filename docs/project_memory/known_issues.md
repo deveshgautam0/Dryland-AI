@@ -3,16 +3,21 @@
 ## Missing Datasets
 - No genuine IMD rainfall data downloaded (access unverified — may require IMD portal registration)
 - No genuine NASA POWER data downloaded (API accessible but no retrieval attempted)
-- No genuine data from NBSS&LUP, Bhuvan NRSC, SRTM DEM, CGWB, or India Water Portal (all 5 sources unverified)
+- No genuine NBSS&LUP soil data downloaded (Bhoomi Geoportal verified but manual download or formal request required)
+- No genuine data from Bhuvan NRSC, SRTM DEM, CGWB, or India Water Portal (all 4 sources unverified)
 
 ## API Access Problems
 - **IMD:** imdlib.get_data() attempts server download but may fail without IMD registration/credentials. Local .grd files must be manually downloaded and placed in data/raw/imd/rain/
 - **NASA POWER:** Public API, no key required, but actual retrieval not yet tested with live requests
-- **NBSS&LUP:** Access method unknown; may require formal request to ICAR/NBSS&LUP
+- **NBSS&LUP:** Bhoomi Geoportal verified at https://bhoomigeoportal-nbsslup.in/. Manual download required or formal request to director-nbsslup@icar.org.in. No automated API. Some data available on payment basis.
 - **Bhuvan NRSC:** May require registration; bulk download mechanism unclear
 - **SRTM DEM:** Access via USGS EarthExplorer/NASA Earthdata; Earthdata Login may be required
 - **CGWB:** May be restricted; station-sparse in dryland areas
 - **India Water Portal:** Access method unknown; boundary data vintage and completeness unverified
+
+## Soil-Specific Issues
+- **Infiltration not directly available** — NBSS&LUP soil map provides classification attributes (texture, depth, drainage classes) but NOT direct infiltration rates (mm/hr). Infiltration must be estimated using pedotransfer functions with authoritative hydrological references.
+- **Scale considerations** — 1:250K (national, 41,984 polygons), 1:50K (50 districts), or 1:10K (146 blocks) — finer scales may be needed for watershed-level analysis.
 
 ## Unresolved Scientific Questions (TD-001 to TD-012)
 - TD-001: Which watershed to select? (defines scope of all spatial analysis)

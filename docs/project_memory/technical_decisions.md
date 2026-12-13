@@ -26,6 +26,11 @@
 | jupyter | (in requirements-optional.txt) | Notebooks |
 | streamlit | (in requirements-optional.txt) | Dashboard (TD-011) |
 | imdlib | 0.4.0 | IMD gridded rainfall data |
+| geopandas | 1.2.1 | Vector geospatial data (NBSS&LUP shapefile/GPKG ingestion) |
+| shapely | 2.2.0 | Geometric operations |
+| pyogrio | 0.13.0 | Vector file I/O backend for geopandas |
+| fiona | 1.10.1 | Vector file I/O backend for geopandas |
+| pyarrow | 26.0.1 | Parquet file support |
 
 ## Library Versions (Optional — not installed)
 | Library | Version | Purpose |
@@ -45,6 +50,8 @@
 | IMD rainfall (processed) | NetCDF, CSV, GeoTIFF | data/processed/imd/ |
 | NASA POWER (raw) | JSON | data/raw/nasa_power/ |
 | NASA POWER (processed) | CSV, NetCDF | data/processed/nasa_power/ |
+| NBSS&LUP soil (raw) | Shapefile, GeoPackage, GeoParquet | data/raw/nbss_lup/ |
+| NBSS&LUP soil (processed) | GeoPackage, CSV, NetCDF | data/processed/nbss_lup/ |
 | Configuration | YAML | configs/ |
 | Environment variables | .env | (not committed) |
 
@@ -54,6 +61,14 @@
 - All spatial outputs must record CRS metadata (development rule 7)
 - IMD data: EPSG:4326 (0.25° grid)
 - NASA POWER data: EPSG:4326 (0.5° × 0.625° grid)
+- NBSS&LUP soil data: EPSG:4326 (1:250K GeoParquet dataset)
+
+## Soil-Specific Decisions
+
+1. **No automated download** — NBSS&LUP data must be manually downloaded from Bhoomi Geoportal or obtained via formal request to ICAR/NBSS&LUP. No scraping of restricted websites.
+2. **Classification vs. measurement** — NBSS&LUP provides soil classification attributes (texture, depth, drainage classes) but NOT direct infiltration rates. Infiltration must be estimated using pedotransfer functions with authoritative references.
+3. **Source values preserved** — Soil classifications are never modified or interpolated.
+4. **Runoff/recharge class mapping** — Simplified classification based on texture/depth/drainage; documented as classification only, not measured rates.
 
 ## Ontology Namespaces (Planned — not implemented)
 - SWEET — water cycles & climate terminology
@@ -88,3 +103,6 @@ All 8 AI techniques listed in model_config.yaml are marked "unresolved":
 5. **JSON format for NASA POWER** — Easiest to parse; CSV also available from API
 6. **EVPTRNS conversion** — W/m² energy flux converted to mm/day using latent heat of vaporization (2.45e6 J/kg) — documented as derived estimate, not direct measurement
 7. **Source values preserved** — IMD and NASA POWER rainfall never merged/averaged (meteorological_alignment.py)
+8. **geopandas 1.2.1** — Vector geospatial data ingestion for NBSS&LUP shapefile/GeoPackage/GeoParquet files
+9. **No NBSS&LUP automated API** — Direct download not implemented; manual download from Bhoomi Geoportal or formal request to ICAR/NBSS&LUP required
+10. **Infiltration not directly available** — NBSS&LUP soil map provides classification attributes only; infiltration estimation requires pedotransfer functions with authoritative references

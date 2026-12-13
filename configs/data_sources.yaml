@@ -45,18 +45,18 @@ sources:
     name: "Soil Type & Infiltration"
     provider: "NBSS&LUP (ICAR)"
     provider_full: "National Bureau of Soil Survey and Land Use Planning, Indian Council of Agricultural Research"
-    data_type: "soil type and infiltration"
-    format: "Shapefile"
-    spatial_resolution: null
+    data_type: "soil type and infiltration (classification attributes)"
+    format: "Shapefile, GeoPackage, GeoParquet"
+    spatial_resolution: "1:250,000 scale (national); 1:50K (50 districts); 1:10K (146 blocks)"
     temporal_resolution: "static"
-    geographic_coverage: "India"
-    access_method: null
-    authentication_required: null
-    licensing: null
-    download_feasible: null
+    geographic_coverage: "India (all 36 States & Union Territories)"
+    access_method: "Manual download from Bhoomi Geoportal (https://bhoomigeoportal-nbsslup.in/) or formal request to ICAR/NBSS&LUP"
+    authentication_required: "May require portal registration"
+    licensing: "Requires verification with NBSS&LUP; some data on payment basis"
+    download_feasible: "Manual download only; no automated API"
     api_endpoint: null
-    status: "unverified"
-    notes: "Soil data may not be openly downloadable; may require formal request to ICAR/NBSS&LUP."
+    status: "partially_verified"
+    notes: "Bhoomi Geoportal verified at https://bhoomigeoportal-nbsslup.in/. 1:250K soil map has 41,984 polygons with 38 attributes (taxonomy, depth, texture, pH, drainage, slope, erosion, salinity, parent material, stoniness, flooding, temperature regime). CRS: EPSG:4326. CRITICAL: Soil map provides CLASSIFICATION attributes only - NOT direct infiltration rates (mm/hr). Infiltration must be estimated using pedotransfer functions with authoritative references. Contact: director-nbsslup@icar.org.in. Some data available on payment basis."
 
   land_use_vegetation_bhuvan:
     id: DATA-004

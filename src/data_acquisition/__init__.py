@@ -14,6 +14,15 @@ from .nasa_power_processor import (
     WATER_DENSITY,
     SECONDS_PER_DAY,
 )
+from .soil_client import (
+    SoilClient,
+    SoilClientError,
+    SoilDataNotAvailableError,
+)
+from .soil_processor import (
+    SoilProcessor,
+    SoilProcessorError,
+)
 
 __all__ = [
     "IMDClient",
@@ -29,4 +38,9 @@ __all__ = [
     "LATENT_HEAT_VAPORIZATION",
     "WATER_DENSITY",
     "SECONDS_PER_DAY",
+    "SoilClient",
+    "SoilClientError",
+    "SoilDataNotAvailableError",
+    "SoilProcessor",
+    "SoilProcessorError",
 ]
