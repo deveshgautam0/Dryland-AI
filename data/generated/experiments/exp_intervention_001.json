@@ -1,0 +1,94 @@
+{
+  "experiment_id": "exp_intervention_001",
+  "experiment_name": "Intervention — All Four Water-Harvesting Structures",
+  "run_timestamp": "2026-12-14T15:29:48.655132+00:00",
+  "random_seed": 42,
+  "software_versions": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scikit-learn": "not_installed",
+    "rdflib": "7.6.0",
+    "pyyaml": "not_installed"
+  },
+  "data_source": "synthetic_test_fixture",
+  "scenario_results": [
+    {
+      "scenario_id": "exp_intervention_001_intervention",
+      "scenario_type": "seasonal",
+      "period_start": "2024-06-01",
+      "period_end": "2024-06-10",
+      "total_rainfall_mm": 119.0,
+      "total_runoff_mm": 1.984937700659512,
+      "total_evapotranspiration_mm": 23.0,
+      "total_infiltration_mm": 94.81506229934048,
+      "total_recharge_m3": 0.0,
+      "total_storage_m3": 71.45775722374242,
+      "total_water_captured_m3": 71.45775722374242,
+      "total_water_stored_m3": 71.45775722374242,
+      "total_water_infiltrated_m3": 0.0,
+      "total_water_losses_m3": 0.0,
+      "water_available_mm": 96.0,
+      "average_structure_utilisation": 0.0,
+      "n_spill_events": 0,
+      "is_simulated": true,
+      "data_source": "synthetic_test_fixture"
+    }
+  ],
+  "optimisation_results": [
+    {
+      "method": "genetic_algorithm",
+      "problem_id": "structure_siting_default",
+      "best_solution": {
+        "n_check_dams": 0,
+        "n_farm_ponds": 1,
+        "check_dam_height_m": 2.4818388241394755,
+        "farm_pond_area_m2": 4748.602531630499,
+        "farm_pond_depth_m": 1.7578854363371428
+      },
+      "best_objective_value": -58.015062299340485,
+      "all_objective_values": {
+        "maximise_total_recharge_m3": -58.015062299340485,
+        "total_recharge_m3": 0.0,
+        "total_storage_m3": 19.849377006595116,
+        "total_cost_inr": 30000.0
+      },
+      "constraint_violations": [],
+      "n_evaluations": 127,
+      "converged": true,
+      "is_simulated": true,
+      "random_seed": 42,
+      "data_source": "synthetic_test_fixture"
+    },
+    {
+      "method": "reinforcement_learning",
+      "problem_id": "structure_siting_default",
+      "best_solution": {
+        "n_check_dams": 1,
+        "n_farm_ponds": 15,
+        "check_dam_height_m": 2.7555137590082093,
+        "farm_pond_area_m2": 8600.119407122686,
+        "farm_pond_depth_m": 3.7894721162374556
+      },
+      "best_objective_value": 0.0,
+      "all_objective_values": {
+        "total_recharge_m3": 0.0,
+        "total_storage_m3": 309.6502813028838,
+        "total_cost_inr": 500000.0
+      },
+      "constraint_violations": [],
+      "n_evaluations": 442,
+      "converged": true,
+      "is_simulated": true,
+      "random_seed": 42,
+      "data_source": "synthetic_test_fixture"
+    }
+  ],
+  "execution_status": "completed",
+  "limitations": [
+    "All data is synthetic test fixtures — no genuine data downloaded for any of the 7 data sources.",
+    "Results are simulated outputs — not field-validated observations.",
+    "Hydrological parameters use documented assumed values — site-specific calibration needed before production use.",
+    "AI models (AI-001 to AI-010) are not trained — architecture defined but hyperparameters unresolved."
+  ]
+}

@@ -1,0 +1,99 @@
+# Experiment Configuration: Rainfall Variation — Climate Sensitivity
+# SIM-005 (seasonal), SIM-006 (annual)
+#
+# Tests sensitivity to different rainfall conditions (50%, 100%, 150%
+# of baseline) — addressing climate variability scenarios.
+#
+# WARNING: All data is synthetic test fixtures. NOT real observations.
+# Do not present results as real-world measurements.
+
+experiment_id: exp_rainfall_var_001
+experiment_name: "Rainfall Variation — Climate Sensitivity"
+description: |
+  Tests simulation sensitivity to rainfall variation (50%, 100%, 150%
+  of baseline) with check dam and farm pond intervention.
+  All data is synthetic test fixtures.
+created_at: 2026-12-14T14:34:00Z
+random_seed: 42
+
+data:
+  data_source: synthetic_test_fixture
+  is_synthetic: true
+  rainfall_mm_per_step: [10.0, 20.0, 15.0, 5.0, 25.0, 8.0, 12.0, 0.0, 18.0, 6.0]
+  et_mm_per_step: [2.0, 3.0, 2.0, 1.0, 5.0, 1.5, 2.5, 0.8, 4.0, 1.2]
+  soil_group: C
+  land_use: agricultural
+  catchment_area_m2: 10000.0
+  time_step_hr: 24.0
+  cn_value: null
+
+scenarios:
+  - scenario_id: exp_rainfall_var_001_rainfall_50pct
+    scenario_type: rainfall_variation
+    start_date: 2024-06-01
+    end_date: 2024-06-10
+    time_step_hr: 24.0
+    rainfall_variation_factor: 0.5
+    structures:
+      - structure_type: check_dam
+        structure_id: cd_001
+        parameters:
+          catchment_area_m2: 2500.0
+          dam_height_m: 2.0
+          trap_efficiency: 0.6
+      - structure_type: farm_pond
+        structure_id: fp_001
+        parameters:
+          surface_area_m2: 500.0
+          average_depth_m: 3.0
+          fill_factor: 0.75
+  - scenario_id: exp_rainfall_var_001_rainfall_100pct
+    scenario_type: rainfall_variation
+    start_date: 2024-06-01
+    end_date: 2024-06-10
+    time_step_hr: 24.0
+    rainfall_variation_factor: 1.0
+    structures:
+      - structure_type: check_dam
+        structure_id: cd_001
+        parameters:
+          catchment_area_m2: 2500.0
+          dam_height_m: 2.0
+          trap_efficiency: 0.6
+      - structure_type: farm_pond
+        structure_id: fp_001
+        parameters:
+          surface_area_m2: 500.0
+          average_depth_m: 3.0
+          fill_factor: 0.75
+  - scenario_id: exp_rainfall_var_001_rainfall_150pct
+    scenario_type: rainfall_variation
+    start_date: 2024-06-01
+    end_date: 2024-06-10
+    time_step_hr: 24.0
+    rainfall_variation_factor: 1.5
+    structures:
+      - structure_type: check_dam
+        structure_id: cd_001
+        parameters:
+          catchment_area_m2: 2500.0
+          dam_height_m: 2.0
+          trap_efficiency: 0.6
+      - structure_type: farm_pond
+        structure_id: fp_001
+        parameters:
+          surface_area_m2: 500.0
+          average_depth_m: 3.0
+          fill_factor: 0.75
+
+optimisation:
+  run_ga: false
+  run_rl: false
+  ga_population_size: 20
+  ga_generations: 10
+  ga_random_seed: 42
+  rl_n_episodes: 20
+  rl_random_seed: 42
+  budget_inr: 500000.0
+
+software_versions: {}

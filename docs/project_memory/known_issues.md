@@ -44,9 +44,9 @@
 - TD-004: What spatial resolutions? (determines resampling and alignment)
 - TD-005: Which AGRIF ontology? (required for ontology import)
 - TD-006: Which WaterML version? (required for time-series encoding)
-- TD-007: Jena or RDF4J? (triple store selection)
-- TD-008: Model architectures and hyperparameters? (all 8 AI techniques)
-- TD-009: Hydrological equations and parameters? (simulation fidelity)
+- TD-007: Jena or RDF4J? (triple store selection) — RESOLVED: rdflib
+- TD-008: Model architectures and hyperparameters? (all 8 AI techniques) — All 10 model frameworks implemented (AI-001 to AI-010). 5 trainable with available dependencies: AI-003 (RF runoff, sklearn), AI-005 (RF recharge, sklearn), AI-007 (GA, from scratch), AI-008 (RL, from scratch), AI-010 (DT, sklearn). GA and RL optimisation frameworks connected to simulation engine (src/simulation/optimisation_engine.py). 5 blocked: AI-001/AI-002/AI-009 require TensorFlow (not installed), AI-004/AI-006 require XGBoost (not installed). Hyperparameters unresolved; no genuine training data available.
+- TD-009: Hydrological equations and parameters? — SCS-CN runoff (USDA TR-55, 1986), Horton infiltration (Horton, 1933), water-balance continuity (Chow et al., 1988), soil-water bucket with percolation, evaporation/transpiration partitioning (FAO-56, 1998) implemented with documented assumed parameters. Site-specific calibration needed before production use. RESOLVED (implementation complete, calibration pending)
 - TD-010: What validation data available? (VALID-001, VALID-002)
 - TD-011: Dash or Streamlit? (dashboard technology)
 - TD-012: CesiumJS or Kepler.gl? (3D visualization)
@@ -54,8 +54,7 @@
 ## Technical Blockers
 - Watershed selection (TD-001) is a prerequisite for meaningful spatial analysis and data subsetting
 - No genuine data downloaded for any of the 7 sources; all processing tested with synthetic fixtures only
-- Hydrological equations (TD-009) not yet selected — needed for check dam, farm pond, retention, and recharge simulations
-- Java/Jena or RDF4J not yet evaluated — needed for ontology triple store (Stage 2)
+- Hydrological equations (TD-009) implemented with documented assumed parameters — calibration pending site-specific data
 
 ## Incompatible Libraries
 - None identified

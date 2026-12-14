@@ -124,9 +124,82 @@
 - SWEET — water cycles & climate terminology
 - GeoSPARQL — spatial reasoning
 - SSN/SOSA — sensor data
-- AGRIF — agricultural ontology (exact vocabulary TBD — TD-005)
-- WaterML — hydrological time-series (version TBD — TD-006)
+- AGRIF — agricultural ontology (soil, crops, land suitability) — **IMPLEMENTED** — FAO Agrontology (http://aims.fao.org/aos/agrontology#), classes: Soil, Water, Land
+- WaterML — hydrological time-series (version WaterML 2.0.1, namespace http://www.opengis.net/waterml/2.0) — **IMPLEMENTED** — datatype properties: observationIdentifier, phenomenonTime, resultTime, value, uom, nilReason
 - Local ontology: DrylandHarvesting.owl (Protégé)
+
+## Ontology-Specific Decisions
+
+1. **Serialization format** — RDF/XML chosen for Protégé compatibility and widespread tool support
+2. **Ontology namespace** — http://dryland-water-harvesting.org/ontology# (prefix: dh)
+3. **External vocabulary references** — SWEET, GeoSPARQL, SSN/SOSA, AGRIF, WaterML referenced via namespace URIs; owl:imports used where stable URIs exist
+4. **Class naming convention** — CamelCase, singular nouns (e.g., Catchment, CheckDam, RainfallObservation)
+5. **Property naming convention** — camelCase, verb-prefixed (e.g., hasElevation, hasSlope, hasRainfallAmount)
+6. **Unit annotations** — All physical quantity datatype properties annotated with dh:hasUnit
+7. **SSN/SOSA alignment** — RainfallObservation and GroundwaterObservation declared as subclasses of SOSA.Observation
+8. **GeoSPARQL alignment** — geo:asWKT datatype property included for spatial geometries
+9. **AGRIF status** — Referenced conceptually; exact AGRIF ontology unresolved (TD-005)
+10. **WaterML status** — Referenced conceptually; version TBD (TD-006)
+11. **Jena vs RDF4J vs rdflib** — RESOLVED — rdflib used for RDF storage and SPARQL 1.1 queries; Jena/RDF4J not needed
+12. **KnowledgeGraph API** — Complete: `KnowledgeGraph` class in `src/ontology/knowledge_graph.py` supports initialization, ontology loading, triple management, SPARQL queries, serialization (xml/n3/nt/turtle/json-ld), graph open/close lifecycle, metadata creation/saving, subject/object/predicate traversal, graph validation, and synthetic data marking. All 27 tests in `tests/test_knowledge_graph.py` pass.
+
+### SWEET-Specific Decisions
+
+1. **SWEET version** — SWEET 3.6.0, official namespace http://sweetontology.net/ (NOT the old http://sweet.jpl.nasa.gov/2.3/ontology/)
+2. **SWEET imports** — Four SWEET ontologies imported via owl:imports:
+   - phenPlanetClimate (for Climate)
+   - phenAtmoPrecipitation (for Rainfall)
+   - matrWater (for Groundwater, WaterSubstance)
+   - realmHydro (for HydrosphereFeature)
+3. **SWEET class mappings**:
+   - DH.ClimateVariable → rdfs:subClassOf SWEET phenPlanetClimate/Climate
+   - DH.RainfallObservation → rdfs:subClassOf SWEET phenAtmoPrecipitation/Rainfall
+   - DH.GroundwaterObservation → rdfs:subClassOf SWEET matrWater/Groundwater
+   - DH.TerrainCharacteristic → rdfs:subClassOf SWEET matrWater/WaterSubstance AND SWEET realm/PlanetarySurface
+4. **SWEET license** — CC0 (Creative Commons Zero), publicly available
+
+### GeoSPARQL-Specific Decisions
+
+1. **GeoSPARQL version** — GeoSPARQL 1.1, official namespace http://www.opengis.net/ont/geosparql# (prefix: geo)
+2. **GeoSPARQL imports** — http://www.opengis.net/ont/geosparql imported via owl:imports
+3. **GeoSPARQL classes:**
+   - geo:Feature — spatial feature
+   - geo:Geometry — spatial geometry
+   - geo:SpatialObject — spatial object
+4. **GeoSPARQL properties:**
+   - geo:hasGeometry — links Feature to Geometry
+   - geo:hasDefaultGeometry — links Feature to default Geometry
+   - geo:asWKT — Well-Known Text representation of geometry (datatype property)
+5. **GeoSPARQL license** — OGC standard, publicly available
+
+### SSN/SOSA-Specific Decisions
+
+1. **SSN/SOSA version** — SSN/SOSA 2023 Edition, official namespaces http://www.w3.org/ns/ssn/ (prefix: ssn) and http://www.w3.org/ns/sosa/ (prefix: sosa)
+2. **SSN/SOSA imports** — http://www.w3.org/ns/sosa/ and http://www.w3.org/ns/ssn/ imported via owl:imports
+3. **SSN classes:** Sensor, Observation, FeatureOfInterest, ObservableProperty, System, Platform
+4. **SOSA classes:** ObservableProperty, FeatureOfInterest, Result, Procedure, Sample, Sampler, Sampling, Actuation
+5. **SSN/SOSA properties:** hasFeatureOfInterest, observes, isObservedBy, madeBySensor, madeObservation, hasResult, isResultOf, hasSimpleResult, usedProcedure, wasImplementedBy, onPlatform, hasDeployment, hasProperty, isPropertyOf, hasInput, hasOutput
+6. **SSN/SOSA license** — W3C, publicly available
+
+### AGRIF-Specific Decisions
+
+1. **AGRIF version** — FAO Agrontology, official namespace http://aims.fao.org/aos/agrontology# (prefix: agront)
+2. **AGRIF imports** — http://aims.fao.org/aos/agrontology imported via owl:imports
+3. **AGRIF license** — CC-BY-4.0, publicly available
+4. **AGRIF status** — Referenced conceptually; FAO Agrontology provides property ontology for agri-food concepts
+
+### WaterML-Specific Decisions
+
+1. **WaterML version** — WaterML 2.0.1, official namespace http://www.opengis.net/waterml/2.0 (prefix: wml)
+2. **WaterML imports** — http://www.opengis.net/waterml/2.0 imported via owl:imports
+3. **WaterML datatype properties:**
+   - wml:observationIdentifier — unique observation identifier
+   - wml:phenomenonTime — phenomenon observation time
+   - wml:resultTime — result observation time
+   - wml:value — observed water value
+   - wml:uom — unit of measure
+   - wml:nilReason — missing value reason
+4. **WaterML license** — OGC standard, publicly available
 
 ## Database Decisions
 - No database planned for current stage

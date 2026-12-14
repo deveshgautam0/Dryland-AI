@@ -108,7 +108,7 @@ This document records unresolved technical questions that must be resolved befor
 
 **Decision criteria:** Select one triple store; document rationale. Both must not be included unless justified.
 
-**Status:** UNRESOLVED
+**Status:** RESOLVED — rdflib used for RDF storage and SPARQL 1.1 queries (Python-native, no Java dependency); Jena/RDF4J not needed.
 
 ---
 
@@ -130,7 +130,7 @@ This document records unresolved technical questions that must be resolved befor
 
 **Decision criteria:** Document architecture and training configuration for each technique before implementation.
 
-**Status:** UNRESOLVED
+**Status:** PARTIALLY RESOLVED — Model architecture specifications exist in `src/models/ai_architecture.py` (AI-001 to AI-010 with ModelSpecification dataclass and query functions), but all hyperparameters remain unresolved (None).
 
 ---
 
@@ -202,13 +202,13 @@ This document records unresolved technical questions that must be resolved befor
 | TD-004 | What spatial resolutions? | Determines resampling and alignment | UNRESOLVED |
 | TD-005 | Which AGRIF ontology? | Required for ontology import | UNRESOLVED |
 | TD-006 | Which WaterML version? | Required for time-series encoding | UNRESOLVED |
-| TD-007 | Jena or RDF4J? | Triple store selection | UNRESOLVED |
-| TD-008 | Model architectures/configs? | Required for all eight AI techniques | UNRESOLVED |
+| TD-007 | Jena or RDF4J? | Triple store selection | RESOLVED — rdflib |
+| TD-008 | Model architectures/configs? | Required for all eight AI techniques | PARTIALLY RESOLVED — architecture specified, hyperparameters unresolved |
 | TD-009 | Hydrological equations/parameters? | Required for simulation fidelity | UNRESOLVED |
 | TD-010 | What validation data? | Required for VALID-001, VALID-002 | UNRESOLVED |
 | TD-011 | Dash or Streamlit? | Dashboard technology | UNRESOLVED |
 | TD-012 | CesiumJS or Kepler.gl? | 3D visualization technology | UNRESOLVED |
 
-**Total unresolved technical questions: 12**
+**Total unresolved technical questions: 10** (TD-007 resolved, TD-008 partially resolved)
 
 No irreversible decisions have been made. All require evidence gathering before STAGE 2 or STAGE 3 implementation begins.

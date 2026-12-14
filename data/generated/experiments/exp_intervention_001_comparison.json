@@ -1,0 +1,9 @@
+{
+  "experiment_id": "exp_intervention_001",
+  "report_timestamp": "2026-12-14T15:29:48.618096+00:00",
+  "data_source": "synthetic_test_fixture",
+  "is_simulated": true,
+  "baseline": null,
+  "interventions": [],
+  "comparisons": []
+}
