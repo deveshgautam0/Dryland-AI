@@ -1,0 +1,2 @@
+scenario_id,scenario_type,period_start,period_end,total_rainfall_mm,total_runoff_mm,total_evapotranspiration_mm,total_infiltration_mm,total_recharge_m3,total_storage_m3,total_water_captured_m3,total_water_stored_m3,total_water_infiltrated_m3,total_water_losses_m3,water_available_mm,average_structure_utilisation,n_spill_events,is_simulated,data_source
+exp_baseline_001_baseline,seasonal,2024-06-01,2024-06-10,119.0,1.984937700659512,23.0,94.81506229934048,0.0,0.0,0.0,0.0,0.0,0.0,96.0,0.0,0,True,synthetic_test_fixture

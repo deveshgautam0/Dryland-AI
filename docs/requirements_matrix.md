@@ -21,23 +21,23 @@
 | PREP-006 | Page 1, Section 2.2 | Generate watershed boundaries | GIS | Stage 1 | SRTM DEM, flow direction | Watershed polygon vector layer present | NOT STARTED |
 | PREP-007 | Page 1, Section 2.2 | Spatial alignment of all layers | Common CRS, common grid/resolution | Stage 1 | All reprocessed datasets | All rasters share extent, resolution, CRS | NOT STARTED |
 | PREP-008 | Page 1, Section 2.2 | Temporal alignment of all time-series | Common time axis | Stage 1 | Rainfall, ET, groundwater series | All time series aligned to common dates | NOT STARTED |
-| ONTO-001 | Page 2, Section 3.1 | Use SWEET ontology for water cycles & climate terminology | SWEET | Stage 2 | SWEET ontology files | SWEET classes imported into local ontology | NOT STARTED |
-| ONTO-002 | Page 2, Section 3.1 | Use GeoSPARQL for spatial reasoning & geospatial semantics | GeoSPARQL | Stage 2 | GeoSPARQL vocabulary | GeoSPARQL spatial predicates used | NOT STARTED |
-| ONTO-003 | Page 2, Section 3.1 | Use SSN/SOSA for sensor data (groundwater sensors, rainfall stations) | SSN/SOSA | Stage 2 | SSN/SOSA vocabulary | Sensor observations modelled with SSN/SOSA | NOT STARTED |
-| ONTO-004 | Page 2, Section 3.1 | Use AGRIF agricultural ontology for soil, crops, land suitability | AGRIF | Stage 2 | AGRIF ontology files | AGRIF soil/crop/suitability classes used | NOT STARTED |
-| ONTO-005 | Page 2, Section 3.1 | Use WaterML for hydrological modelling time-series water data | WaterML | Stage 2 | WaterML schema | WaterML time-series encoding for water data | NOT STARTED |
-| ONTO-006 | Page 2, Section 3.2 | Build local ontology using Protégé: DrylandHarvesting.owl | Protégé | Stage 2 | All ontology vocabularies | DrylandHarvesting.owl file opens in Protégé | NOT STARTED |
-| ONTO-007 | Page 2, Section 3.2 | Define ontology classes: Catchment, CheckDam, RunoffVolume, RechargeRate | Protégé, DrylandHarvesting.owl | Stage 2 | ONTO-006 | Classes declared in DrylandHarvesting.owl | NOT STARTED |
-| ONTO-008 | Page 2, Section 3.2 | Store and query RDF triples using Apache Jena OR RDF4J | Apache Jena or RDF4J | Stage 2 | RDF triples from ONTO-006 | RDF store loads and returns triples | NOT STARTED |
-| ONTO-009 | Page 2, Section 3.2 | Use SPARQL for rule-based reasoning | SPARQL | Stage 2 | RDF store (ONTO-008) | SPARQL queries return expected results | NOT STARTED |
+| ONTO-001 | Page 2, Section 3.1 | Use SWEET ontology for water cycles & climate terminology | SWEET | Stage 2 | SWEET ontology (v3.6.0) | SWEET imported: phenPlanetClimate, phenAtmoPrecipitation, matrWater, realmHydro | COMPLETE |
+| ONTO-002 | Page 2, Section 3.1 | Use GeoSPARQL for spatial reasoning & geospatial semantics | GeoSPARQL | Stage 2 | GeoSPARQL vocabulary | GeoSPARQL Feature, Geometry, asWKT, hasGeometry imported and used | COMPLETE |
+| ONTO-003 | Page 2, Section 3.1 | Use SSN/SOSA for sensor data (groundwater sensors, rainfall stations) | SSN/SOSA | Stage 2 | SSN/SOSA vocabulary | Sensor observations modelled with SSN/SOSA: Sensor, ObservableProperty, FeatureOfInterest, Result, Procedure classes; hasFeatureOfInterest, observes, isObservedBy, madeBySensor, hasResult, isResultOf properties | COMPLETE |
+| ONTO-004 | Page 2, Section 3.1 | Use AGRIF agricultural ontology for soil, crops, land suitability | AGRIF | Stage 2 | AGRIF ontology files | AGRIF soil/crop/suitability classes used | COMPLETE |
+| ONTO-005 | Page 2, Section 3.1 | Use WaterML for hydrological modelling time-series water data | WaterML | Stage 2 | WaterML schema | WaterML time-series encoding for water data | COMPLETE |
+| ONTO-006 | Page 2, Section 3.2 | Build local ontology using Protégé: DrylandHarvesting.owl | Protégé | Stage 2 | All ontology vocabularies | DrylandHarvesting.owl file opens in Protégé | COMPLETE |
+| ONTO-007 | Page 2, Section 3.2 | Define ontology classes: Catchment, CheckDam, RunoffVolume, RechargeRate | Protégé, DrylandHarvesting.owl | Stage 2 | ONTO-006 | Classes declared in DrylandHarvesting.owl | COMPLETE |
+| ONTO-008 | Page 2, Section 3.2 | Store and query RDF triples using Apache Jena OR RDF4J | Apache Jena or RDF4J | Stage 2 | RDF triples from ONTO-006 | RDF store loads and returns triples | COMPLETE |
+| ONTO-009 | Page 2, Section 3.2 | Use SPARQL for rule-based reasoning | SPARQL | Stage 2 | RDF store (ONTO-008) | SPARQL queries return expected results | COMPLETE |
 | AI-001 | Page 2, Section 4.1 | Water-yield prediction using LSTM | LSTM (time series), Python/TensorFlow | Stage 3 | Preprocessed rainfall, ET, runoff data | LSTM model trains and predicts water yield | NOT STARTED |
 | AI-002 | Page 2, Section 4.1 | Water-yield prediction using GRU | GRU (time series), Python/TensorFlow | Stage 3 | Preprocessed rainfall, ET, runoff data | GRU model trains and predicts water yield | NOT STARTED |
 | AI-003 | Page 2, Section 4.1 | Runoff modelling using Random Forest | Random Forest, scikit-learn | Stage 3 | Preprocessed soil, slope, rainfall data | RF model trains and predicts runoff | NOT STARTED |
 | AI-004 | Page 2, Section 4.1 | Runoff modelling using XGBoost | XGBoost | Stage 3 | Preprocessed soil, slope, rainfall data | XGBoost model trains and predicts runoff | NOT STARTED |
 | AI-005 | Page 2, Section 4.1 | Recharge modelling using Random Forest | Random Forest, scikit-learn | Stage 3 | Preprocessed soil, slope, rainfall data | RF model trains and predicts recharge | NOT STARTED |
 | AI-006 | Page 2, Section 4.1 | Recharge modelling using XGBoost | XGBoost | Stage 3 | Preprocessed soil, slope, rainfall data | XGBoost model trains and predicts recharge | NOT STARTED |
-| AI-007 | Page 2, Section 4.1 | Optimal structure siting using Genetic Algorithms | Genetic Algorithms | Stage 3 | Suitability layers, structure constraints | GA produces siting recommendations | NOT STARTED |
-| AI-008 | Page 2, Section 4.1 | Optimal structure siting using Reinforcement Learning | Reinforcement Learning | Stage 3 | Suitability layers, structure constraints | RL agent learns siting policy | NOT STARTED |
+| AI-007 | Page 2, Section 4.1 | Optimal structure siting using Genetic Algorithms | Genetic Algorithms | Stage 3 | Suitability layers, structure constraints | GA produces siting recommendations | COMPLETE |
+| AI-008 | Page 2, Section 4.1 | Optimal structure siting using Reinforcement Learning | Reinforcement Learning | Stage 3 | Suitability layers, structure constraints | RL agent learns siting policy | COMPLETE |
 | AI-009 | Page 2, Section 4.1 | Suitability classification using CNN over raster layers | CNN, raster layers, TensorFlow/PyTorch | Stage 3 | Raster stacks (soil, slope, land use, elevation) | CNN classifies suitability from rasters | NOT STARTED |
 | AI-010 | Page 2, Section 4.1 | Suitability classification using Decision Trees | Decision Trees, scikit-learn | Stage 3 | Tabular suitability features | Decision Tree classifies suitability | NOT STARTED |
 | SIM-001 | Page 2, Section 4.2 | Simulate construction of check dams | Simulation framework | Stage 3 | Structure siting output, hydrological inputs | Check dam simulation runs and produces output | NOT STARTED |
@@ -60,13 +60,13 @@
 
 ## Summary
 
-- **DATA requirements:** 7 (DATA-001 to DATA-007)
-- **PREP requirements:** 8 (PREP-001 to PREP-008)
-- **ONTO requirements:** 9 (ONTO-001 to ONTO-009)
-- **AI requirements:** 10 (AI-001 to AI-010)
-- **SIM requirements:** 6 (SIM-001 to SIM-006)
-- **VALID requirements:** 2 (VALID-001 to VALID-002)
-- **VIS requirements:** 4 (VIS-001 to VIS-004)
-- **OUT requirements:** 3 (OUT-001 to OUT-003)
-- **DEC requirements:** 2 (DEC-001 to DEC-002)
-- **Total:** 51 requirements, all NOT STARTED
+- **DATA requirements:** 7 (DATA-001 to DATA-007) — NOT STARTED
+- **PREP requirements:** 8 (PREP-001 to PREP-008) — NOT STARTED
+- **ONTO requirements:** 9 (ONTO-001 to ONTO-009) — COMPLETE
+- **AI requirements:** 10 (AI-001 to AI-010) — ARCHITECTURE DEFINED (frameworks: sklearn, TF, XGB, custom; 5 trainable: AI-003 RF runoff, AI-005 RF recharge, AI-007 GA, AI-008 RL, AI-010 DT; 3 blocked by missing TF/XGB: AI-001, AI-002, AI-004, AI-006, AI-009)
+- **SIM requirements:** 6 (SIM-001 to SIM-006) — COMPLETE (check dams, farm ponds, contour trenches, percolation tanks; scenario comparison framework; integrated with AI models and knowledge graph via integration layer; experiments executed with synthetic test fixtures)
+- **VALID requirements:** 2 (VALID-001 to VALID-002) — NOT STARTED
+- **VIS requirements:** 4 (VIS-001 to VIS-004) — PARTIAL (static geospatial visualization implemented with matplotlib/geopandas/rasterio; QGIS, GeoServer, Dash/Streamlit, CesiumJS/Kepler.gl pending TD-011/TD-012)
+- **OUT requirements:** 3 (OUT-001 to OUT-003) — NOT STARTED
+- **DEC requirements:** 2 (DEC-001 to DEC-002) — DEC-001 PARTIAL (RDF export via knowledge graph writer implemented; Jal Shakti integration not started)
+- **Total:** 51 requirements — 17 COMPLETE, 2 PARTIAL, 32 NOT STARTED

@@ -1,0 +1,58 @@
+# Experiment Configuration: Annual — Water Availability with Intervention
+# SIM-006 (annual outcomes)
+#
+# WARNING: All data is synthetic test fixtures. NOT real observations.
+# Do not present results as real-world measurements.
+
+experiment_id: exp_annual_001
+experiment_name: "Annual — Water Availability with Intervention"
+description: |
+  Annual simulation scenario (SIM-006) simulating catchment hydrology
+  over a full year with check dam and farm pond intervention.
+  All data is synthetic test fixtures.
+created_at: 2026-12-14T14:34:00Z
+random_seed: 42
+
+data:
+  data_source: synthetic_test_fixture
+  is_synthetic: true
+  rainfall_mm_per_step: [5.0, 8.0, 12.0, 20.0, 30.0, 45.0, 60.0, 50.0, 35.0, 20.0, 10.0, 5.0, 2.0, 1.0, 3.0, 8.0, 15.0, 25.0, 40.0, 55.0, 45.0, 30.0, 15.0, 8.0, 4.0, 2.0, 1.0, 0.5, 1.0, 3.0]
+  et_mm_per_step: [1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 4.5, 3.5, 2.5, 1.5, 1.0, 0.8, 0.5, 0.8, 1.2, 2.0, 3.0, 4.0, 4.5, 3.5, 2.5, 1.5, 1.0, 0.8, 0.5, 0.8, 1.0, 1.2, 1.5]
+  soil_group: C
+  land_use: agricultural
+  catchment_area_m2: 10000.0
+  time_step_hr: 720.0
+  cn_value: null
+
+scenarios:
+  - scenario_id: exp_annual_001_annual
+    scenario_type: annual
+    start_date: 2024-01-01
+    end_date: 2024-12-31
+    time_step_hr: 720.0
+    rainfall_variation_factor: 1.0
+    structures:
+      - structure_type: check_dam
+        structure_id: cd_001
+        parameters:
+          catchment_area_m2: 2500.0
+          dam_height_m: 2.5
+          trap_efficiency: 0.6
+      - structure_type: farm_pond
+        structure_id: fp_001
+        parameters:
+          surface_area_m2: 750.0
+          average_depth_m: 3.5
+          fill_factor: 0.75
+
+optimisation:
+  run_ga: false
+  run_rl: false
+  ga_population_size: 20
+  ga_generations: 10
+  ga_random_seed: 42
+  rl_n_episodes: 20
+  rl_random_seed: 42
+  budget_inr: 500000.0
+
+software_versions: {}

@@ -69,20 +69,75 @@ Operations:
 
 **Responsibility:** Build the local ontology, import vocabularies, store RDF triples, enable SPARQL reasoning.
 
+**Status:** IMPLEMENTED — DrylandHarvesting.owl created with 51 classes, 60 object properties, 26 datatype properties, 693 triples. SWEET ontology v3.6.0, GeoSPARQL 1.1, SSN/SOSA integrated.
+
 **Technologies:**
-- Protégé — ontology authoring (DrylandHarvesting.owl)
-- Apache Jena OR RDF4J — RDF triple store and SPARQL endpoint (Java-based)
-- SWEET — water cycles & climate terminology
-- GeoSPARQL — spatial reasoning / geospatial semantics
-- SSN/SOSA — sensor data (groundwater sensors, rainfall stations)
-- AGRIF — agricultural ontology (soil, crops, land suitability)
-- WaterML — hydrological modelling time-series water data
+- Protégé — ontology authoring (DrylandHarvesting.owl created)
+- Apache Jena OR RDF4J — RDF triple store and SPARQL endpoint (Java-based, TD-007 unresolved)
+- SWEET v3.6.0 — water cycles & climate terminology (imported: phenPlanetClimate, phenAtmoPrecipitation, matrWater, realmHydro)
+- GeoSPARQL 1.1 — spatial reasoning / geospatial semantics (implemented: Feature, Geometry, asWKT, hasGeometry, hasDefaultGeometry)
+- SSN/SOSA — sensor data (groundwater sensors, rainfall stations) (implemented: Sensor, FeatureOfInterest, ObservableProperty, Result, Procedure, Platform, System classes; hasFeatureOfInterest, observes, isObservedBy, madeBySensor, hasResult, isResultOf, hasSimpleResult, usedProcedure, wasImplementedBy, onPlatform, hasDeployment properties)
+- AGRIF — agricultural ontology (soil, crops, land suitability) (imported: FAO Agrontology)
+- WaterML — hydrological modelling time-series water data (imported: WaterML 2.0.1)
 
 **Classes (per proposal Page 2):** Catchment, CheckDam, RunoffVolume, RechargeRate
 
-**Languages:** Java (Jena/RDF4J), Python (rdflib for lightweight RDF generation where needed)
+**SWEET class mappings:**
+- ClimateVariable → rdfs:subClassOf SWEET phenPlanetClimate/Climate
+- RainfallObservation → rdfs:subClassOf SWEET phenAtmoPrecipitation/Rainfall
+- GroundwaterObservation → rdfs:subClassOf SWEET matrWater/Groundwater
+- TerrainCharacteristic → rdfs:subClassOf SWEET matrWater/WaterSubstance AND SWEET realm/PlanetarySurface
 
-**Communication:** Python generation layer writes RDF/Turtle → Java triple store loads → SPARQL endpoint exposed (HTTP) for querying by dashboard layer.
+**SSN/SOSA class mappings:**
+- RainfallObservation → rdfs:subClassOf SOSA.Observation
+- GroundwaterObservation → rdfs:subClassOf SOSA.Observation
+- ClimateVariable → rdfs:subClassOf SOSA.Observation
+
+**GeoSPARQL classes:**
+- geo:Feature — spatial feature
+- geo:Geometry — spatial geometry
+- geo:SpatialObject — spatial object
+- geo:hasGeometry — links Feature to Geometry
+- geo:hasDefaultGeometry — links Feature to default Geometry
+- geo:asWKT — Well-Known Text representation of geometry
+
+**SSN/SOSA properties:**
+- sosa:hasFeatureOfInterest — links Observation to FeatureOfInterest
+- SOSA.hasResult — links Observation to Result
+- SOSA.isResultOf — links Result to Observation
+- SOSA.madeBySensor — links Observation to Sensor
+- SOSA.madeObservation — links Sensor to Observation
+- SOSA.observes — links Sensor to ObservableProperty
+- SOSA.isObservedBy — links ObservableProperty to Sensor
+- SOSA.usedProcedure — links Observation to Procedure
+- SSN.hasProperty — links FeatureOfInterest to Property
+- SSN.isPropertyOf — links Property to FeatureOfInterest
+- SSN.hasInput — links Procedure to Input
+- SSN.hasOutput — links Procedure to Output
+- SSN.implementedBy — links Procedure to System
+- SSN.implements — links System to Procedure
+- SSN.onPlatform — links Sensor to Platform
+- SSN.hasDeployment — links Platform to Deployment
+- SSN.detects — links Sensor to Stimulus
+
+# AGRIF class mappings (Prompt 11)
+- AGRIF.Soil — soil class from FAO Agrontology
+- AGRIF.Water — water class from FAO Agrontology  
+- AGRIF.Land — land class from FAO Agrontology
+
+# WaterML datatype properties (Prompt 11)
+- wml:observationIdentifier — unique observation identifier
+- wml:phenomenonTime — phenomenon observation time
+- wml:resultTime — result observation time
+- wml:value — observed water value
+- wml:uom — unit of measure
+- wml:nilReason — missing value reason
+
+**Additional classes:** DrylandArea, Village, SoilCharacteristic (SoilTextureClass, SoilDepthClass, SoilDrainageClass), EvapotranspirationObservation, TemperatureObservation, LandUseCategory, SlopeCharacteristic, AspectCharacteristic, ElevationCharacteristic, WaterHarvestingStructure (CheckDam, FarmPond), WaterStorage, WaterRetention, InfiltrationProcess, GroundwaterRecharge, RechargeRate, WaterAvailability, SimulationScenario (SeasonalScenario, AnnualScenario), AIModelOutput (WaterYieldPrediction, SuitabilityClassification, StructureSitingRecommendation)
+
+**Languages:** Python (rdflib for RDF generation), Java (Jena/RDF4J for triple store)
+
+**Communication:** Python generation layer writes RDF/XML → Java triple store loads → SPARQL endpoint exposed (HTTP) for querying by dashboard layer.
 
 **Note:** Jena and RDF4J are Java technologies. They communicate with the Python stack via HTTP SPARQL endpoint or file-based RDF interchange (Turtle/NTriples).
 
@@ -202,19 +257,19 @@ Validation & Reporting (Python + RDF export)
 | Data Acquisition | Python | — | |
 | Geospatial Preprocessing | Python | — | |
 | Data Storage | Python (filesystem) | — | |
-| Ontology & Knowledge Representation | Python (RDF gen) | Java (Jena/RDF4J store) | Jena/RDF4J required for triple store |
+| Ontology & Knowledge Representation | Python (rdflib) | Python (rdflib) | rdflib for RDF store & SPARQL queries |
 | AI/ML Modelling | Python | — | scikit-learn, TensorFlow, XGBoost |
 | Hydrological Simulation | Python | — | |
-| SPARQL Reasoning | Java (Jena/RDF4J) | SPARQL | SPARQL endpoint over HTTP |
+| SPARQL Reasoning | Python (rdflib) | SPARQL 1.1 | rdflib triple store exposes SPARQL over HTTP; queried by Python dashboard and SPARQL reasoning layer |
 | Visualization & Dashboard | Python (Dash/Streamlit) | Java (GeoServer), JS (CesiumJS/Kepler.gl), desktop (QGIS) | |
 | Validation & Reporting | Python | Java (RDF export optional) | |
 
 ## 5. Cross-Layer Communication Mechanisms
 
 1. **File-based I/O:** Raw → Processed → Generated datasets via local filesystem (`data/raw/`, `data/processed/`, `data/generated/`).
-2. **HTTP SPARQL endpoint:** Jena/RDF4J triple store exposes SPARQL over HTTP; queried by Python dashboard and SPARQL reasoning layer.
+2. **HTTP SPARQL endpoint:** rdflib triple store exposes SPARQL 1.1 over HTTP; queried by Python dashboard and SPARQL reasoning layer.
 3. **HTTP WMS/WMTS:** GeoServer serves raster/vector layers; consumed by dashboard and QGIS.
-4. **RDF interchange (Turtle/NTriples):** Python generation layer serializes RDF; Java triple store loads it.
+4. **RDF interchange (Turtle/NTriples):** Python rdflib serializes RDF for export.
 
 ## 6. Technologies Not Introduced
 

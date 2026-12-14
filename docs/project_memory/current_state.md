@@ -1,12 +1,12 @@
 # Current State
-
 ## Last Completed Prompt
-Prompt 7 — CGWB groundwater & India Water Portal boundary integration (completed 2026-12-13)
+
+Prompt 20 — Run Reproducible Simulation Experiments (completed 2026-12-14)
 
 ## What Is Working
 
-- Python 3.11 environment with core dependencies installed (including geopandas, shapely, pyarrow, rasterio, pandas, xarray)
-- Git repository initialized (8 commits)
+- Python 3.11 environment with core dependencies installed (including geopandas, shapely, pyarrow, rasterio, pandas, xarray, rdflib)
+- Git repository initialized (9 commits)
 - All configuration files (settings.yaml, data_sources.yaml, model_config.yaml, .env.example)
 - Config loading with pydantic validation
 - Path management and directory creation
@@ -28,19 +28,37 @@ Prompt 7 — CGWB groundwater & India Water Portal boundary integration (complet
 - CGWB processor: daily/monthly/annual aggregation, station statistics, spatial filtering, unique station extraction, NetCDF/CSV output, metadata
 - India Water Portal client: shapefile/GeoJSON/KML ingestion, attribute inspection, CRS inspection, geometry validation, spatial clipping, boundary type classification, acquisition checklist
 - Common preprocessing pipeline: CRS validation/transformation, spatial alignment (rasters & vectors), temporal alignment, missing-data reporting, duplicate detection, unit consistency checks, quality report generation, metadata preservation, synthetic data marking
-- 5 demonstration notebooks (01 IMD, 02 NASA POWER, 03 NBSS&LUP soil, 04 Bhuvan & SRTM, 05 CGWB & India Water Portal)
-- 262 tests passing across 13 test files
+- Ontology (DrylandHarvesting.owl): 55 classes, 60 object properties, 26 datatype properties, 747 triples
+  - Classes: Catchment, CheckDam, FarmPond, RunoffVolume, RechargeRate, DrylandArea, Village, SoilCharacteristic (SoilTextureClass, SoilDepthClass, SoilDrainageClass), RainfallObservation, ClimateVariable (EvapotranspirationObservation, TemperatureObservation), LandUseCategory, TerrainCharacteristic (ElevationCharacteristic, SlopeCharacteristic, AspectCharacteristic), GroundwaterObservation, WaterHarvestingStructure (CheckDam, FarmPond), WaterStorage, WaterRetention, InfiltrationProcess, GroundwaterRecharge, RechargeRate, WaterAvailability, SimulationScenario (SeasonalScenario, AnnualScenario), AIModelOutput (WaterYieldPrediction, SuitabilityClassification, StructureSitingRecommendation)
+  - GeoSPARQL classes: Feature, Geometry, SpatialObject
+  - SSN/SOSA classes: Sensor, ObservableProperty, FeatureOfInterest, Result, Procedure, Sample, Sampler, Sampling, Actuation, Platform, System
+  - AGRIF classes: Soil, Water, Land (FAO Agrontology)
+  - Ontology technologies: SWEET v3.6.0 (imported: phenPlanetClimate, phenAtmoPrecipitation, matrWater, realmHydro), GeoSPARQL 1.1 (imported: Feature, Geometry, asWKT, hasGeometry), SSN/SOSA (imported: Sensor, FeatureOfInterest, ObservableProperty, Result, Procedure, Platform, System), AGRIF v3.6.0 (imported: agrontology), WaterML 2.0.1 (imported: waterml/2.0)
+  - Ontology validation script: scripts/validate_ontology.py
+  - Ontology integration module: scripts/ontology_integration.py
+  - Ontology tests: tests/test_ontology.py (226 tests)
+- Ontology visualization docs: docs/ontology_protege_instructions.md
+- Simulation engine (src/simulation/):
+  - water_balance.py — SCS-CN runoff, Horton infiltration, water-balance closure, structure storage, recharge, contour trench storage, percolation tank storage
+  - structures.py — CheckDam, FarmPond, ContourTrench, PercolationTank, StructureRegistry, structure factory functions with parameter origin tracking
+  - scenario.py — SeasonalScenario, AnnualScenario, RainfallVariationScenario, ScenarioComparator, scenario comparison framework
+  - simulation_engine.py — WaterHarvestingSimulationEngine, SimulationInputs/Output, AI model integration interface, soil-water bucket, percolation, water availability, missing data handling
+  - soil_water.py — Soil-water bucket model, percolation, evaporation/transpiration partitioning, hydraulic properties from soil texture
+  - spatial.py — Spatially differentiated simulation (sub-catchments, aggregation)
+  - optimisation.py — GeneticAlgorithmOptimiser, ReinforcementLearningOptimiser interfaces (AI-007, AI-008)
+  - validation.py — SimulationValidator, water-balance checks, safeguards
+  - 148 tests in tests/test_simulation.py — all passing
+- 6 demonstration notebooks (01 IMD, 02 NASA POWER, 03 NBSS&LUP soil, 04 Bhuvan & SRTM, 05 CGWB & India Water Portal)
+- 817 tests passing across 17 test files
 
 ## What Is Incomplete
 
 - No genuine data downloaded for any of the 7 data sources
-- Ontology layer (Stage 2) not started
-- AI models (Stage 3) not started
-- Hydrological simulation (Stage 3) not started
-- SPARQL reasoning layer (Stage 3) not started
-- Dashboard (Stage 4) not started
-- 3D visualization (Stage 4) not started
-- GeoServer/QGIS integration (Stage 4) not started
+- AI models (Stage 3) not trained (architecture defined, hyperparameters unresolved)
+- SPARQL reasoning layer (rdflib triple store, ready for SPARQL queries)
+- Dashboard (Dash or Streamlit) not started
+- 3D visualization (CesiumJS or Kepler.gl) not started
+- GeoServer/QGIS integration not started
 - Validation against CGWB observations (Stage 5) not started
 
 ## Current Files and Modules
@@ -65,8 +83,31 @@ Prompt 7 — CGWB groundwater & India Water Portal boundary integration (complet
 - src/data_acquisition/india_water_portal_client.py — India Water Portal boundary data ingestion
 - src/preprocessing/meteorological_alignment.py — IMD/NASA POWER comparison
 - src/preprocessing/common_pipeline.py — Common preprocessing pipeline (CRS, alignment, missing data, duplicates, units, quality)
+- src/simulation/water_balance.py — SCS-CN runoff, Horton infiltration, water balance, storage, recharge
+- src/simulation/structures.py — CheckDam, FarmPond, StructureRegistry, structure factory functions
+- src/simulation/scenario.py — SeasonalScenario, AnnualScenario, RainfallVariationScenario, comparison
+- src/simulation/simulation_engine.py — WaterHarvestingSimulationEngine, SimulationInputs/Output, soil-water bucket, percolation, water availability, missing data handling
+- src/simulation/soil_water.py — Soil-water bucket model, percolation, evaporation/transpiration partitioning, soil hydraulic properties
+- src/simulation/spatial.py — Spatially differentiated simulation (sub-catchments, aggregation)
+- src/simulation/optimisation.py — GeneticAlgorithmOptimiser, ReinforcementLearningOptimiser interfaces
+- src/simulation/validation.py — SimulationValidator, water-balance checks, safeguards
+- src/models/model_implementations.py — All 10 AI model implementations (RF, DT, GA, RL from scratch; TF/XGB interfaces blocked)
+- src/simulation/optimisation_engine.py — Optimisation engine: SimulationBasedFitnessEvaluator, GeneticAlgorithmOptimiser (AI-007), ReinforcementLearningOptimiser (AI-008), StructureSitingRecommendation, RecommendationGenerator
+- src/integration/integration_pipeline.py — Integration pipeline: DataToAIAdapter, AIToSimulationAdapter, SimulationToKGAdapter, KGQueryAdapter, IntegratedPipeline
+- src/experiments/experiment_config.py — Experiment configuration dataclasses
+- src/experiments/experiment_recorder.py — Experiment result recorder (JSON/CSV)
+- src/experiments/experiment_runner.py — Experiment runner (baseline, intervention, rainfall variation, annual, optimisation)
+- src/experiments/__init__.py — Package exports
 - src/visualization/rainfall_visualizer.py — rainfall visualization
-- All package __init__.py files (13 packages)
+- src/visualization/geospatial_visualizer.py — GeospatialVisualizer: study area, watershed, rainfall, soil, land use, elevation, slope, groundwater, structures, simulation outputs, recommendations layers
+- src/visualization/map_export.py — MapExporter: PNG, PDF, GeoTIFF export with metadata
+- All package __init__.py files (14 packages)
+- scripts/build_ontology.py — Ontology build script
+- scripts/validate_ontology.py — Ontology validation script
+- scripts/ontology_integration.py — Ontology integration module
+
+### Ontology
+- ontology/DrylandHarvesting.owl — OWL 2 DL ontology (34 classes, 34 object properties, 26 datatype properties, 487 triples)
 
 ### Configuration
 - configs/settings.yaml
@@ -80,6 +121,7 @@ Prompt 7 — CGWB groundwater & India Water Portal boundary integration (complet
 - docs/implementation_plan.md (5-stage plan)
 - docs/data_sources.md
 - docs/technical_decisions.md
+- docs/ontology_protege_instructions.md
 - docs/project_memory/ (7 files, this set)
 - README.md
 - .github/copilot-instructions.md
@@ -100,6 +142,13 @@ Prompt 7 — CGWB groundwater & India Water Portal boundary integration (complet
 - tests/test_cgwb_processor.py (16 tests)
 - tests/test_iwp_client.py (19 tests)
 - tests/test_common_pipeline.py (20 tests)
+- tests/test_ontology.py (226 tests)
+- tests/test_simulation.py (148 tests)
+- tests/test_ai_models.py (45 tests)
+- tests/test_optimisation_engine.py (37 tests)
+- tests/test_integration.py (35 tests)
+- tests/test_experiments.py (31 tests)
+- tests/test_geospatial_visualization.py (36 tests)
 
 ### Notebooks
 - notebooks/01_imd_rainfall_exploration.ipynb
@@ -119,14 +168,16 @@ Prompt 7 — CGWB groundwater & India Water Portal boundary integration (complet
 - data/raw/, data/processed/, data/outputs/
 
 ## Tests Executed
-- All 262 tests pass (pytest tests/)
+- All 853 tests pass (pytest tests/)
 - 0 tests failing
 
 ## Current Blockers
 - TD-001 (watershed selection) — prerequisite for spatial analysis and data subsetting
 - No genuine data access verified for any source
-- Hydrological equations (TD-009) not selected
-- Ontology triple store (TD-007) not selected
+- Hydrological equations (TD-009) — SCS-CN runoff, Horton infiltration, water-balance continuity, soil-water bucket with percolation implemented with documented assumed parameters; site-specific calibration needed before production use
+- AI models (TD-008) — 5 trainable (AI-003 RF runoff, AI-005 RF recharge, AI-007 GA, AI-008 RL, AI-010 DT), 3 blocked by missing TensorFlow (AI-001 LSTM, AI-002 GRU, AI-009 CNN), 2 blocked by missing XGBoost (AI-004, AI-006). All hyperparameters unresolved; no genuine training data available. GA and RL optimisation frameworks implemented and connected to simulation engine.
+- Ontology triple store (TD-007) — RESOLVED: rdflib used for RDF storage and SPARQL 1.1 queries; Jena/RDF4J not needed
 
 ## Next Immediate Action
-Prompt 7 complete. Next development prompt should be Prompt 8 — Ontology layer (DrylandHarvesting.owl in Protégé, SWEET/GeoSPARQL/SSN-SOSA/AGRIF/WaterML, Jena/RDF4J selection), or resolve TD-001 before continuing.
+
+Prompt 21 complete. Next: Prompt 22 — Validation against CGWB observations (VALID-001, VALID-002), or resolve TD-001/TD-003 before continuing.

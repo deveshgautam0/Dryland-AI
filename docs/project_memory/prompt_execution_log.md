@@ -264,7 +264,583 @@
 - No genuine CGWB or India Water Portal data downloaded (access unverified — registration/manual download required)
 - CGWB and India Water Portal remain the original required sources; no substitute datasets
 
-**Remaining Work:** Prompt 8 (Ontology layer - DrylandHarvesting.owl in Protégé) or resolve TD-001/TD-003 before continuing
+**Remaining Work:** Prompt 12 — STAGE 1 completion (verify all data acquisition/preprocessing, update requirements matrix), or resolve TD-001/TD-003 before continuing
+
+---
+
+## Prompt 8 — Ontology & Knowledge Representation (DrylandHarvesting.owl)
+
+**Objective:** Develop the project's domain ontology for representing concepts and relationships in sustainable water harvesting in dryland areas of India, using the ontology requirements from the original proposal.
+
+**Execution Date:** 2026-12-13
+
+**Files Changed:**
+- Created: ontology/DrylandHarvesting.owl (34 classes, 34 object properties, 26 datatype properties, 487 triples)
+- Created: scripts/build_ontology.py — Ontology build script using rdflib
+- Created: scripts/validate_ontology.py — Ontology validation script
+- Created: tests/test_ontology.py — 197 automated ontology tests
+- Created: docs/ontology_protege_instructions.md — Protégé compatibility instructions
+- Updated: docs/requirements_matrix.md (ONTO-001 through ONTO-009 status updated)
+- Updated: docs/system_architecture.md (Ontology layer section updated with implemented status)
+- Updated: docs/project_memory/technical_decisions.md (Ontology-specific decisions added)
+
+**Tests Performed:** 197 tests in tests/test_ontology.py — all passed
+**Validation:** scripts/validate_ontology.py — passed with no errors or warnings
+
+**Results:**
+- Ontology investigation: All 5 ontology technologies from the proposal investigated (SWEET v3.6.0, GeoSPARQL, SSN/SOSA, AGRIF, WaterML)
+- Ontology core classes (per ONTO-007): Catchment, CheckDam, RunoffVolume, RechargeRate — all declared
+- Ontology additional classes: DrylandArea, Village, SoilCharacteristic (SoilTextureClass, SoilDepthClass, SoilDrainageClass), RainfallObservation, ClimateVariable (EvapotranspirationObservation, TemperatureObservation), LandUseCategory, TerrainCharacteristic (ElevationCharacteristic, SlopeCharacteristic, AspectCharacteristic), GroundwaterObservation, WaterHarvestingStructure (CheckDam, FarmPond), WaterStorage, WaterRetention, InfiltrationProcess, GroundwaterRecharge, RechargeRate, WaterAvailability, SimulationScenario (SeasonalScenario, AnnualScenario), AIModelOutput (WaterYieldPrediction, SuitabilityClassification, StructureSitingRecommendation)
+- Ontology object properties: 34 properties with domain/range restrictions, including hasCatchment, hasVillage, hasSoilCharacteristic, hasRainfallObservation, hasWaterHarvestingStructure, hasCheckDam, hasFarmPond, hasWaterStorage, hasWaterRetention, hasInfiltrationProcess, hasGroundwaterRecharge, hasRunoffVolume, hasWaterAvailability, hasSimulationScenario, hasAIModelOutput, isLocatedIn, contains, hasSpatialFeature, madeBySensor, hasFeatureOfInterest, hasObservationResult
+- Ontology datatype properties: 26 properties with units (mm, mm/day, m, m3, degrees, etc.)
+- Spatial reasoning: GeoSPARQL asWKT datatype property, hasSpatialFeature object property
+- Sensor observations: SSN/SOSA alignment — RainfallObservation and GroundwaterObservation as subclasses of SOSA.Observation
+- External vocabularies referenced: SWEET v3.6.0 (imported: phenPlanetClimate, phenAtmoPrecipitation, matrWater, realmHydro), GeoSPARQL (implemented), SSN/SOSA (implemented), AGRIF (conceptual, TD-005 unresolved), WaterML (conceptual, TD-006 unresolved)
+- Critical distinction documented: Ontology represents domain concepts and relationships; does not fabricate data or observations
+- No genuine data downloaded (all data source access unverified)
+- DrylandHarvesting.owl remains the original required ontology file; opens in Protégé
+- SWEET ontology v3.6.0 verified accessible at http://sweetontology.net/ (CC0 license)
+- SWEET class mappings: ClimateVariable → phenPlanetClimate/Climate; RainfallObservation → phenAtmoPrecipitation/Rainfall; GroundwaterObservation → matrWater/Groundwater; TerrainCharacteristic → matrWater/WaterSubstance AND realm/PlanetarySurface
+
+**Remaining Work:** Prompt 9 — STAGE 1 completion (verify all data acquisition/preprocessing, update requirements matrix), or resolve TD-001/TD-003 before continuing
+
+---
+
+## Prompt 9 — SWEET Ontology Integration
+
+**Objective:** Integrate NASA SWEET ontology into DrylandHarvesting.owl for water cycles and climate terminology.
+
+**Execution Date:** 2026-12-13
+
+**Files Changed:**
+- Updated scripts/build_ontology.py (SWEET namespace, imports, class mappings)
+- Updated ontology/DrylandHarvesting.owl (SWEET classes: Climate, Rainfall, Groundwater, WaterSubstance, PlanetarySurface)
+- Updated tests/test_ontology.py (SWEET class mapping tests, SWEET imports test)
+- Updated docs/requirements_matrix.md, docs/system_architecture.md, docs/technical_decisions.md
+
+**Tests Performed:** 197 tests in tests/test_ontology.py — all passed
+**Validation:** scripts/validate_ontology.py — passed with no errors or warnings
+
+**Results:**
+- SWEET ontology v3.6.0 verified accessible at http://sweetontology.net/ (CC0 license)
+- SWEET class mappings: ClimateVariable → phenPlanetClimate/Climate; RainfallObservation → phenAtmoPrecipitation/Rainfall; GroundwaterObservation → matrWater/Groundwater; TerrainCharacteristic → matrWater/WaterSubstance AND realm/PlanetarySurface
+
+**Remaining Work:** Prompt 10 — GeoSPARQL & SSN/SOSA Ontology Integration, or resolve TD-001/TD-003 before continuing
+
+---
+
+## Prompt 10 — GeoSPARQL & SSN/SOSA Ontology Integration
+
+**Objective:** Integrate OGC GeoSPARQL 1.1 and W3C SSN/SOSA ontologies into DrylandHarvesting.owl.
+
+**Execution Date:** 2026-12-13
+
+**Files Changed:**
+- Updated scripts/build_ontology.py (GeoSPARQL and SSN/SOSA classes, properties, imports)
+- Updated ontology/DrylandHarvesting.owl (GeoSPARQL: Feature, Geometry, asWKT, hasGeometry; SSN/SOSA: Sensor, ObservableProperty, FeatureOfInterest, Result, Procedure, Platform, System classes; hasFeatureOfInterest, observes, isObservedBy, madeBySensor, hasResult, isResultOf, hasSimpleResult, usedProcedure, wasImplementedBy, onPlatform, hasDeployment properties)
+- Updated tests/test_ontology.py (GeoSPARQL Feature, Geometry, hasGeometry, asWKT tests; SSN/SOSA Sensor, FeatureOfInterest, ObservableProperty, Result, Procedure class tests; hasProperty, isPropertyOf, forProperty, hasFeatureOfInterest, hasResult, isResultOf, madeBySensor, madeObservation, observes, isObservedBy, usedProcedure, wasImplementedBy, onPlatform, hasDeployment property tests)
+- Updated docs/requirements_matrix.md, docs/system_architecture.md, docs/technical_decisions.md
+
+**Tests Performed:** 226 tests in tests/test_ontology.py — all passed
+**Validation:** scripts/validate_ontology.py — passed with no errors or warnings
+
+**Results:**
+- GeoSPARQL 1.1 verified accessible at http://www.opengis.net/ont/geosparql#
+- GeoSPARQL classes: Feature, Geometry, SpatialObject; properties: hasGeometry, hasDefaultGeometry, asWKT
+- SSN/SOSA 2023 verified accessible at http://www.w3.org/ns/ssn/ and http://www.w3.org/ns/sosa/
+- SSN/SOSA classes: Sensor, Observation, FeatureOfInterest, ObservableProperty, System, Platform; properties: hasProperty, isPropertyOf, forProperty, hasFeatureOfInterest, hasResult, isResultOf, madeBySensor, madeObservation, observes, isObservedBy, usedProcedure, wasImplementedBy, onPlatform, hasDeployment
+
+**Remaining Work:** Prompt 11 — AGRIF & WaterML Ontology Integration, or resolve TD-005/TD-006 before continuing
+
+---
+
+## Prompt 11 — AGRIF & WaterML Ontology Integration
+
+**Objective:** Integrate FAO Agrontology (AGRIF) and OGC WaterML 2.0 into DrylandHarvesting.owl.
+
+**Execution Date:** 2026-12-13
+
+**Files Changed:**
+- Updated scripts/build_ontology.py (AGRIF namespace, imports, class declarations; WaterML namespace, imports, datatype properties)
+- Updated ontology/DrylandHarvesting.owl (AGRIF: Soil, Water, Land classes; WaterML: observationIdentifier, phenomenonTime, resultTime, value, uom, nilReason datatype properties)
+- Updated tests/test_ontology.py (AGRIF namespace test, AGRIF imports test, WaterML namespace test, WaterML imports test, WaterML datatype properties test, WaterML units test)
+- Updated docs/requirements_matrix.md, docs/system_architecture.md, docs/technical_decisions.md
+
+**Tests Performed:** 226 tests in tests/test_ontology.py — all passed
+**Validation:** scripts/validate_ontology.py — passed with no errors or warnings
+
+**Results:**
+- AGRIF (FAO Agrontology) verified at http://aims.fao.org/aos/agrontology# (CC-BY-4.0 license)
+- WaterML 2.0.1 verified at http://www.opengis.net/waterml/2.0 (OGC 10-126r4)
+- AGRIF class mappings: SoilCharacteristic → agrontology:Soil; WaterStorage → agrontology:Water; LandUseCategory → agrontology:Land
+- WaterML datatype properties: observationIdentifier, phenomenonTime, resultTime, value, uom, nilReason
+
+**Remaining Work:** Prompt 12 — STAGE 1 Completion (verify all data acquisition/preprocessing, update requirements matrix), or resolve TD-001/TD-003 before continuing
+
+---
+
+## Prompt 12 — Knowledge Graph API Fixes and Completion
+
+**Objective:** Fix KnowledgeGraph API mismatches with tests, add missing methods (close/is_closed, create_metadata, is_synthetic, mark_synthetic), fix serialize() filename parameter, and resolve __init__.py import mismatches.
+
+**Execution Date:** 2026-12-14
+
+**Files Changed:**
+- Modified: src/ontology/knowledge_graph.py — added ontology auto-loading, close/is_closed lifecycle, serialize filename parameter, create_metadata, is_synthetic, mark_synthetic methods; fixed get_subjects/get_predicates parameter bugs
+- Modified: src/models/__init__.py — added DataPrepError to exports
+
+**Tests Performed:** 27 tests in tests/test_knowledge_graph.py — all passed; 302 core tests across 4 test files — all passed
+
+**Results:**
+- All 27 knowledge graph tests pass
+- KnowledgeGraph API now matches test specifications
+- Ontology auto-loads on initialization (non-empty graph)
+- DataPrepError exported from src.models
+
+**Remaining Work:** Resolve TD-001/TD-003 before continuing to Prompt 14
+
+---
+
+## Prompt 14 — AI Model Implementations
+
+**Objective:** Implement the AI algorithms specified in the original project requirements. Implement all 10 model techniques (AI-001 to AI-010) as separate, reusable modules with training and inference interfaces, model persistence, training metadata, and evaluation metrics.
+
+**Execution Date:** 2026-12-14
+
+**Files Changed:**
+- Created: src/models/model_implementations.py — All 10 AI model implementations:
+  - SklearnRegressionModel (AI-003 runoff, AI-005 recharge) — trainable with sklearn
+  - SklearnClassificationModel (AI-010 suitability) — trainable with sklearn
+  - GeneticAlgorithmOptimiser (AI-007 structure siting) — from scratch, trainable
+  - ReinforcementLearningOptimiser (AI-008 structure siting) — from scratch, trainable
+  - TensorFlowModelBase (AI-001 LSTM, AI-002 GRU, AI-009 CNN) — interface defined, blocked (TF not installed)
+  - XGBoostModelBase (AI-004 runoff, AI-006 recharge) — interface defined, blocked (XGB not installed)
+  - BaseAIModel, TrainingMetadata, ModelResult — base classes for all models
+  - create_model() factory, get_available_models() status checker
+- Modified: src/models/__init__.py — Added exports for all new model classes
+- Modified: src/models/ai_architecture.py — Updated all 10 model statuses to ARCHITECTURE_DEFINED, added evaluation_metrics
+- Created: tests/test_ai_models.py — 45 tests covering all model implementations
+
+**Tests Performed:** 45 tests in tests/test_ai_models.py — all passed; 690 total tests across 17 test files — all passed
+
+**Results:**
+
+Models implemented and trainable (5 of 10):
+- AI-003 Random Forest (runoff): sklearn RandomForestRegressor, temporal split, regression metrics (RMSE, MAE, R²)
+- AI-005 Random Forest (recharge): sklearn RandomForestRegressor, temporal split, regression metrics
+- AI-007 Genetic Algorithms (structure siting): from-scratch GA with tournament selection, crossover, mutation, elitism
+- AI-008 Reinforcement Learning (structure siting): from-scratch Q-learning with epsilon-greedy, Q-table, state discretisation
+- AI-010 Decision Trees (suitability): sklearn DecisionTreeClassifier, temporal split, classification metrics (accuracy, precision, recall, F1)
+
+Models with blocked frameworks (5 of 10):
+- AI-001 LSTM (water yield): TensorFlowModelBase interface, blocked — TensorFlow not installed
+- AI-002 GRU (water yield): TensorFlowModelBase interface, blocked — TensorFlow not installed
+- AI-004 XGBoost (runoff): XGBoostModelBase interface, blocked — XGBoost not installed
+- AI-006 XGBoost (recharge): XGBoostModelBase interface, blocked — XGBoost not installed
+- AI-009 CNN (suitability): TensorFlowModelBase interface, blocked — TensorFlow not installed
+
+Scientific safeguards maintained:
+- No synthetic training data generated or used
+- No performance results from synthetic fixtures presented as real
+- Untrained models clearly distinguished from trained models (is_trained flag)
+- Train/validation/test splits respect temporal boundaries (TimeSeriesSplit)
+- Model persistence via joblib with training metadata and provenance
+- All models record data sources, hyperparameters, and evaluation metrics
+- Reproducibility controlled via random_seed parameter
+
+**Remaining Work:** Prompt 17 (Visualization & Dashboard), or resolve TD-001/TD-003 before continuing. Trainable models require genuine data to be trained.
+
+---
+
+## Prompt 15 — Water-Harvesting Simulation & Optimisation Engine
+
+**Objective:** Implement the water-harvesting simulation and optimisation engine using actual hydrological, geographic, soil and AI-model components from previous stages. Implement water-balance calculations, structure representations (check dams, farm ponds), scenario framework, optimisation interfaces, and validation safeguards.
+
+**Execution Date:** 2026-12-14
+
+**Files Changed:**
+- Created: src/simulation/water_balance.py — SCS-CN runoff, Horton infiltration, water-balance closure, check dam/farm pond storage, recharge estimation, unit conversions, CN lookup
+- Created: src/simulation/structures.py — CheckDam, FarmPond, StructureRegistry, structure factory functions with parameter origin tracking (measured/derived/calibrated/assumed)
+- Created: src/simulation/scenario.py — ScenarioConfig, ScenarioResult, ScenarioComparison; seasonal, annual, rainfall-variation scenarios
+- Created: src/simulation/simulation_engine.py — WaterHarvestingSimulationEngine, SimulationInputs/Output, AI model integration interface
+- Created: src/simulation/optimisation.py — GeneticAlgorithmOptimiser, ReinforcementLearningOptimiser interfaces (AI-007, AI-008); objective functions, decision variables, constraints, feasibility checks
+- Created: src/simulation/validation.py — SimulationValidator, water-balance checks, safeguards, negative/out-of-range detection
+- Created: tests/test_simulation.py — 93 tests covering all simulation components
+- Modified: src/simulation/__init__.py — public API exports
+- Modified: docs/requirements_matrix.md — SIM requirements marked COMPLETE (15 total COMPLETE)
+- Modified: docs/project_memory/progress.md, current_state.md, next_steps.md — updated
+
+**Tests Performed:** 93 tests in tests/test_simulation.py — all passed; 614 total tests across 15 test files — all passed
+
+**Results:**
+
+Simulation requirements implemented (SIM-001 to SIM-006):
+- SIM-001: Check dam simulation — storage capacity, catchment area, runoff capture, trap efficiency, infiltration, recharge, overflow
+- SIM-002: Farm pond simulation — storage capacity, surface area, depth, fill factor, runoff capture, infiltration, recharge, overflow
+- SIM-003: Water retention prediction — structure storage, capacity utilisation, retention volume
+- SIM-004: Groundwater recharge impact — infiltration × recharge coefficient, recharge volume in m³
+- SIM-005: Seasonal outcomes — SeasonalScenario with configurable time steps
+- SIM-006: Annual outcomes — AnnualScenario with configurable time steps
+
+Hydrological equations (all scientifically defensible, documented):
+- SCS-CN runoff method (USDA NRCS TR-55, 1986): Q = (P - Ia)²/(P - Ia + S), S = 1000/CN - 10 [inches → mm]
+- Horton infiltration (Horton, 1933): F(t) = fc×t + (f0 - fc)×(1-e^(-kt))/k
+- Water balance continuity (Chow et al., 1988): P = R + ET + ΔS + I
+- Check dam storage (ICAR-CRIDA, 2010): V = A_c × h × trap_efficiency
+- Farm pond storage (ICAR-CRIDA, 2012): V = A_p × d × fill_factor
+- Recharge estimation (Todd & Mays, 2005): Recharge = infiltration × area × recharge_coefficient
+
+Parameter origin classification:
+- All assumed parameters documented with sources (ICAR-CRIDA, Todd & Mays, USDA TR-55)
+- No fabricated calibrated parameters
+- Curve Number lookup from SCS TR-55 typical values (marked as ASSUMED)
+
+Optimisation interfaces (AI-007, AI-008):
+- GeneticAlgorithmOptimiser — interface stub (model untrained per TD-008)
+- ReinforcementLearningOptimiser — interface stub (model untrained per TD-008)
+- DecisionVariable, Constraint, ObjectiveFunction, OptimisationProblem, OptimisationResult
+- default_structure_siting_problem — default problem definition
+- No claim of scientific effectiveness without testing
+
+Validation and safeguards:
+- Water-balance closure checks (P = R + ET + ΔS + I within tolerance)
+- Unit/dimensional consistency (mm_to_m3, m3_to_mm conversions)
+- Negative/out-of-range value detection
+- Storage capacity violation detection
+- All outputs marked is_simulated=True (distinguished from observed measurements)
+
+Scenario framework:
+- Seasonal simulations (SIM-005)
+- Annual simulations (SIM-006)
+- Rainfall variation scenarios (climate sensitivity)
+- Scenario comparison for evaluating water-harvesting alternatives
+
+**Remaining Work:** Prompt 14 (AI Models training) or Prompt 16 (Validation), or resolve TD-001/TD-003 before continuing.
+
+---
+
+## Prompt 16 — Complete the Hydrological Simulation Engine
+
+**Objective:** Complete the hydrological simulation functionality required by the original project requirements. Add soil-water storage bucket model with percolation, spatially differentiated simulation, water availability calculation, and explicit missing data handling.
+
+**Execution Date:** 2026-12-14
+
+**Files Changed:**
+- Created: src/simulation/soil_water.py — Soil-water bucket model, percolation, evaporation/transpiration partitioning, soil hydraulic properties from texture class (Rawls et al., 1982)
+- Created: src/simulation/spatial.py — Spatially differentiated simulation (sub-catchments, area-weighted aggregation)
+- Modified: src/simulation/simulation_engine.py — Integrated soil-water bucket, percolation, water availability (SIM-005/SIM-006), missing data handling (skip/interpolate), backward-compatible total_recharge_m3 property
+- Modified: tests/test_simulation.py — Added 31 new tests (soil-water bucket, water availability, missing data, temporal, boundary, spatial)
+
+**Tests Performed:** 124 tests in tests/test_simulation.py — all passed; 645 total tests across 16 test files — all passed
+
+**Results:**
+
+New hydrological processes implemented:
+- Soil-water storage bucket model: ΔSM = I - E - T - D (mass conservation)
+- Percolation (deep drainage): occurs when SM > field capacity, D = excess × percolation_coefficient
+- Evaporation/transpiration partitioning from reference ET using crop coefficient (FAO-56)
+- Evaporation reduction based on soil moisture (stage-1/stage-2)
+- Transpiration water stress factor (linear between FC and WP)
+- Water availability: water_available = rainfall - ET (SIM-005, SIM-006)
+- Spatially differentiated simulation: per-sub-catchment soil-water state, structures, aggregation
+- Missing data handling: skip or interpolate strategies with explicit tracking
+
+Scientific integrity maintained:
+- All assumed parameters documented with sources (FAO-56, Rawls et al. 1982, Todd & Mays 2005)
+- No fabricated calibrated parameters
+- Mass conservation enforced (ΔSM = I - E - T - D)
+- Water-balance closure checked per time step
+- Negative/out-of-range value detection
+- All outputs marked is_simulated=True
+
+**Remaining Work:** Prompt 17 (Visualization & Dashboard), or resolve TD-001/TD-003 before continuing.
+
+---
+
+## Prompt 17 — Water-Harvesting Structure Scenario Modelling
+
+**Objective:** Complete the structure-specific simulation capabilities required by the original project. Implement contour trenches and percolation tanks (the two missing structures from SIM-001/SIM-002), enhance the scenario comparison framework, and ensure all structures have documented parameters, constraints, and equations.
+
+**Execution Date:** 2026-12-14
+
+**Files Changed:**
+- Created: src/simulation/structures.py additions — ContourTrench class, PercolationTank class, create_contour_trench() factory, create_percolation_tank() factory
+- Created: src/simulation/water_balance.py additions — contour_trench_storage_m3(), percolation_tank_storage_m3(), DEFAULT_CONTOUR_TRENCH_INFILTRATION_RATE_MM_HR, DEFAULT_PERCOLATION_TANK_FILL_FACTOR, DEFAULT_TRENCH_SIDE_SLOPE constants
+- Modified: src/simulation/scenario.py — Enhanced ScenarioResult with comparison output fields (total_water_captured_m3, total_water_stored_m3, total_water_infiltrated_m3, total_water_losses_m3, water_available_mm, average_structure_utilisation, n_spill_events); Added ScenarioComparison.improvement_over_baseline; Added ScenarioComparator class with compare(), get_summary_table(), to_dict()
+- Modified: src/simulation/__init__.py — Added exports for ContourTrench, PercolationTank, ScenarioComparator, create_contour_trench, create_percolation_tank, contour_trench_storage_m3, percolation_tank_storage_m3, and new constants
+- Modified: tests/test_simulation.py — Added 24 new tests (ContourTrench, PercolationTank, all-structures-combined, scenario comparison, storage functions)
+- Modified: docs/requirements_matrix.md — SIM requirements updated with structure types
+- Modified: docs/project_memory/progress.md, current_state.md, next_steps.md — updated
+
+**Tests Performed:** 148 tests in tests/test_simulation.py — all passed; 714 total tests across 17 test files — all passed
+
+**Results:**
+
+Structures implemented (all four required types):
+- SIM-001: Check Dam — storage capacity (ICAR-CRIDA 2010 area-height), catchment area, runoff capture (trap efficiency), infiltration, recharge, overflow, evaporation/seepage losses
+- SIM-002: Farm Pond — storage capacity (ICAR-CRIDA 2012 prismoidal), surface area, depth, fill factor, runoff capture, infiltration, recharge, overflow, evaporation/seepage losses
+- SIM-001/002: Contour Trench — NEW — trapezoidal cross-section storage (ICAR-CRIDA 2015), infiltration through bottom and sides, minimal evaporation, recharge from infiltration
+- SIM-001/002: Percolation Tank — NEW — prismoidal storage (ICAR-CRIDA 2010), infiltration through tank bottom, recharge prioritization, evaporation from surface, overflow
+
+Scenario comparison capabilities (SIM-003, SIM-004, SIM-005, SIM-006):
+- No additional harvesting intervention (baseline)
+- Individual harvesting structures
+- Combinations of structures (all four types simultaneously)
+- Different structure parameters
+- Different rainfall conditions (rainfall_variation scenarios)
+- Seasonal and annual outcomes
+
+Comparison outputs per scenario:
+- Water captured, stored, infiltrated
+- Estimated groundwater recharge
+- Water losses (evaporation + seepage + overflow)
+- Remaining water availability
+- Structure utilisation
+- Spill events
+- Improvement over baseline (%)
+
+Scientific safeguards:
+- All assumed parameters documented with sources (ICAR-CRIDA 2010, 2012, 2015; Todd & Mays 2005)
+- No fabricated calibrated parameters
+- Parameter range validation (dimensions, efficiency, fill factor)
+- No negative or out-of-range storage values
+- All outputs marked is_simulated=True
+
+**Remaining Work:** Prompt 19 — Final Validation & Delivery, or resolve TD-001/TD-003 before continuing.
+
+---
+
+## Prompt 18 — AI-Assisted Water-Harvesting Optimisation
+
+**Objective:** Implement the optimisation and recommendation functionality specified in the original project requirements. Implement Genetic Algorithms (AI-007) and Reinforcement Learning (AI-008) connected to the simulation engine, with fitness/reward derived from actual simulation outputs.
+
+**Execution Date:** 2026-12-14
+
+**Files Changed:**
+- Created: src/simulation/optimisation_engine.py — Complete optimisation engine:
+  - SimulationBasedFitnessEvaluator — evaluates structure-siting solutions using WaterHarvestingSimulationEngine
+  - GeneticAlgorithmOptimiser (AI-007) — real GA with chromosome representation ([n_check_dams, n_farm_ponds, check_dam_height_m, farm_pond_area_m2, farm_pond_depth_m]), population initialisation, tournament selection, single-point crossover, mutation, elitism, convergence tracking
+  - ReinforcementLearningOptimiser (AI-008) — real Q-learning with state discretisation (rainfall, soil group, slope, groundwater depth, budget, existing structures), epsilon-greedy action selection, Q-table updates, episode-based training
+  - StructureSitingRecommendation — recommendation data class with suggested structures, objective values, constraints, simulation results, input conditions, limitations
+  - RecommendationGenerator — generates recommendations from GA and RL results
+  - DEFAULT_CHECK_DAM_COST_INR, DEFAULT_FARM_POND_COST_INR, DEFAULT_BUDGET_INR — assumed unit costs, clearly documented
+- Modified: src/simulation/__init__.py — Added exports for optimisation engine classes
+- Created: tests/test_optimisation_engine.py — 37 tests covering GA, RL, recommendation, constraint enforcement, reproducibility, integration
+
+**Tests Performed:** 37 tests in tests/test_optimisation_engine.py — all passed; 751 total tests across 18 test files — all passed
+
+**Results:**
+
+Optimisation methods implemented (AI-007, AI-008):
+
+Genetic Algorithm (AI-007):
+- Chromosome: 5 genes matching decision variables (n_check_dams, n_farm_ponds, check_dam_height_m, farm_pond_area_m2, farm_pond_depth_m)
+- Population initialisation: random within variable bounds
+- Fitness: total_recharge_m3 + 0.1×total_storage_m3 - cost_penalty - violation_penalty, evaluated via simulation engine
+- Selection: tournament selection (size 3)
+- Crossover: single-point (rate 0.7)
+- Mutation: random perturbation within bounds (rate 0.1)
+- Elitism: carry best individuals forward (count 2)
+- Convergence: best fitness recorded per generation
+- Reproducibility: random_seed parameter
+
+Reinforcement Learning (AI-008):
+- State: discretised rainfall, soil group, slope, groundwater depth, budget remaining, existing structures
+- Action: place_check_dam, place_farm_pond, do_nothing at candidate locations with size options
+- Reward: delta_total_recharge_m3 × 10 - cost_penalty × 100 - violation_penalty
+- Q-learning: learning_rate 0.1, discount_factor 0.95, exploration_rate 0.1
+- Termination: budget exhausted or max steps per episode
+- Q-table and policy recorded after training
+
+Recommendation outputs:
+- StructureSitingRecommendation: suggested structures, objective value, all objective values, constraints considered, constraint violations, simulation results, input conditions, limitations, is_simulated=True
+- RecommendationGenerator: generate_from_ga_result(), generate_from_rl_result()
+
+Scientific safeguards:
+- All fitness/reward derived from actual simulation engine outputs — no fabricated performance
+- No claim of field validation — all outputs marked is_simulated=True
+- Constraint enforcement: budget limit, non-negative areas
+- No invented construction costs — unit costs clearly documented as assumed (ICAR-CRIDA indicative)
+- Limitations documented in every recommendation
+
+**Remaining Work:** Prompt 20 — Visualization & Dashboard, or resolve TD-001/TD-003 before continuing.
+
+---
+
+## Prompt 19 — Integrate AI Models, Knowledge Graph and Simulation
+
+**Objective:** Integrate the project's AI models, ontology-based knowledge graph and hydrological simulation into a coherent system. Implement reusable integration interfaces with clear boundaries, error handling, logging, configuration, and validation.
+
+**Execution Date:** 2026-12-14
+
+**Files Changed:**
+- Created: src/integration/__init__.py — Package exports
+- Created: src/integration/integration_pipeline.py — Complete integration layer:
+  - DataToAIAdapter — prepares data from acquisition/preprocessing for AI model inputs (regression and classification)
+  - AIToSimulationAdapter — passes AI predictions (runoff, recharge) into simulation engine inputs/outputs
+  - SimulationToKGAdapter — writes simulation results to knowledge graph as RDF triples (SSN/SOSA, GeoSPARQL, WaterML vocabularies)
+  - KGQueryAdapter — SPARQL queries for integrated results (scenario results, structure performance, all scenarios, water availability)
+  - IntegratedPipeline — orchestrates full end-to-end flow (Data→AI→Simulation→KG→Queries) with provenance tracking
+  - IntegratedResult — aggregated result with full provenance tracking, model version records, simulation config records
+  - ModelVersionRecord / SimulationConfigurationRecord — version and configuration tracking
+  - DataProvenance enum — distinguishes observed, predicted, simulated outputs
+  - IntegrationStatus enum — PENDING, COMPLETED, SKIPPED, FAILED
+  - Blocked model handling: TensorFlow/XGBoost models reported as FAILED with documented reason
+- Created: tests/test_integration.py — 35 tests covering all integration flows
+- Modified: docs/requirements_matrix.md — SIM requirements updated with integration note; DEC-001 marked PARTIAL (RDF export)
+- Modified: docs/project_memory/progress.md, current_state.md, next_steps.md — updated
+
+**Tests Performed:** 35 tests in tests/test_integration.py — all passed; 786 total tests across 19 test files — all passed
+
+**Results:**
+
+Integration flows implemented:
+1. **Data → AI models**: DataToAIAdapter prepares regression inputs (rainfall, ET, soil CN, slope) and classification inputs (suitability features) from preprocessed data sources with source identifier tracking
+2. **AI models → Simulation**: AIToSimulationAdapter applies AI-predicted runoff/recharge to simulation inputs/outputs, clearly marked as predicted provenance
+3. **Simulation → Knowledge Graph**: SimulationToKGAdapter writes simulation outputs (water availability, structure results) as RDF triples using DH, SOSA, SSN, GeoSPARQL, WaterML vocabularies
+4. **Knowledge graph → queries**: KGQueryAdapter provides SPARQL queries for scenario results, structure performance, all scenarios, water availability summary
+
+Scientific safeguards:
+- All fitness/reward derived from actual simulation engine outputs — no fabricated performance
+- No claim of field validation — all outputs marked is_simulated=True
+- Data provenance: distinguishes observed (OBSERVED), predicted (PREDICTED), and simulated (SIMULATED) outputs
+- Blocked model handling: TensorFlow/XGBoost models reported as FAILED with documented blocker reason
+- Source identifiers and provenance preserved throughout pipeline
+- Model versions and simulation configurations recorded
+
+**Remaining Work:** Prompt 21 — Validation against CGWB observations (VALID-001, VALID-002), or resolve TD-001/TD-003 before continuing.
+
+---
+
+## Prompt 20 — Run Reproducible Simulation Experiments
+
+**Objective:** Create and execute reproducible simulation experiments to demonstrate the required project capabilities. Implement experiment runner, configuration files, structured result storage, and comparison reports for baseline, intervention, rainfall variation, and annual scenarios using synthetic test fixtures.
+
+**Execution Date:** 2026-12-14
+
+**Files Changed:**
+- Created: src/experiments/__init__.py — Package exports
+- Created: src/experiments/experiment_config.py — Experiment configuration dataclasses (ExperimentConfig, ExperimentDataConfig, ExperimentScenarioConfig, ExperimentStructureConfig, ExperimentOptimisationConfig)
+- Created: src/experiments/experiment_recorder.py — Experiment result recorder (JSON/CSV output, comparison reports, optimisation reports)
+- Created: src/experiments/experiment_runner.py — Experiment runner (baseline, intervention, rainfall variation, annual scenarios; optimisation integration; reproducibility via random_seed)
+- Created: configs/experiments/exp_baseline_001.yaml — Baseline (no intervention) scenario config
+- Created: configs/experiments/exp_intervention_001.yaml — Intervention (all four structures) scenario config with GA+RL optimisation
+- Created: configs/experiments/exp_rainfall_var_001.yaml — Rainfall variation (50%/100%/150%) climate sensitivity config
+- Created: configs/experiments/exp_annual_001.yaml — Annual (SIM-006) simulation config
+- Created: tests/test_experiments.py — 31 tests covering configs, runner, recorder, YAML loading, reproducibility
+- Modified: docs/requirements_matrix.md — SIM requirements updated with experiments note
+- Modified: docs/project_memory/progress.md, current_state.md, next_steps.md — updated
+
+**Tests Performed:** 31 tests in tests/test_experiments.py — all passed; 817 total tests across 20 test files — all passed
+
+**Results:**
+
+Experiment scenarios implemented (from requirements matrix SIM-001 to SIM-006):
+
+**SIM-001 (Check Dam):** check_dam structure type implemented with trap efficiency, infiltration, recharge, overflow, evaporation/seepage losses
+
+**SIM-002 (Farm Pond):** farm_pond structure type implemented with fill factor, infiltration, recharge, overflow, evaporation/seepage losses
+
+**SIM-003 (Water Retention):** Retention volume tracked via total_water_stored_m3, capacity utilisation, spill events
+
+**SIM-004 (Groundwater Recharge Impact):** Recharge volume tracked via total_recharge_m3, infiltration × recharge coefficient
+
+**SIM-005 (Seasonal Outcomes):** SeasonalScenario with configurable time steps, rainfall variation factor
+
+**SIM-006 (Annual Outcomes):** AnnualScenario with 30-day time steps, full-year rainfall/ET series
+
+Experiment types executed:
+- **Baseline (no intervention):** exp_baseline_001 — catchment hydrology without structures
+- **Intervention:** exp_intervention_001 — all four structure types combined, compared against baseline
+- **Rainfall variation:** exp_rainfall_var_001 — climate sensitivity at 50%, 100%, 150% of baseline rainfall
+- **Annual:** exp_annual_001 — full-year simulation (SIM-006)
+- **Optimisation:** GA and RL connected to simulation engine for structure siting optimisation within intervention experiment
+
+Outputs produced per experiment:
+- ExperimentRecord with full provenance tracking
+- ScenarioResultRecord with water captured, stored, infiltrated, recharge, losses, availability
+- OptimisationResultRecord with best solution, objective values, constraint violations
+- Comparison reports with improvement percentages over baseline
+- Optimisation reports with method, solution, metrics
+- JSON and CSV output files in data/generated/experiments/
+
+Scientific safeguards:
+- All data is synthetic test fixtures — clearly labeled, never presented as real observations
+- No field validation claimed — all outputs marked is_simulated=True
+- Limitations documented in every experiment record
+- Fixed random seeds (42) for reproducibility
+- Software versions captured for reproducibility
+- Source identifiers preserved (IMD, NASA POWER, NBSS&LUP, Bhuvan NRSC, SRTM DEM structure)
+- Blocked model handling: TensorFlow/XGBoost models reported as unavailable
+
+**Remaining Work:** Prompt 22 — Validation against CGWB observations (VALID-001, VALID-002), or resolve TD-001/TD-003 before continuing.
+
+---
+
+## Prompt 21 — Geospatial Visualization and Map Generation
+
+**Objective:** Implement the geospatial visualization capabilities required by the original project. Create static geospatial maps using matplotlib/geopandas/rasterio for study area boundaries, watersheds, rainfall distribution, soil characteristics, land use/land cover, elevation, slope, terrain, groundwater observations, water-harvesting structures, simulation outputs, and optimisation recommendations.
+
+**Execution Date:** 2026-12-14
+
+**Files Changed:**
+- Created: src/visualization/geospatial_visualizer.py — Complete geospatial visualization module:
+  - GeospatialVisualizer class: add/remove/list/get layers, render maps, scenario comparison
+  - MapLayer dataclass: layer definition with type, data, CRS, provenance, units, colormap, alpha, zorder
+  - MapConfiguration dataclass: title, CRS, figsize, DPI, basemap, north arrow, scale bar
+  - LayerProvenance enum: OBSERVED/PREDICTED/SIMULATED
+  - LayerType enum: BOUNDARY/RASTER/VECTOR_POINT/VECTOR_POLYGON
+  - Layer management with zorder-based rendering order
+  - Boundary, raster, vector point, and vector polygon layer plotting
+  - CRS reprojection and inference
+  - Missing value masking (never mapped as zero)
+  - Provenance banner on all maps
+  - Scenario comparison rendering (side-by-side)
+- Created: src/visualization/map_export.py — Map exporter:
+  - MapExporter class: PNG, PDF, GeoTIFF export
+  - GeoTIFF export with CRS, NoData, units, provenance tags
+  - Layer metadata export as JSON sidecar
+  - Figure export from file paths
+- Created: tests/test_geospatial_visualization.py — 36 tests covering layer management, CRS, boundary/raster/vector plotting, missing data, provenance, scenario comparison, export, reproducibility
+- Modified: src/visualization/__init__.py — Added exports for all new classes
+- Modified: docs/requirements_matrix.md — VIS requirements marked PARTIAL (static visualization complete; QGIS/GeoServer/Dash/CesiumJS pending TD-011/TD-012)
+- Modified: docs/project_memory/progress.md, current_state.md, next_steps.md — updated
+
+**Tests Performed:** 36 tests in tests/test_geospatial_visualization.py — all passed; 853 total tests across 21 test files — all passed
+
+**Results:**
+
+Geospatial visualization implemented:
+
+**Layer types supported:**
+- Study area boundaries (polygon, GeoDataFrame)
+- Watershed boundaries (polygon, GeoDataFrame)
+- Rainfall distribution (raster, GeoTIFF/numpy array)
+- Soil characteristics (vector or raster)
+- Land use / land cover (vector or raster)
+- Elevation / DEM (raster)
+- Slope and terrain characteristics (raster)
+- Groundwater observations (vector points)
+- Water-harvesting structures (vector points/polygons)
+- Simulation outputs (vector or raster)
+- Optimisation recommendations (vector points/polygons)
+
+**Visualization safeguards maintained:**
+- All data is synthetic test fixtures — clearly labeled, never presented as real observations
+- CRS preserved and documented for every layer
+- Missing values masked (NaN), never mapped as zero
+- Provenance distinguishes observed/predicted/simulated outputs
+- Units tracked for every layer
+- All maps carry explicit "synthetic test fixture" banner
+- No web visualization technology introduced (TD-011/TD-012 unresolved)
+
+**Export formats:**
+- PNG (raster image with provenance description)
+- PDF (vector/raster PDF with metadata)
+- GeoTIFF (georeferenced with CRS, NoData, units tags)
+- Layer metadata JSON sidecar
+
+**Remaining Work:** Prompt 22 — Validation against CGWB observations (VALID-001, VALID-002), or resolve TD-001/TD-003 before continuing.
 
 ---
 

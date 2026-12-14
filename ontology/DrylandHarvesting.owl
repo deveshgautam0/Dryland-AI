@@ -1,0 +1,1053 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:dh="http://dryland-water-harvesting.org/ontology#"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#contains">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>contains</rdfs:label>
+    <rdfs:comment>Spatial containment: a catchment contains villages and structures.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#Catchment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <owl:inverseOf rdf:resource="http://dryland-water-harvesting.org/ontology#isLocatedIn"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasSimulationScenario">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Simulation Scenario</rdfs:label>
+    <rdfs:comment>Links simulation results to a scenario (seasonal or annual).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://dryland-water-harvesting.org/ontology#SimulationScenario"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.opengis.net/waterml/2.0resultTime">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>has Result Time</rdfs:label>
+    <rdfs:comment>Time at which the observation result was generated (WaterML 2.0).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#RainfallObservation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasRechargeVolume">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>has Recharge Volume</rdfs:label>
+    <rdfs:comment>Groundwater recharge volume in cubic meters.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#GroundwaterRecharge"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <dh:hasUnit>m3</dh:hasUnit>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#WaterHarvestingStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Water Harvesting Structure</rdfs:label>
+    <rdfs:comment>A water-harvesting structure such as a check dam or farm pond.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.opengis.net/waterml/2.0observationIdentifier">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>has Observation Identifier</rdfs:label>
+    <rdfs:comment>Unique identifier for a water observation (WaterML 2.0).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#RainfallObservation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#RainfallObservation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Rainfall Observation</rdfs:label>
+    <rdfs:comment>A rainfall measurement observation from an IMD station or gridded dataset. Mapped to SWEET Atmospheric Precipitation (sophatmopc:Rainfall, sophatmopc:AtmosphericPrecipitation).</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+    <rdfs:subClassOf rdf:resource="http://sweetontology.net/phenAtmoPrecipitation/Rainfall"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasStorageCapacity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>has Storage Capacity</rdfs:label>
+    <rdfs:comment>Water storage capacity in cubic meters.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#WaterStorage"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <dh:hasUnit>m3</dh:hasUnit>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/sosa/ObservableProperty">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Observable Property</rdfs:label>
+    <rdfs:comment>An observable quality (property, characteristic) of a FeatureOfInterest.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/ssn/Property"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasTerrainCharacteristic">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Terrain Characteristic</rdfs:label>
+    <rdfs:comment>Links a location to its terrain characteristics (elevation, slope, aspect).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://dryland-water-harvesting.org/ontology#TerrainCharacteristic"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#WaterRetention">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Water Retention</rdfs:label>
+    <rdfs:comment>The volume of water retained by a water-harvesting structure.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasGroundwaterLevel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>has Groundwater Level</rdfs:label>
+    <rdfs:comment>Groundwater level in meters below ground level.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#GroundwaterObservation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <dh:hasUnit>m_bgl</dh:hasUnit>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/sosa/observes">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>observes</rdfs:label>
+    <rdfs:comment>Relation between a Sensor and an ObservableProperty that it is capable of sensing (SOSA).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/ssn/Sensor"/>
+    <rdfs:range rdf:resource="http://www.w3.org/ns/ssn/ObservableProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasCatchment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Catchment</rdfs:label>
+    <rdfs:comment>Links an entity to the catchment it belongs to.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://dryland-water-harvesting.org/ontology#Catchment"/>
+    <rdfs:subPropertyOf rdf:resource="http://dryland-water-harvesting.org/ontology#isLocatedIn"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasFarmPond">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Farm Pond</rdfs:label>
+    <rdfs:comment>Links a catchment or village to a farm pond.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://dryland-water-harvesting.org/ontology#FarmPond"/>
+    <rdfs:subPropertyOf rdf:resource="http://dryland-water-harvesting.org/ontology#hasWaterHarvestingStructure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/ssn/Observation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Observation</rdfs:label>
+    <rdfs:comment>Act of carrying out an Observation Procedure to estimate or calculate a value of a Property of a FeatureOfInterest.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#TerrainCharacteristic">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Terrain Characteristic</rdfs:label>
+    <rdfs:comment>Terrain properties derived from SRTM DEM, including elevation, slope, and aspect. Mapped to SWEET Water Substance (somaw:WaterSubstance) and SWEET Planetary Surface (sorea:PlanetarySurface).</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://sweetontology.net/matrWater/WaterSubstance"/>
+    <rdfs:subClassOf rdf:resource="http://sweetontology.net/realm/PlanetarySurface"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasSuitabilityClassification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Suitability Classification</rdfs:label>
+    <rdfs:comment>Links a location to its suitability classification from CNN/DT.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://dryland-water-harvesting.org/ontology#SuitabilityClassification"/>
+    <rdfs:subPropertyOf rdf:resource="http://dryland-water-harvesting.org/ontology#hasAIModelOutput"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/ssn/isPropertyOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>is Property Of</rdfs:label>
+    <rdfs:comment>Relation between a Property and the entity it describes (SSN).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/ssn/Property"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <owl:inverseOf rdf:resource="http://www.w3.org/ns/ssn/hasProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasAspect">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>has Aspect</rdfs:label>
+    <rdfs:comment>Aspect value in degrees from north (0=N, 90=E, 180=S, 270=W).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#AspectCharacteristic"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <dh:hasUnit>degrees</dh:hasUnit>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#WaterStorage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Water Storage</rdfs:label>
+    <rdfs:comment>Water storage capacity or volume associated with a water-harvesting structure.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#Catchment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Catchment</rdfs:label>
+    <rdfs:comment>A watershed or catchment area within a dryland region. Required class per requirements matrix ONTO-007.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://dryland-water-harvesting.org/ontology#DrylandArea"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/sosa/madeBySensor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>made By Sensor</rdfs:label>
+    <rdfs:comment>Links an observation to the sensor that made it (SOSA).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/ns/ssn/Sensor"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#AspectCharacteristic">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Aspect Characteristic</rdfs:label>
+    <rdfs:comment>Aspect value derived from SRTM DEM (degrees from north).</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://dryland-water-harvesting.org/ontology#TerrainCharacteristic"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#ElevationCharacteristic">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Elevation Characteristic</rdfs:label>
+    <rdfs:comment>Elevation value derived from SRTM DEM (meters above EGM96).</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://dryland-water-harvesting.org/ontology#TerrainCharacteristic"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasSlopePercent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>has Slope Percent</rdfs:label>
+    <rdfs:comment>Slope value in percent.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#SlopeCharacteristic"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <dh:hasUnit>percent</dh:hasUnit>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasRainfallAmount">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>has Rainfall Amount</rdfs:label>
+    <rdfs:comment>Rainfall amount in mm for a given period (daily/monthly/annual).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#RainfallObservation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <dh:hasUnit>mm</dh:hasUnit>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasCheckDam">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Check Dam</rdfs:label>
+    <rdfs:comment>Links a catchment or village to a check dam.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://dryland-water-harvesting.org/ontology#CheckDam"/>
+    <rdfs:subPropertyOf rdf:resource="http://dryland-water-harvesting.org/ontology#hasWaterHarvestingStructure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasTemperature">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>has Temperature</rdfs:label>
+    <rdfs:comment>Temperature value in degrees Celsius.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#TemperatureObservation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <dh:hasUnit>degC</dh:hasUnit>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasModelName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>has Model Name</rdfs:label>
+    <rdfs:comment>Name of the AI/ML model (e.g., LSTM, GRU, Random Forest, XGBoost, Genetic Algorithm, Reinforcement Learning, CNN, Decision Tree).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#AIModelOutput"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#isLocatedIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>is Located In</rdfs:label>
+    <rdfs:comment>Spatial containment relationship (GeoSPARQL sf:contains inverse).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://dryland-water-harvesting.org/ontology#DrylandArea"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/sosa/hasSimpleResult">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Simple Result</rdfs:label>
+    <rdfs:comment>Links an observation result to a simple literal value (SOSA).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/sosa/hasFeatureOfInterest">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Feature of Interest</rdfs:label>
+    <rdfs:comment>Links an observation to the feature it observes (SOSA).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#EvapotranspirationObservation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Evapotranspiration Observation</rdfs:label>
+    <rdfs:comment>An evapotranspiration observation from NASA POWER.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://dryland-water-harvesting.org/ontology#ClimateVariable"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.opengis.net/waterml/2.0value">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>has Observation Value</rdfs:label>
+    <rdfs:comment>Observed water value (e.g., rainfall depth in mm) (WaterML 2.0).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#RainfallObservation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <dh:hasUnit>mm</dh:hasUnit>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#Geometry">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Geometry</rdfs:label>
+    <rdfs:comment>A coherent set of direct positions in space. GeoSPARQL class for representing spatial geometry.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#SpatialObject"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/sosa/isSampleOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>is Sample Of</rdfs:label>
+    <rdfs:comment>Relation between a Sample and the FeatureOfInterest it is a sample of (SOSA).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/sosa/Sample"/>
+    <rdfs:range rdf:resource="http://www.w3.org/ns/sosa/FeatureOfInterest"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasRunoffAmount">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>has Runoff Amount</rdfs:label>
+    <rdfs:comment>Runoff volume in cubic meters.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#RunoffVolume"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <dh:hasUnit>m3</dh:hasUnit>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#Village">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Village</rdfs:label>
+    <rdfs:comment>An administrative village unit within a catchment or watershed.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://dryland-water-harvesting.org/ontology#DrylandArea"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/sosa/Sampling">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Sampling</rdfs:label>
+    <rdfs:comment>An act of carrying out a SamplingProcedure to take or transform one or more Samples.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#WaterYieldPrediction">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Water Yield Prediction</rdfs:label>
+    <rdfs:comment>A water-yield prediction output from an LSTM or GRU model.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://dryland-water-harvesting.org/ontology#AIModelOutput"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasWaterRetention">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Water Retention</rdfs:label>
+    <rdfs:comment>Links a structure to its water retention volume.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#WaterHarvestingStructure"/>
+    <rdfs:range rdf:resource="http://dryland-water-harvesting.org/ontology#WaterRetention"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/sosa/isResultOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>is Result Of</rdfs:label>
+    <rdfs:comment>Relation between a Result and the Observation or Actuation which generated the result (SOSA).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/sosa/Result"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <owl:inverseOf rdf:resource="http://www.w3.org/ns/sosa/hasResult"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/ssn/implements">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>implements</rdfs:label>
+    <rdfs:comment>Relation between a System and the Procedure it implements (SSN).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/ssn/System"/>
+    <rdfs:range rdf:resource="http://www.w3.org/ns/ssn/Procedure"/>
+    <owl:inverseOf rdf:resource="http://www.w3.org/ns/ssn/implementedBy"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/sosa/Actuation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Actuation</rdfs:label>
+    <rdfs:comment>An activity carried out by an Actuator to manipulate a property of a FeatureOfInterest.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/ssn/hasInput">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Input</rdfs:label>
+    <rdfs:comment>Relation between a Procedure and a Stimulus or Input to that Procedure (SSN).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/ssn/Procedure"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#SuitabilityClassification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Suitability Classification</rdfs:label>
+    <rdfs:comment>A suitability classification output from a CNN or Decision Tree model.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://dryland-water-harvesting.org/ontology#AIModelOutput"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasSoilDrainage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>has Soil Drainage</rdfs:label>
+    <rdfs:comment>Soil drainage classification value.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#SoilDrainageClass"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasGroundwaterRecharge">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Groundwater Recharge</rdfs:label>
+    <rdfs:comment>Links a structure or location to its groundwater recharge.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://dryland-water-harvesting.org/ontology#GroundwaterRecharge"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#madeBySensor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>made By Sensor</rdfs:label>
+    <rdfs:comment>Links an observation to the sensor that made it (SOSA).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/ns/ssn/Sensor"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasInfiltrationRate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>has Infiltration Rate</rdfs:label>
+    <rdfs:comment>Infiltration rate in mm/hour.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#InfiltrationProcess"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <dh:hasUnit>mm/hour</dh:hasUnit>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <owl:versionInfo>0.3.0</owl:versionInfo>
+    <owl:imports rdf:resource="http://www.w3.org/2006/time#"/>
+    <owl:imports rdf:resource="http://sweetontology.net/phenPlanetClimate"/>
+    <owl:imports rdf:resource="http://sweetontology.net/phenAtmoPrecipitation"/>
+    <owl:imports rdf:resource="http://sweetontology.net/matrWater"/>
+    <owl:imports rdf:resource="http://sweetontology.net/realmHydro"/>
+    <owl:imports rdf:resource="http://www.opengis.net/ont/geosparql"/>
+    <owl:imports rdf:resource="http://www.w3.org/ns/sosa/"/>
+    <owl:imports rdf:resource="http://www.w3.org/ns/ssn/"/>
+    <owl:imports rdf:resource="http://aims.fao.org/aos/agrontology"/>
+    <owl:imports rdf:resource="http://www.opengis.net/waterml/2.0"/>
+    <rdfs:comment>DrylandHarvesting ontology for AI-Based Sustainable Water Harvesting Simulation for Dryland Areas of India. Domain concepts for catchments, water-harvesting structures, soil, rainfall, evapotranspiration, land use, terrain, groundwater, recharge, infiltration, simulation scenarios, and AI model outputs. Imports/references: SWEET (water cycles &amp; climate), GeoSPARQL (spatial reasoning), SSN/SOSA (sensor data), AGRIF (agricultural ontology), WaterML (hydrological time-series).</rdfs:comment>
+    <rdfs:label>DrylandHarvesting Ontology</rdfs:label>
+    <owl:versionIRI rdf:resource="http://dryland-water-harvesting.org/ontology/0.3.0"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/sosa/hasObservationResult">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Observation Result</rdfs:label>
+    <rdfs:comment>Links an observation to its result value (SOSA).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasGroundwaterObservation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Groundwater Observation</rdfs:label>
+    <rdfs:comment>Links a location or monitoring well to a groundwater observation.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://dryland-water-harvesting.org/ontology#GroundwaterObservation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasElevation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>has Elevation</rdfs:label>
+    <rdfs:comment>Elevation value in meters above EGM96 geoid.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#ElevationCharacteristic"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <dh:hasUnit>m</dh:hasUnit>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#SeasonalScenario">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Seasonal Scenario</rdfs:label>
+    <rdfs:comment>A seasonal simulation scenario.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://dryland-water-harvesting.org/ontology#SimulationScenario"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#CheckDam">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Check Dam</rdfs:label>
+    <rdfs:comment>A check dam structure for water harvesting and groundwater recharge. Required class per requirements matrix ONTO-007.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://dryland-water-harvesting.org/ontology#WaterHarvestingStructure"/>
+    <rdfs:subClassOf rdf:nodeID="N47663ecdf1ff48c7a1479cff38890971"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasLandUseCategory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Land Use Category</rdfs:label>
+    <rdfs:comment>Links a location to its land use/land cover category.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://dryland-water-harvesting.org/ontology#LandUseCategory"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://aims.fao.org/aos/agrontology#Land">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Land</rdfs:label>
+    <rdfs:comment>Land as an agricultural resource including cropland, pasture, and other agricultural land use types. AGRIF ontology class for land-related agricultural properties.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://dryland-water-harvesting.org/ontology#LandUseCategory"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasWaterYieldPrediction">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Water Yield Prediction</rdfs:label>
+    <rdfs:comment>Links a simulation to a water-yield prediction from LSTM/GRU.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://dryland-water-harvesting.org/ontology#WaterYieldPrediction"/>
+    <rdfs:subPropertyOf rdf:resource="http://dryland-water-harvesting.org/ontology#hasAIModelOutput"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/sosa/hasResultTime">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Result Time</rdfs:label>
+    <rdfs:comment>Links an Observation to the time at which the Result was assigned to the ObservableProperty (SOSA).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#hasDefaultGeometry">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Default Geometry</rdfs:label>
+    <rdfs:comment>Links a feature to its default spatial geometry (GeoSPARQL).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdfs:range rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.opengis.net/ont/geosparql#hasGeometry"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/ssn/forProperty">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>for Property</rdfs:label>
+    <rdfs:comment>Relation between a Procedure and a Property (SSN).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/ssn/Procedure"/>
+    <rdfs:range rdf:resource="http://www.w3.org/ns/ssn/Property"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasWaterAvailabilityVolume">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>has Water Availability Volume</rdfs:label>
+    <rdfs:comment>Water availability volume in cubic meters.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#WaterAvailability"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <dh:hasUnit>m3</dh:hasUnit>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.opengis.net/waterml/2.0phenomenonTime">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>has Phenomenon Time</rdfs:label>
+    <rdfs:comment>Time of the phenomenon being observed (WaterML 2.0).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#RainfallObservation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasModelRMSE">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>has Model RMSE</rdfs:label>
+    <rdfs:comment>Model root mean squared error metric value.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#AIModelOutput"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasFeatureOfInterest">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Feature of Interest</rdfs:label>
+    <rdfs:comment>Links an observation to the feature it observes (SOSA).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/sosa/Observation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Observation</rdfs:label>
+    <rdfs:comment>Act of carrying out an Observation Procedure to estimate or calculate a value of a Property of a FeatureOfInterest.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#SimulationScenario">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Simulation Scenario</rdfs:label>
+    <rdfs:comment>A simulation scenario (e.g., seasonal, annual, climate scenario) for evaluating water-harvesting impacts.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasSimpleResult">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Simple Result</rdfs:label>
+    <rdfs:comment>Links an observation result to a simple literal value (SOSA).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasAspectCharacteristic">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Aspect Characteristic</rdfs:label>
+    <rdfs:comment>Links a location to its aspect characteristic.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://dryland-water-harvesting.org/ontology#AspectCharacteristic"/>
+    <rdfs:subPropertyOf rdf:resource="http://dryland-water-harvesting.org/ontology#hasTerrainCharacteristic"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasCheckDamWidth">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>has Check Dam Width</rdfs:label>
+    <rdfs:comment>Check dam width in meters.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#CheckDam"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <dh:hasUnit>m</dh:hasUnit>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.opengis.net/waterml/2.0nilReason">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>has Missing Value Reason</rdfs:label>
+    <rdfs:comment>Reason for missing observation value (WaterML 2.0).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#RainfallObservation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasSlope">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>has Slope</rdfs:label>
+    <rdfs:comment>Slope value in degrees.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#SlopeCharacteristic"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <dh:hasUnit>degrees</dh:hasUnit>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/sosa/hasSample">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Sample</rdfs:label>
+    <rdfs:comment>Links an Observation to a Sample that was used or transformed in the Observation (SOSA).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/ns/sosa/Sample"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/ssn/hasDeployment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Deployment</rdfs:label>
+    <rdfs:comment>Relation between a Platform and a Deployment (SSN).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/ssn/Platform"/>
+    <rdfs:range rdf:resource="http://www.w3.org/ns/ssn/Deployment"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/sosa/isObservedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>is Observed By</rdfs:label>
+    <rdfs:comment>Relation between an ObservableProperty and the Sensor able to observe it (SOSA).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/ssn/ObservableProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/ns/ssn/Sensor"/>
+    <owl:inverseOf rdf:resource="http://www.w3.org/ns/sosa/observes"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasSpatialFeature">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Spatial Feature</rdfs:label>
+    <rdfs:comment>Links an entity to its spatial geometry (GeoSPARQL).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#AnnualScenario">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Annual Scenario</rdfs:label>
+    <rdfs:comment>An annual simulation scenario.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://dryland-water-harvesting.org/ontology#SimulationScenario"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasInfiltrationProcess">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Infiltration Process</rdfs:label>
+    <rdfs:comment>Links a structure to its infiltration process.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#WaterHarvestingStructure"/>
+    <rdfs:range rdf:resource="http://dryland-water-harvesting.org/ontology#InfiltrationProcess"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/sosa/hasPhenomenonTime">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Phenomenon Time</rdfs:label>
+    <rdfs:comment>Links an Observation to the time that the Result applies to the FeatureOfInterest (SOSA).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasWaterAvailability">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Water Availability</rdfs:label>
+    <rdfs:comment>Links a catchment or village to its water availability.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://dryland-water-harvesting.org/ontology#WaterAvailability"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/ssn/Platform">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Platform</rdfs:label>
+    <rdfs:comment>An entity that hosts other entities, particularly Sensors, Actuators, Samplers, or other Platforms.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/ssn/System"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#Feature">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Feature</rdfs:label>
+    <rdfs:comment>A discrete spatial phenomenon in a universe of discourse. GeoSPARQL class for representing spatial features.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://aims.fao.org/aos/agrontology#Water">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Water</rdfs:label>
+    <rdfs:comment>Water as an agricultural resource including irrigation, precipitation, and soil moisture. AGRIF ontology class for water-related agricultural properties.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://dryland-water-harvesting.org/ontology#WaterStorage"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasModelAccuracy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>has Model Accuracy</rdfs:label>
+    <rdfs:comment>Model accuracy metric value.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#AIModelOutput"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#GroundwaterRecharge">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Groundwater Recharge</rdfs:label>
+    <rdfs:comment>The process or quantity of groundwater recharge from water-harvesting structures.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasObservationResult">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Observation Result</rdfs:label>
+    <rdfs:comment>Links an observation to its result value (SOSA).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasSoilDepth">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>has Soil Depth</rdfs:label>
+    <rdfs:comment>Soil depth classification value.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#SoilDepthClass"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#StructureSitingRecommendation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Structure Siting Recommendation</rdfs:label>
+    <rdfs:comment>A structure siting recommendation from a Genetic Algorithm or Reinforcement Learning model.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://dryland-water-harvesting.org/ontology#AIModelOutput"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasRetentionVolume">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>has Retention Volume</rdfs:label>
+    <rdfs:comment>Water retention volume in cubic meters.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#WaterRetention"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <dh:hasUnit>m3</dh:hasUnit>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/sosa/madeObservation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>made Observation</rdfs:label>
+    <rdfs:comment>Relation between a Sensor and an Observation (SOSA).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/ssn/Sensor"/>
+    <rdfs:range rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+    <owl:inverseOf rdf:resource="http://www.w3.org/ns/sosa/madeBySensor"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#DrylandArea">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Dryland Area</rdfs:label>
+    <rdfs:comment>A geographic region classified as dryland, where sustainable water harvesting is needed due to low rainfall and high evaporation.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#asWKT">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>as WKT</rdfs:label>
+    <rdfs:comment>Well-Known Text representation of a geometry (GeoSPARQL).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#SoilDepthClass">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Soil Depth Class</rdfs:label>
+    <rdfs:comment>Classification of soil depth (e.g., shallow, moderately deep, deep).</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://dryland-water-harvesting.org/ontology#SoilCharacteristic"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasVillage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Village</rdfs:label>
+    <rdfs:comment>Links a catchment to a village within it.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#Catchment"/>
+    <rdfs:range rdf:resource="http://dryland-water-harvesting.org/ontology#Village"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasAIModelOutput">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has AI Model Output</rdfs:label>
+    <rdfs:comment>Links a simulation or prediction to an AI model output.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://dryland-water-harvesting.org/ontology#AIModelOutput"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/ssn/onPlatform">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>on Platform</rdfs:label>
+    <rdfs:comment>Relation between a Sensor and the Platform it is hosted on (SSN).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/ssn/Sensor"/>
+    <rdfs:range rdf:resource="http://www.w3.org/ns/ssn/Platform"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasObservation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Observation</rdfs:label>
+    <rdfs:comment>Links a feature of interest to an observation (SOSA).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.opengis.net/waterml/2.0uom">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>has Unit of Measure</rdfs:label>
+    <rdfs:comment>Unit of measure for the observed value (WaterML 2.0).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#RainfallObservation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#ClimateVariable">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Climate Variable</rdfs:label>
+    <rdfs:comment>A climate variable such as evapotranspiration, temperature, or humidity, sourced from NASA POWER. Mapped to SWEET Climate (sophpc:Climate).</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+    <rdfs:subClassOf rdf:resource="http://sweetontology.net/phenPlanetClimate/Climate"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/sosa/Result">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Result</rdfs:label>
+    <rdfs:comment>The output of an Observation, Actuation, or Sampling.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/sosa/Sampler">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Sampler</rdfs:label>
+    <rdfs:comment>A device, agent (including humans), or software that implements a Sampling Procedure.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasWaterStorage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Water Storage</rdfs:label>
+    <rdfs:comment>Links a structure to its water storage capacity.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#WaterHarvestingStructure"/>
+    <rdfs:range rdf:resource="http://dryland-water-harvesting.org/ontology#WaterStorage"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#InfiltrationProcess">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Infiltration Process</rdfs:label>
+    <rdfs:comment>The process of water infiltration into soil from a water-harvesting structure.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/ssn/Sensor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Sensor</rdfs:label>
+    <rdfs:comment>Device, agent (including humans), or software (simulation) involved in, or implementing, a Procedure. Sensors respond to a Stimulus, e.g., a change in the environment, or Input data composed from the Results of prior Observations, and generate a Result.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/ssn/System"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasWaterHarvestingStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Water Harvesting Structure</rdfs:label>
+    <rdfs:comment>Links a catchment or village to a water-harvesting structure.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://dryland-water-harvesting.org/ontology#WaterHarvestingStructure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/ssn/detects">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>detects</rdfs:label>
+    <rdfs:comment>Relation between a Sensor and a Stimulus (SSN).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/ssn/Sensor"/>
+    <rdfs:range rdf:resource="http://www.w3.org/ns/ssn/Stimulus"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#TemperatureObservation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Temperature Observation</rdfs:label>
+    <rdfs:comment>A temperature observation.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://dryland-water-harvesting.org/ontology#ClimateVariable"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#SlopeCharacteristic">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Slope Characteristic</rdfs:label>
+    <rdfs:comment>Slope value derived from SRTM DEM (degrees or percent).</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://dryland-water-harvesting.org/ontology#TerrainCharacteristic"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#SpatialObject">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Spatial Object</rdfs:label>
+    <rdfs:comment>Anything spatial (being or having a shape, position or an extent). GeoSPARQL base class for spatial entities.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasElevationCharacteristic">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Elevation Characteristic</rdfs:label>
+    <rdfs:comment>Links a location to its elevation characteristic.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://dryland-water-harvesting.org/ontology#ElevationCharacteristic"/>
+    <rdfs:subPropertyOf rdf:resource="http://dryland-water-harvesting.org/ontology#hasTerrainCharacteristic"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/ssn/System">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>System</rdfs:label>
+    <rdfs:comment>A system that implements a Procedure. Systems may contain other Systems as sub-systems.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N47663ecdf1ff48c7a1479cff38890971">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://dryland-water-harvesting.org/ontology#hasCheckDamHeight"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasSlopeCharacteristic">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Slope Characteristic</rdfs:label>
+    <rdfs:comment>Links a location to its slope characteristic.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://dryland-water-harvesting.org/ontology#SlopeCharacteristic"/>
+    <rdfs:subPropertyOf rdf:resource="http://dryland-water-harvesting.org/ontology#hasTerrainCharacteristic"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#GroundwaterObservation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Groundwater Observation</rdfs:label>
+    <rdfs:comment>A groundwater level observation from a CGWB monitoring well. Mapped to SWEET Groundwater (somaw:Groundwater).</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+    <rdfs:subClassOf rdf:resource="http://sweetontology.net/matrWater/Groundwater"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#SoilCharacteristic">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Soil Characteristic</rdfs:label>
+    <rdfs:comment>Soil properties relevant to hydrological modelling, including texture, depth, drainage, and infiltration-related attributes. Sourced from NBSS&amp;LUP (ICAR). Mapped to SWEET Material Water (somaw:LiquidWater, somaw:WaterSubstance) for water-related soil properties.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://aims.fao.org/aos/agrontology#SoilProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#SoilDrainageClass">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Soil Drainage Class</rdfs:label>
+    <rdfs:comment>Classification of soil drainage (e.g., poor, moderate, well-drained).</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://dryland-water-harvesting.org/ontology#SoilCharacteristic"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/ssn/hasOutput">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Output</rdfs:label>
+    <rdfs:comment>Relation between a Procedure and a Stimulus or Output of that Procedure (SSN).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/ssn/Procedure"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#SoilTextureClass">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Soil Texture Class</rdfs:label>
+    <rdfs:comment>Classification of soil texture (e.g., sandy, loamy, clayey).</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://dryland-water-harvesting.org/ontology#SoilCharacteristic"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasTemperatureObservation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Temperature Observation</rdfs:label>
+    <rdfs:comment>Links a location or time period to a temperature observation.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://dryland-water-harvesting.org/ontology#TemperatureObservation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/sosa/Procedure">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Procedure</rdfs:label>
+    <rdfs:comment>A workflow, protocol, plan, algorithm, or computational method used to make an Observation, create a Sample, or make a Change to the state of the world (via an Actuator).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasCheckDamHeight">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>has Check Dam Height</rdfs:label>
+    <rdfs:comment>Check dam height in meters.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#CheckDam"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <dh:hasUnit>m</dh:hasUnit>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/sosa/hasResult">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Result</rdfs:label>
+    <rdfs:comment>Links an Observation to a Result which represents the value assigned to the observed Property (SOSA).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/ns/sosa/Result"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/sosa/usedProcedure">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>used Procedure</rdfs:label>
+    <rdfs:comment>Relation between an Observation, Actuation, or Sampling and the Procedure used (SOSA).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasStructureSitingRecommendation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Structure Siting Recommendation</rdfs:label>
+    <rdfs:comment>Links a watershed to structure siting recommendations from GA/RL.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://dryland-water-harvesting.org/ontology#StructureSitingRecommendation"/>
+    <rdfs:subPropertyOf rdf:resource="http://dryland-water-harvesting.org/ontology#hasAIModelOutput"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#RunoffVolume">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Runoff Volume</rdfs:label>
+    <rdfs:comment>The volume of runoff generated from rainfall. Required class per requirements matrix ONTO-007.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#hasGeometry">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Geometry</rdfs:label>
+    <rdfs:comment>Links a feature to its spatial geometry (GeoSPARQL).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdfs:range rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasRunoffVolume">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Runoff Volume</rdfs:label>
+    <rdfs:comment>Links a catchment or rainfall event to its runoff volume.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://dryland-water-harvesting.org/ontology#RunoffVolume"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/ssn/hasProperty">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Property</rdfs:label>
+    <rdfs:comment>Links an entity to a Property of that entity (SSN).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://www.w3.org/ns/ssn/Property"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasEvapotranspirationObservation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Evapotranspiration Observation</rdfs:label>
+    <rdfs:comment>Links a location or time period to an ET observation.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://dryland-water-harvesting.org/ontology#EvapotranspirationObservation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasSoilTexture">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>has Soil Texture</rdfs:label>
+    <rdfs:comment>Soil texture class value.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#SoilTextureClass"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasCRS">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>has CRS</rdfs:label>
+    <rdfs:comment>The coordinate reference system identifier (e.g., EPSG:4326).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasFarmPondVolume">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>has Farm Pond Volume</rdfs:label>
+    <rdfs:comment>Farm pond storage volume in cubic meters.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#FarmPond"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <dh:hasUnit>m3</dh:hasUnit>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#RechargeRate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Recharge Rate</rdfs:label>
+    <rdfs:comment>The rate of groundwater recharge (e.g., mm/year) resulting from water-harvesting structures.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://dryland-water-harvesting.org/ontology#GroundwaterRecharge"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasEvapotranspiration">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>has Evapotranspiration</rdfs:label>
+    <rdfs:comment>Evapotranspiration value in mm/day.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://dryland-water-harvesting.org/ontology#EvapotranspirationObservation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <dh:hasUnit>mm/day</dh:hasUnit>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasObservationDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label>has Observation Date</rdfs:label>
+    <rdfs:comment>The date/time of an observation (ISO-8601).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#AIModelOutput">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>AI Model Output</rdfs:label>
+    <rdfs:comment>The output of an AI/ML model (LSTM, GRU, Random Forest, XGBoost, Genetic Algorithm, Reinforcement Learning, CNN, Decision Tree).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://aims.fao.org/aos/agrontology#Soil">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Soil</rdfs:label>
+    <rdfs:comment>Upper layer of the earth in which plants grow. AGRIF ontology class for agricultural soil properties.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://dryland-water-harvesting.org/ontology#SoilCharacteristic"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#LandUseCategory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Land Use Category</rdfs:label>
+    <rdfs:comment>A land use/land cover category from Bhuvan NRSC (e.g., forest, agriculture, built-up, wasteland, water body).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/ssn/FeatureOfInterest">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Feature Of Interest</rdfs:label>
+    <rdfs:comment>The thing whose property is being estimated or calculated in the course of an Observation to arrive at a Result or whose property is being manipulated by an Actuator, or which is being sampled or transformed in an act of Sampling.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/FeatureOfInterest"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/sosa/FeatureOfInterest">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Feature Of Interest</rdfs:label>
+    <rdfs:comment>The thing whose property is being estimated or calculated in the course of an Observation to arrive at a Result.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/sosa/Sample">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Sample</rdfs:label>
+    <rdfs:comment>A subset of a FeatureOfInterest intended to be representative of the whole feature.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#FarmPond">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Farm Pond</rdfs:label>
+    <rdfs:comment>A farm pond structure for water storage and groundwater recharge. Required class per requirements matrix ONTO-007.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://dryland-water-harvesting.org/ontology#WaterHarvestingStructure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/ssn/ObservableProperty">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Observable Property</rdfs:label>
+    <rdfs:comment>An observable quality (property, characteristic) of a FeatureOfInterest.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/ssn/Property"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/ns/ssn/implementedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>implemented By</rdfs:label>
+    <rdfs:comment>Relation between a Procedure and the System that implements it (SSN).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/ssn/Procedure"/>
+    <rdfs:range rdf:resource="http://www.w3.org/ns/ssn/System"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasRainfallObservation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Rainfall Observation</rdfs:label>
+    <rdfs:comment>Links a location or time period to a rainfall observation.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://dryland-water-harvesting.org/ontology#RainfallObservation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#WaterAvailability">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Water Availability</rdfs:label>
+    <rdfs:comment>The amount of water available in a catchment or village at a given time.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://dryland-water-harvesting.org/ontology#hasSoilCharacteristic">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Soil Characteristic</rdfs:label>
+    <rdfs:comment>Links a location to its soil characteristics.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:range rdf:resource="http://dryland-water-harvesting.org/ontology#SoilCharacteristic"/>
+  </rdf:Description>
+</rdf:RDF>
