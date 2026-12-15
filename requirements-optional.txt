@@ -13,8 +13,10 @@ tensorflow>=2.15.0,<2.17
 # Gradient boosting
 xgboost>=2.0.0,<3.0
 
-# Interactive dashboard (Streamlit, per proposal Section 5.1)
-streamlit>=1.28.0,<2.0
+# Interactive dashboard (Streamlit) - moved to core requirements.txt
+# Streamlit is required for the dashboard (VIS-003 COMPLETE)
+# Only needed here if you want to reinstall without core deps:
+# streamlit>=1.28.0,<2.0
 
 # Jupyter notebooks
 jupyter>=1.0.0,<2.0

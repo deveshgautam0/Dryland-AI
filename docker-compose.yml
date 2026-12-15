@@ -1,0 +1,55 @@
+# docker-compose.yml for Dryland Water Harvesting Simulation
+#
+# Usage:
+#   docker compose up -d          # Start all services
+#   docker compose down           # Stop all services
+#   docker compose logs -f        # Follow logs
+#
+# Environment variables are loaded from .env (copy from .env.example).
+# No genuine data is included; configure data source credentials in .env.
+
+version: "3.8"
+
+services:
+  dryland-dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dryland-dashboard
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    environment:
+      - STREAMLIT_SERVER_PORT=8501
+      - STREAMLIT_SERVER_ADDRESS=0.0.0.0
+      - STREAMLIT_SERVER_HEADLESS=true
+      - PYTHONPATH=/app
+    volumes:
+      # Mount data directories for persistence across container restarts
+      - ./data:/app/data:ro
+      - ./logs:/app/logs
+      - ./reports:/app/reports
+      # Mount configs for easy editing without rebuilding
+      - ./configs:/app/configs:ro
+      # Mount ontology for read-only access
+      - ./ontology:/app/ontology:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    labels:
+      - "com.dryland.service=dashboard"
+      - "com.dryland.stage=visualization"
+
+  # Note: No Jena/RDF4J service is included. TD-007 resolved to rdflib
+  # (Python-native), so no Java triple store is required.
+  # No GeoServer/QGIS service is included (TD-001 watershed selection
+  # unresolved; VIS-001/VIS-002 not started).
+
+networks:
+  default:
+    name: dryland-network

@@ -1,0 +1,2 @@
+scenario_id,total_rainfall_mm,total_runoff_mm,total_recharge_m3,total_storage_m3,water_available_mm,is_simulated
+export_test,119.0,1.984937700659512,0.0,11.909626203957071,96.0,True

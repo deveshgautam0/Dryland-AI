@@ -1,0 +1,55 @@
+{
+  "experiment_id": "e2e_demo_001",
+  "report_timestamp": "2026-12-15T05:22:16.099935+00:00",
+  "data_source": "synthetic_test_fixture",
+  "is_simulated": true,
+  "results": [
+    {
+      "method": "genetic_algorithm",
+      "problem_id": "structure_siting_default",
+      "best_solution": {
+        "n_check_dams": 4,
+        "n_farm_ponds": 1,
+        "check_dam_height_m": 4.902489406547024,
+        "farm_pond_area_m2": 7635.283049704494,
+        "farm_pond_depth_m": 4.144257221107815
+      },
+      "best_objective_value": -453.859860696683,
+      "all_objective_values": {
+        "maximise_total_recharge_m3": -453.859860696683,
+        "total_recharge_m3": 0.0,
+        "total_storage_m3": 61.40139303317008,
+        "total_cost_inr": 230000.0
+      },
+      "constraint_violations": [],
+      "n_evaluations": 62,
+      "converged": true,
+      "is_simulated": true,
+      "random_seed": 42,
+      "data_source": "synthetic_test_fixture"
+    },
+    {
+      "method": "reinforcement_learning",
+      "problem_id": "structure_siting_default",
+      "best_solution": {
+        "n_check_dams": 1,
+        "n_farm_ponds": 15,
+        "check_dam_height_m": 2.7555137590082093,
+        "farm_pond_area_m2": 8600.119407122686,
+        "farm_pond_depth_m": 3.7894721162374556
+      },
+      "best_objective_value": 0.0,
+      "all_objective_values": {
+        "total_recharge_m3": 0.0,
+        "total_storage_m3": 281.7240386227803,
+        "total_cost_inr": 500000.0
+      },
+      "constraint_violations": [],
+      "n_evaluations": 230,
+      "converged": true,
+      "is_simulated": true,
+      "random_seed": 42,
+      "data_source": "synthetic_test_fixture"
+    }
+  ]
+}

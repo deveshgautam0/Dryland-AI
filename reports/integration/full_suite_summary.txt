@@ -1,0 +1,6 @@
+____________________ test_download_raises_on_download_error ____________________
+    def test_download_raises_on_download_error(imd_client: IMDClient) -> None:
+  /Users/deveshgautam/Desktop/Dryland AI/src/utils/metadata.py:66: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+  /Users/deveshgautam/Desktop/Dryland AI/src/utils/metadata.py:75: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+XFAIL tests/e2e/test_01_ingestion.py::test_imd_open_local_missing_files_raises_clear_error - imdlib 0.4.0 is unavailable on PyPI (max installable is 0.1.21). Product code references imdlib.DataNotAvailableError (imd_client.py:217) which does not exist in 0.1.21, so open_local raises AttributeError instead of the intended IMDClientError. Missing dependency: imdlib 0.4.0.
+5 failed, 799 passed, 5 xfailed, 45 warnings in 21.43s

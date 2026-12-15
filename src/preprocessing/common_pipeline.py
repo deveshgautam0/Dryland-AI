@@ -562,6 +562,8 @@ class CommonPipeline:
             if hasattr(df[col], "attrs"):
                 actual = df[col].attrs.get("units")
             if actual is None:
+                actual = df.attrs.get(f"{col}_units")
+            if actual is None:
                 for unit_col in ("unit", "units"):
                     if unit_col in df.columns:
                         vals = df[unit_col].dropna().unique()
