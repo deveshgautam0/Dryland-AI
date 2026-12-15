@@ -1,0 +1,196 @@
+{
+  "evaluation_date": "2026-12-15T07:01:10.007858",
+  "synthetic_data_only": true,
+  "no_real_data": true,
+  "results": [
+    {
+      "model_id": "AI-003",
+      "model_name": "Random Forest",
+      "framework": "scikit-learn",
+      "category": "runoff_modelling",
+      "training_status": "trained_on_synthetic_data",
+      "is_trained": true,
+      "n_training_samples": 64,
+      "n_validation_samples": 16,
+      "n_test_samples": 20,
+      "training_metrics": {
+        "mse": 0.10513000325155172,
+        "rmse": 0.32423757223917116,
+        "mae": 0.23474937292681086,
+        "r2": 0.9806936741611081
+      },
+      "validation_metrics": {
+        "mse": 1.4918565479399792,
+        "rmse": 1.2214157965001022,
+        "mae": 1.035851242320248,
+        "r2": 0.83947205062146
+      },
+      "test_metrics": {
+        "mse": 0.6261424029677339,
+        "rmse": 0.7912916042570741,
+        "mae": 0.5851547403735406,
+        "r2": 0.8378840036078518
+      },
+      "evaluation_metrics": {
+        "mse": 0.6261424029677339,
+        "rmse": 0.7912916042570741,
+        "mae": 0.5851547403735405,
+        "r2": 0.8378840036078518
+      },
+      "split_method": "temporal",
+      "data_sources": [
+        "NBSS&LUP",
+        "NBSS&LUP",
+        "NBSS&LUP",
+        "SRTM DEM",
+        "SRTM DEM",
+        "SRTM DEM",
+        "IMD",
+        "IMD",
+        "IMD"
+      ],
+      "data_requirements_met": true,
+      "NOTE": "Trained on synthetic data for code-correctness only. NOT real-world performance."
+    },
+    {
+      "model_id": "AI-005",
+      "model_name": "Random Forest",
+      "framework": "scikit-learn",
+      "category": "recharge_modelling",
+      "training_status": "trained_on_synthetic_data",
+      "is_trained": true,
+      "n_training_samples": 64,
+      "n_validation_samples": 16,
+      "n_test_samples": 20,
+      "training_metrics": {
+        "mse": 0.10513000325155172,
+        "rmse": 0.32423757223917116,
+        "mae": 0.23474937292681086,
+        "r2": 0.9806936741611081
+      },
+      "validation_metrics": {
+        "mse": 1.4918565479399792,
+        "rmse": 1.2214157965001022,
+        "mae": 1.035851242320248,
+        "r2": 0.83947205062146
+      },
+      "test_metrics": {
+        "mse": 0.6261424029677339,
+        "rmse": 0.7912916042570741,
+        "mae": 0.5851547403735405,
+        "r2": 0.8378840036078518
+      },
+      "evaluation_metrics": {
+        "mse": 0.6261424029677339,
+        "rmse": 0.7912916042570741,
+        "mae": 0.5851547403735405,
+        "r2": 0.8378840036078518
+      },
+      "split_method": "temporal",
+      "data_sources": [
+        "NBSS&LUP",
+        "NBSS&LUP",
+        "NBSS&LUP",
+        "SRTM DEM",
+        "SRTM DEM",
+        "SRTM DEM",
+        "IMD",
+        "IMD",
+        "IMD"
+      ],
+      "data_requirements_met": true,
+      "NOTE": "Trained on synthetic data for code-correctness only. NOT real-world performance."
+    },
+    {
+      "model_id": "AI-010",
+      "model_name": "Decision Trees",
+      "framework": "scikit-learn",
+      "category": "suitability_classification",
+      "training_status": "trained_on_synthetic_data",
+      "is_trained": true,
+      "n_training_samples": 64,
+      "n_validation_samples": 16,
+      "n_test_samples": 20,
+      "training_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "validation_metrics": {
+        "accuracy": 0.9375,
+        "precision": 0.9464285714285714,
+        "recall": 0.9375,
+        "f1": 0.9382591093117408
+      },
+      "test_metrics": {
+        "accuracy": 0.7,
+        "precision": 0.7021978021978021,
+        "recall": 0.7,
+        "f1": 0.69375
+      },
+      "evaluation_metrics": {
+        "accuracy": 0.7,
+        "precision": 0.7021978021978021,
+        "recall": 0.7,
+        "f1": 0.69375
+      },
+      "split_method": "spatial",
+      "data_sources": [
+        "NBSS&LUP",
+        "NBSS&LUP",
+        "NBSS&LUP",
+        "SRTM DEM",
+        "SRTM DEM",
+        "SRTM DEM",
+        "Bhuvan NRSC",
+        "CGWB"
+      ],
+      "data_requirements_met": true,
+      "NOTE": "Trained on synthetic data for code-correctness only. NOT real-world performance."
+    },
+    {
+      "model_id": "AI-007",
+      "model_name": "Genetic Algorithms",
+      "framework": "custom",
+      "category": "optimal_structure_siting",
+      "training_status": "trained_on_synthetic_data",
+      "is_trained": true,
+      "n_training_samples": 5000,
+      "training_metrics": {
+        "best_fitness": 124205.09858010853
+      },
+      "best_solution": {
+        "n_check_dams": 0,
+        "n_farm_ponds": 10,
+        "check_dam_height_m": 1.0472135770293307,
+        "farm_pond_area_m2": 4986.851096158419,
+        "farm_pond_depth_m": 4.993545315355785
+      },
+      "best_fitness": 124205.09858010853,
+      "fitness_history_length": 100,
+      "NOTE": "Trained on synthetic bounds for code-correctness only. NOT real-world performance."
+    },
+    {
+      "model_id": "AI-008",
+      "model_name": "Reinforcement Learning",
+      "framework": "unresolved",
+      "category": "optimal_structure_siting",
+      "training_status": "trained_on_synthetic_data",
+      "is_trained": true,
+      "n_training_samples": 1000,
+      "training_metrics": {
+        "mean_episode_reward": 97.22100000000002,
+        "final_episode_reward": 102.7,
+        "q_table_size": 3
+      },
+      "predicted_action": "place_check_dam",
+      "q_values": [
+        152.98197053641687,
+        31.40383495334534,
+        55.21377116014173
+      ],
+      "NOTE": "Trained on synthetic episodes for code-correctness only. NOT real-world performance."
+    }
+  ]
+}
