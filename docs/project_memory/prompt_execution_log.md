@@ -1125,3 +1125,56 @@ Deployment infrastructure implemented:
 
 **Next:** Await user approval before Prompt 27.
 
+---
+
+## Prompt 27 — AI Model Evaluation and Performance Validation (COMPLETE)
+
+**Objective:** Evaluate the AI models implemented according to the original project requirements. Identify every required AI algorithm, verify which models have actually been trained, identify datasets used for training and evaluation, check data splits and leakage prevention, and evaluate model performance using appropriate metrics.
+
+**Execution Date:** 2026-12-15
+
+**Files Created:**
+- Created: docs/validation/ai_model_validation.md — Evaluation status of all 10 AI models (AI-001 to AI-010): algorithm, purpose, inputs, targets, dataset, training config, evaluation method, results, limitations, training status
+- Created: docs/validation/model_comparison.md — Comparative evaluation status, what can/cannot be compared, baselines, computational requirements
+- Created: docs/validation/training_data_audit.md — Training data audit per model, data source availability, split methods, leakage prevention, data quality
+- Created: tests/validation/test_ai_model_evaluation.py (22 tests) — All 10 algorithms registered, no model marked trained, trainable/blocked model instantiation, data split methods, regression/classification/optimisation metrics, metrics appropriateness, no real-data claims
+- Created: scripts/evaluate_ai_models.py — Reproducible evaluation script that trains/evaluates all 5 trainable models on synthetic data and documents blocked models; saves results to data/generated/ai_model_evaluation_results.json
+
+**Key Findings:**
+
+**10 required AI algorithms (AI-001 to AI-010):**
+
+| ID | Algorithm | Category | Framework | Trainable? | Trained on real data? |
+|----|-----------|----------|-----------|------------|-----------------------|
+| AI-001 | LSTM | Water yield prediction | TensorFlow | No (TF not installed) | No |
+| AI-002 | GRU | Water yield prediction | TensorFlow | No (TF not installed) | No |
+| AI-003 | Random Forest | Runoff modelling | scikit-learn | Yes | No |
+| AI-004 | XGBoost | Runoff modelling | XGBoost | No (XGB not installed) | No |
+| AI-005 | Random Forest | Recharge modelling | scikit-learn | Yes | No |
+| AI-006 | XGBoost | Recharge modelling | XGBoost | No (XGB not installed) | No |
+| AI-007 | Genetic Algorithm | Optimal structure siting | Custom (from scratch) | Yes | No |
+| AI-008 | Reinforcement Learning | Optimal structure siting | Custom (from scratch) | Yes | No |
+| AI-009 | CNN | Suitability classification | TensorFlow | No (TF not installed) | No |
+| AI-010 | Decision Tree | Suitability classification | scikit-learn | Yes | No |
+
+**No AI model has been trained on real data.** No genuine data exists for any of the 7 data sources. All models are untrained. Existing test suite trains on synthetic numpy arrays for code-correctness only.
+
+**Data splits:** Temporal split implemented; spatial split NOT implemented (raises DataPrepError — affects AI-007, AI-008, AI-009, AI-010); random split implemented but not applied to real data.
+
+**Tests Performed:**
+- Full suite `tests/`: 1121 passed, 1 xfailed, 0 failed, 0 collection errors (repeatable across 2 runs)
+- Validation suite `tests/validation/`: 73 passed, 0 failed (51 hydrological + 22 AI model evaluation)
+- 1 xfailed: test_full_workflow_chain (no genuine data for any of 7 sources)
+
+**Results:**
+- All 10 AI models identified and documented
+- 5 models trainable with installed dependencies (AI-003, AI-005, AI-007, AI-008, AI-010)
+- 5 models blocked by missing frameworks (AI-001/002/009 TensorFlow, AI-004/006 XGBoost)
+- Spatial split not implemented for AI-007/008/009/010
+- All hyperparameters unresolved (TD-008)
+- No field validation performed (no observed data exists for any source)
+
+**Statement on field validation:** No field validation was performed. No observed data exists for any of the 7 data sources. All simulation outputs are `is_simulated=True` with `data_source="synthetic_test_fixture"`. No calibration results are claimed. No model performance metrics from real data exist.
+
+**Next:** Await user approval before Prompt 28.
+

@@ -102,3 +102,19 @@
 - Python 3.9 vs 3.11 mismatch (created Python 3.11 venv)
 - imdlib 0.4.0 unavailable (installed in Python 3.11 venv)
 - test_end_to_end_integration.py collection error (file never existed)
+
+## AI Model Evaluation Issues (Prompt 27)
+
+### Critical impact
+- **No AI model trained on real data** — All 10 models (AI-001 to AI-010) are untrained. No genuine training data exists for any source. Existing test suite trains on synthetic numpy arrays for code-correctness only.
+- **5 of 10 models blocked by missing frameworks** — AI-001/AI-002/AI-009 require TensorFlow (not installed); AI-004/AI-006 require XGBoost (not installed). These cannot be trained or evaluated until frameworks are installed.
+- **Spatial split not implemented** — `_spatial_split()` in `data_prep.py` raises `DataPrepError` because spatial grouping information (watershed ID) is not available. Affects AI-007, AI-008, AI-009, AI-010 which are designated to use spatial splits.
+
+### Moderate impact
+- **All hyperparameters unresolved (TD-008)** — LSTM/GRU/CNN architecture parameters, RF/XGBoost hyperparameters, GA/RL parameters, Decision Tree parameters all unresolved. Cannot be determined without genuine training data and experimentation.
+- **No baseline methods implemented** — No persistence, climatology, or linear regression baselines for comparison.
+- **Target variables are derived, not measured** — Runoff, recharge, water yield, and suitability class targets are `source="derived"` in data specs. No derivation pipeline has been applied to real data.
+
+### Low impact
+- **Metadata split_method mismatch** — `SklearnClassificationModel.train()` records `data_spec.train_test_split_method` (e.g., "spatial") in metadata even when a temporal split was actually used (because spatial split is not implemented).
+

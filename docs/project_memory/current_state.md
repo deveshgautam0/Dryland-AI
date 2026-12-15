@@ -51,11 +51,25 @@ Prompt 26 — Hydrological and Scientific Validation (completed 2026-12-15)
 - `tests/validation/test_sensitivity.py` — One-parameter-at-a-time sensitivity, boundary conditions, NaN/negative inputs
 - `tests/validation/test_data_acquisition.py` — Flow accumulation overflow fix, centroid CRS fix
 
+## New Documentation (Prompt 27)
+
+- `docs/validation/ai_model_validation.md` — Evaluation status of all 10 AI models (AI-001 to AI-010), algorithm, purpose, inputs, targets, dataset, training config, evaluation method, results, limitations, training status
+- `docs/validation/model_comparison.md` — Comparative evaluation status, what can/cannot be compared, baselines, computational requirements
+- `docs/validation/training_data_audit.md` — Training data audit per model, data source availability, split methods, leakage prevention, data quality
+
+## New Tests (Prompt 27)
+
+- `tests/validation/test_ai_model_evaluation.py` (22 tests) — All 10 algorithms registered, no model marked trained, trainable/blocked model instantiation, data split methods (temporal works, spatial not implemented, random works), regression/classification/optimisation metrics, metrics appropriateness (no regression metrics on classification), no real-data claims
+
+## New Scripts (Prompt 27)
+
+- `scripts/evaluate_ai_models.py` — Reproducible evaluation script that trains/evaluates all 5 trainable models on synthetic data and documents blocked models
+
 ## Tests Executed
 
-- Full suite `tests/`: 1099 passed, 1 xfailed, 0 failed, 0 collection errors (pytest, Python 3.11 venv, repeatable across 2 runs)
+- Full suite `tests/`: 1121 passed, 1 xfailed, 0 failed, 0 collection errors (pytest, Python 3.11 venv, repeatable across 2 runs)
   - 1 xfailed: test_full_workflow_chain (no genuine data for any of 7 sources)
-- Validation suite `tests/validation/`: 51 passed, 0 failed
+- Validation suite `tests/validation/`: 73 passed, 0 failed (51 hydrological + 22 AI model evaluation)
 - e2e suite included in full suite above
 
 ## Current Blockers
@@ -63,6 +77,7 @@ Prompt 26 — Hydrological and Scientific Validation (completed 2026-12-15)
 - No genuine data access verified for any source (all results synthetic_test_fixture)
 - Hydrological equations (TD-009) — implemented with documented assumed parameters; site-specific calibration needed before production use
 - 5 of 10 AI models blocked by missing TensorFlow/XGBoost; none trained on real data
+- Spatial split not implemented (`_spatial_split` raises DataPrepError) — affects AI-007, AI-008, AI-009, AI-010
 - No backend→dashboard value propagation (dashboard reads st.session_state, populated manually)
 - `src/gis/` and `src/reasoning/` are stubs (only `__init__.py`)
 
@@ -75,4 +90,4 @@ Prompt 26 — Hydrological and Scientific Validation (completed 2026-12-15)
 
 ## Next Immediate Action
 
-Prompt 26 complete. All hydrological equations audited, 2 code bugs fixed (SRTM overflow, soil centroid CRS), 4 validation test files created (51 tests), 4 validation documents written. Full suite: 1099 passed, 1 xfailed, repeatable. Awaiting user approval before Prompt 27.
+Prompt 27 complete. All 10 AI models evaluated: 5 trainable (AI-003, AI-005, AI-007, AI-008, AI-010) but none trained on real data; 5 blocked (AI-001/002/009 TensorFlow, AI-004/006 XGBoost). 22 AI model evaluation tests added, 3 validation documents written, 1 reproducible evaluation script created. Full suite: 1121 passed, 1 xfailed, repeatable. Awaiting user approval before Prompt 28.

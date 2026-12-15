@@ -32,14 +32,14 @@
 | ONTO-009 | Page 2, Section 3.2 | Use SPARQL for rule-based reasoning | SPARQL | Stage 2 | RDF store (ONTO-008) | SPARQL queries return expected results | NOT STARTED |
 | AI-001 | Page 2, Section 4.1 | Water-yield prediction using LSTM | LSTM (time series), Python/TensorFlow | Stage 3 | Preprocessed rainfall, ET, runoff data | LSTM model trains and predicts water yield | NOT STARTED |
 | AI-002 | Page 2, Section 4.1 | Water-yield prediction using GRU | GRU (time series), Python/TensorFlow | Stage 3 | Preprocessed rainfall, ET, runoff data | GRU model trains and predicts water yield | NOT STARTED |
-| AI-003 | Page 2, Section 4.1 | Runoff modelling using Random Forest | Random Forest, scikit-learn | Stage 3 | Preprocessed soil, slope, rainfall data | RF model trains and predicts runoff | COMPLETE |
-| AI-004 | Page 2, Section 4.1 | Runoff modelling using XGBoost | XGBoost | Stage 3 | Preprocessed soil, slope, rainfall data | XGBoost model trains and predicts runoff | NOT STARTED |
-| AI-005 | Page 2, Section 4.1 | Recharge modelling using Random Forest | Random Forest, scikit-learn | Stage 3 | Preprocessed soil, slope, rainfall data | RF model trains and predicts recharge | COMPLETE |
+| AI-003 | Page 2, Section 4.1 | Runoff modelling using Random Forest | Random Forest, scikit-learn | Stage 3 | Preprocessed soil, slope, rainfall data | RF model trains and predicts runoff | PARTIAL |
+| AI-004 | Page 2, Section 4.1 | Runoff modelling using XGBoost | XGBoost | Stage 3 | Preprocessed soil, slope, rainfall data | XGBoost model trains and predicts recharge | NOT STARTED |
+| AI-005 | Page 2, Section 4.1 | Recharge modelling using Random Forest | Random Forest, scikit-learn | Stage 3 | Preprocessed soil, slope, rainfall data | RF model trains and predicts recharge | PARTIAL |
 | AI-006 | Page 2, Section 4.1 | Recharge modelling using XGBoost | XGBoost | Stage 3 | Preprocessed soil, slope, rainfall data | XGBoost model trains and predicts recharge | NOT STARTED |
-| AI-007 | Page 2, Section 4.1 | Optimal structure siting using Genetic Algorithms | Genetic Algorithms | Stage 3 | Suitability layers, structure constraints | GA produces siting recommendations | COMPLETE |
-| AI-008 | Page 2, Section 4.1 | Optimal structure siting using Reinforcement Learning | Reinforcement Learning | Stage 3 | Suitability layers, structure constraints | RL agent learns siting policy | COMPLETE |
+| AI-007 | Page 2, Section 4.1 | Optimal structure siting using Genetic Algorithms | Genetic Algorithms | Stage 3 | Suitability layers, structure constraints | GA produces siting recommendations | PARTIAL |
+| AI-008 | Page 2, Section 4.1 | Optimal structure siting using Reinforcement Learning | Reinforcement Learning | Stage 3 | Suitability layers, structure constraints | RL agent learns siting policy | PARTIAL |
 | AI-009 | Page 2, Section 4.1 | Suitability classification using CNN over raster layers | CNN, raster layers, TensorFlow/PyTorch | Stage 3 | Raster stacks (soil, slope, land use, elevation) | CNN classifies suitability from rasters | NOT STARTED |
-| AI-010 | Page 2, Section 4.1 | Suitability classification using Decision Trees | Decision Trees, scikit-learn | Stage 3 | Tabular suitability features | Decision Tree classifies suitability | COMPLETE |
+| AI-010 | Page 2, Section 4.1 | Suitability classification using Decision Trees | Decision Trees, scikit-learn | Stage 3 | Tabular suitability features | Decision Tree classifies suitability | PARTIAL |
 | SIM-001 | Page 2, Section 4.2 | Simulate construction of check dams | Simulation framework | Stage 3 | Structure siting output, hydrological inputs | Check dam simulation runs and produces output | NOT STARTED |
 | SIM-002 | Page 2, Section 4.2 | Simulate construction of farm ponds | Simulation framework | Stage 3 | Structure siting output, hydrological inputs | Farm pond simulation runs and produces output | NOT STARTED |
 | SIM-003 | Page 2, Section 4.2 | Predict water retention | Simulation framework | Stage 3 | Structure simulation output | Retention volume predicted | NOT STARTED |
@@ -63,10 +63,10 @@
 - **DATA requirements:** 7 (DATA-001 to DATA-007) — NOT STARTED (connectors implemented, no genuine data downloaded)
 - **PREP requirements:** 8 (PREP-001 to PREP-008) — NOT STARTED (pipeline implemented, no genuine data to preprocess; src/gis/ stub)
 - **ONTO requirements:** 9 (ONTO-001 to ONTO-009) — PARTIAL (ONTO-001 to ONTO-008 COMPLETE; ONTO-009 NOT STARTED — SPARQL FILTER bug in src/ontology/sparql_queries.py)
-- **AI requirements:** 10 (AI-001 to AI-010) — ARCHITECTURE DEFINED (frameworks: sklearn, TF, XGB, custom; COMPLETE: AI-003 RF runoff, AI-005 RF recharge, AI-007 GA, AI-008 RL, AI-010 DT — verified trainable/predict on synthetic fixtures; BLOCKED: AI-001/002/009 TensorFlow, AI-004/006 XGBoost; none trained on real data)
+- **AI requirements:** 10 (AI-001 to AI-010) — ARCHITECTURE DEFINED (frameworks: sklearn, TF, XGB, custom; IMPLEMENTED & TRAINABLE on synthetic: AI-003 RF runoff, AI-005 RF recharge, AI-007 GA, AI-008 RL, AI-010 DT — all PARTIAL, none trained on real data; BLOCKED: AI-001/002/009 TensorFlow, AI-004/006 XGBoost — NOT STARTED; spatial split not implemented for AI-007/008/009/010)
 - **SIM requirements:** 6 (SIM-001 to SIM-006) — COMPLETE (check dams, farm ponds, contour trenches, percolation tanks; scenario comparison; integrated with AI and KG via integration layer; experiments with synthetic fixtures)
 - **VALID requirements:** 2 (VALID-001 to VALID-002) — PARTIAL (internal validation tests exist: 51 validation tests verify mathematical consistency, water-balance closure, SCS-CN properties, sensitivity; field validation NOT performed — no observed data available for any source)
 - **VIS requirements:** 4 (VIS-001 to VIS-004) — PARTIAL (VIS-003 COMPLETE — Streamlit dashboard; VIS-001 QGIS, VIS-002 GeoServer, VIS-004 3D NOT STARTED)
 - **OUT requirements:** 3 (OUT-001 to OUT-003) — COMPLETE (report generator, chart generator, data exporter; report numbers verified equal to simulation output)
 - **DEC requirements:** 2 (DEC-001 to DEC-002) — DEC-001 PARTIAL (RDF export via KG writer); DEC-002 NOT STARTED
-- **Total:** 51 requirements — 23 COMPLETE, 3 PARTIAL (DEC-001, VALID-001, VALID-002), 25 NOT STARTED
+- **Total:** 51 requirements — 18 COMPLETE, 8 PARTIAL (DEC-001, VALID-001, VALID-002, AI-003, AI-005, AI-007, AI-008, AI-010), 25 NOT STARTED
