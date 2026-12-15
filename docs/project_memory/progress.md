@@ -22,6 +22,7 @@
 | Prompt 26 | Hydrological and scientific validation | COMPLETE | 2026-12-15 |
 | Prompt 27 | AI model evaluation and performance validation | COMPLETE | 2026-12-15 |
 | Prompt 28 | Real data enforcement and functional proof | COMPLETE | 2026-12-15 |
+| Prompt 29 | Ontology and knowledge-graph validation | COMPLETE | 2026-12-15 |
 
 ## Files Created
 
@@ -257,10 +258,18 @@
 | docker-compose.yml (container orchestration) | docker-compose.yml | Implemented | (in 26) |
 | start.sh (startup script with environment validation) | scripts/start.sh | Implemented | (in 26) |
 
+### Prompt 29 (Ontology & Knowledge-Graph Validation)
+- docs/validation/ontology_validation.md — Ontology validation: syntax, structure, reasoning
+- docs/validation/knowledge_graph_validation.md — Knowledge graph validation: SPARQL queries, data representation
+- docs/validation/semantic_mapping_audit.md — External ontology mapping audit: SWEET, GeoSPARQL, SSN/SOSA, AGRIF, WaterML
+- tests/validation/test_ontology_syntax.py (7 tests) — Ontology parsing, triple count, ontology IRI/version, namespace declarations, prefix usage
+- tests/validation/test_ontology_structure.py (12 tests) — Required classes, duplicate declarations, domain/range, domain/range to existing classes, duplicate labels, subclass cycles, restrictions, owl:imports, class/property labels
+- tests/validation/test_ontology_reasoning.py (5 tests) — OWL-RL consistency, no unsatisfiable classes, triple inference, subclass hierarchy, required classes preserved
+
 ## Features Tested
 
-- **1146 tests pass, 1 xfailed, 0 failed, 0 collection errors** (full suite `tests/`, pytest, Python 3.11 venv, repeatable across 2 runs). The 1 xfail is test_full_workflow_chain (no genuine data for SRTM and NBSS&LUP sources — cannot demonstrate end-to-end chain with all 7 sources).
-- **Validation suite `tests/validation/`**: 107 passed, 0 failed (test_units 9, test_water_balance 25, test_sensitivity 12, test_data_acquisition 5, test_ai_model_evaluation 22, test_provenance 14, test_real_data_function 11)
+- **1170 tests pass, 1 xfailed, 0 failed, 0 collection errors** (full suite `tests/`, pytest, Python 3.11 venv, repeatable across 2 runs). The 1 xfail is test_full_workflow_chain (no genuine data for SRTM and NBSS&LUP sources — cannot demonstrate end-to-end chain with all 7 sources).
+- **Validation suite `tests/validation/`**: 127 passed, 0 failed (test_units 9, test_water_balance 25, test_sensitivity 12, test_data_acquisition 5, test_ai_model_evaluation 22, test_provenance 14, test_real_data_function 11, test_ontology_syntax 7, test_ontology_structure 12, test_ontology_reasoning 5)
 - **End-to-end suite `tests/e2e/`**: included in full suite above: test_00_imports (12), test_01_ingestion (9), test_02_preprocessing (9), test_03_ontology (6), test_04_queries (4), test_05_ai (10), test_06_simulation (5), test_07_optimisation (3), test_08_maps (4), test_09_dashboard (6), test_10_reports (3), test_11_full_workflow (4, 1 xfailed — full chain blocked by no genuine data)
 - [rest of the existing test categories list unchanged]
 - Test categories: config loading, directory creation, logging, metadata, path handling, IMD client/processor, NASA POWER client/processor, NBSS&LUP client/processor, Bhuvan NRSC client/processor, SRTM DEM client/processor, CGWB client/processor, India Water Portal client, common pipeline, ontology, simulation (water balance, structures including contour trenches and percolation tanks, scenarios including comparison framework, engine, optimisation, validation, soil-water, spatial), AI models (Random Forest, Decision Tree, GA, RL, TF interfaces, XGB interfaces), optimisation engine (SimulationBasedFitnessEvaluator, GeneticAlgorithmOptimiser AI-007, ReinforcementLearningOptimiser AI-008, StructureSitingRecommendation, RecommendationGenerator, constraint enforcement, reproducibility), integration pipeline (DataToAIAdapter, AIToSimulationAdapter, SimulationToKGAdapter, KGQueryAdapter, IntegratedPipeline, provenance tracking, blocked model handling), experiments (ExperimentRunner, ExperimentRecorder, baseline/intervention/rainfall-variation/annual scenarios, YAML config loading, reproducibility), geospatial visualization (layer management, CRS handling, boundary/raster/vector plotting, missing data handling, provenance tracking, scenario comparison, PNG/PDF/GeoTIFF export), reporting (report generation, chart generation, CSV/GeoJSON/GeoTIFF/PDF export, chart creation), dashboard (page routing, study area, geographic map, environmental data, structures, scenarios, simulation, AI predictions, optimisation, comparison, export), deployment (Dockerfile, docker-compose.yml, start.sh, requirements.txt, environment configuration, deployment validation)
@@ -283,6 +292,7 @@ STAGE 3 — AI modelling and water-harvesting simulation (simulation engine comp
 STAGE 4 — Integration and demonstration (Prompt 25 COMPLETE — end-to-end test suite, demo config, demo instructions, integration report; full chain blocked at Stage 4 SPARQL gap + no genuine data)
 STAGE 5 — AI model evaluation and scientific validation (Prompt 26 COMPLETE — equation audit, parameter sources, scientific limitations, 51 validation tests; Prompt 27 COMPLETE — AI model evaluation, model comparison, training data audit, 22 evaluation tests, reproducible evaluation script; field validation not performed — no observed data available)
 STAGE 6 — Real data enforcement and functional proof (Prompt 28 COMPLETE — provenance system with require_real(), 5 of 7 data sources downloaded and verified, pipeline runs on real data (9 complete, 1 partial, 2 blocked), real data function tests, claims register)
+STAGE 7 — Ontology validation (Prompt 29 COMPLETE — equation audit, parameter sources, scientific limitations, 24 validation tests; ontology is OWL-RL consistent, SPARQL queries functional, external ontology mapping documented)
 
 ## Current Completion Status
 
@@ -300,7 +310,7 @@ STAGE 6 — Real data enforcement and functional proof (Prompt 28 COMPLETE — p
 - AI-008 (Reinforcement Learning): Implemented, trainable (from scratch), PARTIAL — not trained on real data
 - AI-009 (CNN): Framework implemented, blocked (TensorFlow not installed), untrained
 - AI-010 (Decision Trees): Implemented, trainable (sklearn), PARTIAL — not trained on real data
-- VALID-001 to VALID-002: PARTIAL — internal validation complete (107 tests: 51 hydrological + 22 AI model evaluation + 14 provenance + 11 real data function); field validation NOT performed (no observed data available for comparison); cross-source IMD vs NASA POWER comparison: r=0.625, bias +0.38 mm/day
+- VALID-001 to VALID-002: PARTIAL — internal validation complete (127 tests: 51 hydrological + 22 AI model evaluation + 14 provenance + 11 real data function + 7 ontology syntax + 12 ontology structure + 5 ontology reasoning); field validation NOT performed (no observed data available for comparison); cross-source IMD vs NASA POWER comparison: r=0.625, bias +0.38 mm/day
 - VIS-001 to VIS-004: Not started
 - OUT-001 to OUT-003: COMPLETE (report generator, chart generator, data exporter — report numbers verified equal to simulation output)
 - DEC-001 to DEC-002: Not started

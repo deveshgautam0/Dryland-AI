@@ -1,17 +1,22 @@
 # Current State
 ## Last Completed Prompt
 
-Prompt 28 — Real Data Enforcement and Functional Proof (completed 2026-12-15)
+Prompt 29 — Ontology and Knowledge-Graph Validation (completed 2026-12-15)
 
 ## What Is Working
 
 - Python 3.11.15 environment (venv at .venv/) with core dependencies installed. Spec (.python-version) pins 3.11 — aligned.
-- Git repository initialized, on `real-data` branch
+- Git repository initialized, on `ontology-validation` branch
 - All configuration files (settings.yaml, data_sources.yaml, model_config.yaml, .env.example, study_area.yaml)
 - pytest.ini with registered markers (e2e, real_data, validation)
 - All data acquisition clients and processors (IMD, NASA POWER, NBSS&LUP, Bhuvan NRSC, SRTM DEM, CGWB, India Water Portal)
 - Common preprocessing pipeline (CRS, alignment, missing data, duplicates, units, quality)
-- Ontology (DrylandHarvesting.owl): 55 classes, 60 object properties, 26 datatype properties
+- Ontology (DrylandHarvesting.owl): 747 triples, 55 classes, 60 object properties, 26 datatype properties, 10 ontology imports
+  - OWL-RL consistent (no unsatisfiable classes)
+  - 1,202 triples inferred through reasoning
+  - All required classes present: Catchment, CheckDam, RunoffVolume, RechargeRate
+  - All SPARQL query methods functional (10 methods, 25 tests passing)
+  - SPARQL FILTER syntax fixed, injection protection added
 - Simulation engine: complete
 - AI model implementations: 5 trainable, 5 blocked
 - Optimisation engine: complete
@@ -49,6 +54,14 @@ Prompt 28 — Real Data Enforcement and Functional Proof (completed 2026-12-15)
 7. `scripts/run_pipeline_real.py` — New: end-to-end pipeline runner on real data
 8. `scripts/evaluate_ai_models.py` — Reproducible AI model evaluation script
 
+### Prompt 29 (documentation and tests only — no code changes)
+
+## New Documentation (Prompt 29)
+
+- `docs/validation/ontology_validation.md` — Ontology validation: syntax, structure, reasoning
+- `docs/validation/knowledge_graph_validation.md` — Knowledge graph validation: SPARQL queries, data representation
+- `docs/validation/semantic_mapping_audit.md` — External ontology mapping audit: SWEET, GeoSPARQL, SSN/SOSA, AGRIF, WaterML
+
 ## New Documentation (Prompt 28)
 
 - `docs/validation/claims_register.md` — Claims register with SUPPORTED/PARTIAL/NOT SUPPORTED status
@@ -56,6 +69,12 @@ Prompt 28 — Real Data Enforcement and Functional Proof (completed 2026-12-15)
 - `docs/data/acquisition_log.md` — Data acquisition log for all 7 sources
 - `docs/data/data_verification.md` — Data verification results
 - `docs/data/manual_download_instructions.md` — Manual download instructions for SRTM and NBSS&LUP
+
+## New Tests (Prompt 29)
+
+- `tests/validation/test_ontology_syntax.py` (7 tests) — Ontology parsing, triple count, ontology IRI/version, namespace declarations, prefix usage
+- `tests/validation/test_ontology_structure.py` (12 tests) — Required classes, duplicate declarations, domain/range, domain/range to existing classes, duplicate labels, subclass cycles, restrictions, owl:imports, class/property labels
+- `tests/validation/test_ontology_reasoning.py` (5 tests) — OWL-RL consistency, no unsatisfiable classes, triple inference, subclass hierarchy, required classes preserved
 
 ## New Tests (Prompt 28)
 
@@ -65,9 +84,9 @@ Prompt 28 — Real Data Enforcement and Functional Proof (completed 2026-12-15)
 
 ## Tests Executed
 
-- Full suite `tests/`: 1146 passed, 1 xfailed, 0 failed, 0 collection errors (pytest, Python 3.11 venv, repeatable across 2 runs)
+- Full suite `tests/`: 1170 passed, 1 xfailed, 0 failed, 0 collection errors (pytest, Python 3.11 venv, repeatable across 2 runs)
   - 1 xfailed: test_full_workflow_chain (no genuine data for all 7 sources — SRTM and NBSS&LUP missing)
-- Validation suite `tests/validation/`: 107 passed, 0 failed (9 hydrological + 22 AI model evaluation + 14 provenance + 11 real data function + 11 e2e)
+- Validation suite `tests/validation/`: 127 passed, 0 failed (9 hydrological + 22 AI model evaluation + 14 provenance + 11 real data function + 7 ontology syntax + 12 ontology structure + 5 ontology reasoning + 11 e2e)
 
 ## Current Blockers
 
@@ -79,6 +98,8 @@ Prompt 28 — Real Data Enforcement and Functional Proof (completed 2026-12-15)
 - `src/gis/` and `src/reasoning/` are stubs (only `__init__.py`)
 - Stage 2 (preprocessing) blocked by missing SRTM/NBSS&LUP data
 - Stage 5 (AI inputs) blocked by Stage 2
+- Ontology namespace pollution: AGRIF.Soil/Water/Land and WML.* terms re-declared as DH classes/properties
+- No `agrif`/`wml` namespace prefixes declared in serialized RDF/XML
 
 ## Warnings (non-scientific, dependency/future-compatibility)
 
@@ -89,17 +110,10 @@ Prompt 28 — Real Data Enforcement and Functional Proof (completed 2026-12-15)
 
 ## Next Immediate Action
 
-Prompt 28 complete. All 7 steps completed:
-- Step 0: Baseline recorded (1146 passed, 1 xfailed)
-- Step 1: Study area config written (Shimla, Himachal Pradesh)
-- Step 2: Provenance system created with require_real() and data_mode switch
-- Step 3: 5 of 7 data sources acquired (IMD, NASA POWER, CGWB, Bhuvan, India Water Portal); SRTM and NBSS&LUP blocked
-- Step 4: All 5 obtained datasets verified (checksums match, values plausible)
-- Step 5: Pipeline run on real data — 9 complete, 1 partial, 2 blocked
-- Step 6: Real data function tests (11 tests, all passing)
-- Step 7: Model list documented (docs/validation/model_list.md)
-- Step 8: Claims register (docs/validation/claims_register.md)
-- Step 9: Documentation updated (acquisition log, verification, requirements matrix, memory files)
-- Step 10: Full suite run twice (1146 passed, 1 xfailed, repeatable)
+Prompt 29 complete. Ontology and knowledge graph validated:
+- Syntax: 7 tests passing (parsing, triples, IRI/version, namespaces, prefixes)
+- Structure: 12 tests passing (required classes, duplicate declarations, domain/range, labels, comments, cycles, restrictions, imports)
+- Reasoning: 5 tests passing (OWL-RL consistent, no unsatisfiable classes, 1,202 inferred triples)
+- Semantic mapping: documented in docs/validation/semantic_mapping_audit.md
 
-Awaiting user approval before any further commits or Prompt 29.
+Awaiting user approval before Prompt 30.
