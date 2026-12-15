@@ -1,0 +1,237 @@
+{
+  "report_id": "demo_rep",
+  "report_timestamp": "2026-12-15T05:22:39.027429+00:00",
+  "report_title": "Demonstration report",
+  "is_simulated": true,
+  "data_source": "synthetic_test_fixture",
+  "sections": [
+    {
+      "title": "Study Area Information",
+      "content": {
+        "name": "Not specified",
+        "location": "Not specified",
+        "area_km2": null,
+        "coordinates": null,
+        "watershed_boundary": "Not defined",
+        "data_source": "synthetic_test_fixture",
+        "is_simulated": true
+      },
+      "chart_path": null,
+      "is_simulated": true
+    },
+    {
+      "title": "Dataset Sources and Coverage",
+      "content": {
+        "sources": {
+          "rainfall": {
+            "source": "IMD",
+            "format": "CSV",
+            "available": false,
+            "coverage": "No data available"
+          },
+          "evapotranspiration": {
+            "source": "NASA POWER",
+            "format": "CSV, GeoTIFF",
+            "available": false,
+            "coverage": "No data available"
+          },
+          "soil": {
+            "source": "NBSS&LUP (ICAR)",
+            "format": "Shapefile",
+            "available": false,
+            "coverage": "No data available"
+          },
+          "land_use": {
+            "source": "Bhuvan NRSC",
+            "format": "GeoTIFF",
+            "available": false,
+            "coverage": "No data available"
+          },
+          "elevation": {
+            "source": "SRTM DEM",
+            "format": "GeoTIFF",
+            "available": false,
+            "coverage": "No data available"
+          },
+          "groundwater": {
+            "source": "CGWB",
+            "format": "CSV",
+            "available": false,
+            "coverage": "No data available"
+          },
+          "administrative_units": {
+            "source": "India Water Portal",
+            "format": "Shapefile, GeoJSON",
+            "available": false,
+            "coverage": "No data available"
+          }
+        },
+        "data_source": "synthetic_test_fixture",
+        "is_simulated": true,
+        "note": "All dataset sources are synthetic test fixtures. No genuine data has been downloaded for any source."
+      },
+      "chart_path": null,
+      "is_simulated": true
+    },
+    {
+      "title": "Input Assumptions",
+      "content": {
+        "assumptions": {
+          "scenario_type": "seasonal",
+          "time_step_hr": 24.0,
+          "rainfall_variation_factor": 1.0,
+          "soil_group": "Not specified",
+          "land_use": "Not specified",
+          "catchment_area_m2": null,
+          "cn_value": "Not specified (SCS-CN lookup from soil/land use)",
+          "trap_efficiency": "0.6 (assumed, ICAR-CRIDA 2010)",
+          "fill_factor": "0.75 (assumed, ICAR-CRIDA 2012)",
+          "recharge_coefficient": "0.3 (assumed, Todd & Mays 2005)"
+        },
+        "data_source": "synthetic_test_fixture",
+        "is_simulated": true,
+        "note": "All parameters are assumed values with documented sources. Site-specific calibration is required before production use."
+      },
+      "chart_path": null,
+      "is_simulated": true
+    },
+    {
+      "title": "Simulation Configuration",
+      "content": {
+        "configuration": {
+          "scenario_id": "demo_sim",
+          "scenario_type": "seasonal",
+          "period_start": "2024-06-01",
+          "period_end": "2024-06-07",
+          "time_step_hr": 24.0,
+          "total_rainfall_mm": 90.0,
+          "total_runoff_mm": 1.8059233245050026,
+          "total_evapotranspiration_mm": 17.0,
+          "total_infiltration_mm": 72.194076675495,
+          "total_storage_m3": 10.835539947030014,
+          "water_available_mm": 73.0
+        },
+        "data_source": "synthetic_test_fixture",
+        "is_simulated": true
+      },
+      "chart_path": null,
+      "is_simulated": true
+    },
+    {
+      "title": "Water-Harvesting Structure Details",
+      "content": {
+        "structures": [
+          {
+            "structure_id": "cd_001",
+            "structure_type": "check_dam",
+            "storage_capacity_m3": 0,
+            "runoff_captured_m3": 0.0,
+            "storage_remaining_m3": 10.835539947030014,
+            "infiltration_m3": 0.0,
+            "recharge_m3": 0.0,
+            "overflow_m3": 0.0,
+            "capacity_utilisation": 0.0006019744415016675
+          }
+        ],
+        "total_structures": 1,
+        "data_source": "synthetic_test_fixture",
+        "is_simulated": true,
+        "note": "Structure parameters use documented assumed values with literature sources. Site-specific calibration required."
+      },
+      "chart_path": null,
+      "is_simulated": true
+    },
+    {
+      "title": "AI Model Outputs",
+      "content": {
+        "models": {},
+        "data_source": "synthetic_test_fixture",
+        "is_simulated": true,
+        "note": "AI model outputs are simulated predictions from untrained model architectures. Not field-validated."
+      },
+      "chart_path": null,
+      "is_simulated": true
+    },
+    {
+      "title": "Scenario Comparison",
+      "content": {
+        "scenarios": [],
+        "data_source": "synthetic_test_fixture",
+        "is_simulated": true,
+        "note": "Scenario results are simulated outputs from synthetic test fixtures."
+      },
+      "chart_path": null,
+      "is_simulated": true
+    },
+    {
+      "title": "Optimisation Results",
+      "content": {
+        "results": [],
+        "data_source": "synthetic_test_fixture",
+        "is_simulated": true,
+        "note": "Optimisation results are simulated outputs from untrained model architectures. Not field-validated."
+      },
+      "chart_path": null,
+      "is_simulated": true
+    },
+    {
+      "title": "Key Water-Resource Indicators",
+      "content": {
+        "indicators": {
+          "total_rainfall_mm": 90.0,
+          "total_runoff_mm": 1.8059233245050026,
+          "total_evapotranspiration_mm": 17.0,
+          "total_infiltration_mm": 72.194076675495,
+          "total_recharge_m3": 0.0,
+          "total_storage_m3": 10.835539947030014,
+          "water_available_mm": 73.0,
+          "water_balance_error_mm": 0.0,
+          "water_balanced": true
+        },
+        "data_source": "synthetic_test_fixture",
+        "is_simulated": true,
+        "note": "All indicators are simulated outputs from synthetic test fixtures."
+      },
+      "chart_path": null,
+      "is_simulated": true
+    },
+    {
+      "title": "Limitations and Uncertainty",
+      "content": {
+        "limitations": [
+          "All data is synthetic test fixture data — no genuine data has been downloaded for any of the 7 data sources.",
+          "All outputs are simulated — not field-validated observations.",
+          "Hydrological parameters use documented assumed values — site-specific calibration is required before production use.",
+          "AI model architectures are defined but hyperparameters are unresolved; models are not trained.",
+          "Simulation results should not be used for decision-making without genuine data and validation."
+        ],
+        "data_source": "synthetic_test_fixture",
+        "is_simulated": true
+      },
+      "chart_path": null,
+      "is_simulated": true
+    },
+    {
+      "title": "Data Provenance",
+      "content": {
+        "data_source": "synthetic_test_fixture",
+        "is_simulated": true,
+        "all_outputs_simulated": true,
+        "not_field_validated": true,
+        "sources": {
+          "rainfall": "IMD (synthetic fixture)",
+          "evapotranspiration": "NASA POWER (synthetic fixture)",
+          "soil": "NBSS&LUP (synthetic fixture)",
+          "land_use": "Bhuvan NRSC (synthetic fixture)",
+          "elevation": "SRTM DEM (synthetic fixture)",
+          "groundwater": "CGWB (synthetic fixture)",
+          "administrative_units": "India Water Portal (synthetic fixture)"
+        }
+      },
+      "chart_path": null,
+      "is_simulated": true
+    }
+  ],
+  "exported_files": {},
+  "limitations": []
+}

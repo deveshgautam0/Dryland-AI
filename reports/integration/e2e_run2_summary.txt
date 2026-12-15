@@ -1,0 +1,2 @@
+tests/e2e/test_06_simulation.py::test_missing_rainfall_step_skipped_without_crash PASSED [ 73%]
+================== 70 passed, 5 xfailed, 16 warnings in 5.71s ==================

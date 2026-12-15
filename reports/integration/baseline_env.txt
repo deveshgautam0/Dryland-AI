@@ -1,0 +1,6 @@
+=== python --version ===
+Python 3.9.6
+=== pip check ===
+No broken requirements found.
+=== pytest --version ===
+pytest 8.4.2

@@ -1,0 +1,63 @@
+{
+  "experiment_id": "e2e_demo_001",
+  "report_timestamp": "2026-12-15T05:22:16.067067+00:00",
+  "data_source": "synthetic_test_fixture",
+  "is_simulated": true,
+  "baseline": {
+    "scenario_id": "e2e_demo_001_baseline",
+    "scenario_type": "seasonal",
+    "period_start": "2024-06-01",
+    "period_end": "2024-06-07",
+    "total_rainfall_mm": 90.0,
+    "total_runoff_mm": 1.8059233245050026,
+    "total_evapotranspiration_mm": 17.0,
+    "total_infiltration_mm": 72.194076675495,
+    "total_recharge_m3": 0.0,
+    "total_storage_m3": 0.0,
+    "total_water_captured_m3": 0.0,
+    "total_water_stored_m3": 0.0,
+    "total_water_infiltrated_m3": 0.0,
+    "total_water_losses_m3": 0.0,
+    "water_available_mm": 73.0,
+    "average_structure_utilisation": 0.0,
+    "n_spill_events": 0,
+    "is_simulated": true,
+    "data_source": "synthetic_test_fixture"
+  },
+  "interventions": [
+    {
+      "scenario_id": "e2e_demo_001_intervention",
+      "scenario_type": "seasonal",
+      "period_start": "2024-06-01",
+      "period_end": "2024-06-07",
+      "total_rainfall_mm": 90.0,
+      "total_runoff_mm": 1.8059233245050026,
+      "total_evapotranspiration_mm": 17.0,
+      "total_infiltration_mm": 72.194076675495,
+      "total_recharge_m3": 0.0,
+      "total_storage_m3": 28.894773192080038,
+      "total_water_captured_m3": 28.894773192080038,
+      "total_water_stored_m3": 28.894773192080038,
+      "total_water_infiltrated_m3": 0.0,
+      "total_water_losses_m3": 0.0,
+      "water_available_mm": 73.0,
+      "average_structure_utilisation": 0.0,
+      "n_spill_events": 0,
+      "is_simulated": true,
+      "data_source": "synthetic_test_fixture"
+    }
+  ],
+  "comparisons": [
+    {
+      "scenario_id": "e2e_demo_001_intervention",
+      "recharge_improvement_m3": 0.0,
+      "storage_improvement_m3": 28.894773192080038,
+      "captured_improvement_m3": 28.894773192080038,
+      "available_improvement_mm": 0.0,
+      "recharge_improvement_percent": 0.0,
+      "storage_improvement_percent": 0.0,
+      "captured_improvement_percent": 0.0,
+      "available_improvement_percent": 0.0
+    }
+  ]
+}

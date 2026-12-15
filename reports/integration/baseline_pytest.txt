@@ -1,0 +1,277 @@
+/Users/deveshgautam/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_ai_models.py ___________________
+ImportError while importing test module '/Users/deveshgautam/Desktop/Dryland AI/tests/test_ai_models.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_ai_models.py:22: in <module>
+    from src.models.ai_architecture import (
+src/models/__init__.py:10: in <module>
+    from .data_prep import (
+src/models/data_prep.py:37: in <module>
+    from sklearn.model_selection import GroupKFold, KFold, TimeSeriesSplit
+E   ModuleNotFoundError: No module named 'sklearn'
+_________________ ERROR collecting tests/test_bhuvan_client.py _________________
+ImportError while importing test module '/Users/deveshgautam/Desktop/Dryland AI/tests/test_bhuvan_client.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_bhuvan_client.py:15: in <module>
+    from src.data_acquisition.bhuvan_client import (
+src/data_acquisition/__init__.py:3: in <module>
+    from .imd_client import IMDClient, IMDClientError, IMDDataNotAvailableError
+src/data_acquisition/imd_client.py:21: in <module>
+    import imdlib
+E   ModuleNotFoundError: No module named 'imdlib'
+_______________ ERROR collecting tests/test_bhuvan_processor.py ________________
+ImportError while importing test module '/Users/deveshgautam/Desktop/Dryland AI/tests/test_bhuvan_processor.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_bhuvan_processor.py:24: in <module>
+    import xarray as xr
+E   ModuleNotFoundError: No module named 'xarray'
+__________________ ERROR collecting tests/test_cgwb_client.py __________________
+ImportError while importing test module '/Users/deveshgautam/Desktop/Dryland AI/tests/test_cgwb_client.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_cgwb_client.py:15: in <module>
+    from src.data_acquisition.cgwb_client import (
+src/data_acquisition/__init__.py:3: in <module>
+    from .imd_client import IMDClient, IMDClientError, IMDDataNotAvailableError
+src/data_acquisition/imd_client.py:21: in <module>
+    import imdlib
+E   ModuleNotFoundError: No module named 'imdlib'
+________________ ERROR collecting tests/test_cgwb_processor.py _________________
+ImportError while importing test module '/Users/deveshgautam/Desktop/Dryland AI/tests/test_cgwb_processor.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_cgwb_processor.py:23: in <module>
+    import xarray as xr
+E   ModuleNotFoundError: No module named 'xarray'
+________________ ERROR collecting tests/test_common_pipeline.py ________________
+ImportError while importing test module '/Users/deveshgautam/Desktop/Dryland AI/tests/test_common_pipeline.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_common_pipeline.py:19: in <module>
+    import geopandas as gpd
+E   ModuleNotFoundError: No module named 'geopandas'
+___________________ ERROR collecting tests/test_dashboard.py ___________________
+ImportError while importing test module '/Users/deveshgautam/Desktop/Dryland AI/tests/test_dashboard.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_dashboard.py:33: in <module>
+    from src.dashboard.pages import (
+src/dashboard/pages/geographic_map.py:15: in <module>
+    import geopandas as gpd
+E   ModuleNotFoundError: No module named 'geopandas'
+____________ ERROR collecting tests/test_end_to_end_integration.py _____________
+ImportError while importing test module '/Users/deveshgautam/Desktop/Dryland AI/tests/test_end_to_end_integration.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_end_to_end_integration.py:23: in <module>
+    import geopandas as gpd
+E   ModuleNotFoundError: No module named 'geopandas'
+__________________ ERROR collecting tests/test_experiments.py __________________
+ImportError while importing test module '/Users/deveshgautam/Desktop/Dryland AI/tests/test_experiments.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_experiments.py:29: in <module>
+    from src.experiments import (
+src/experiments/__init__.py:26: in <module>
+    from src.experiments.experiment_runner import (
+src/experiments/experiment_runner.py:53: in <module>
+    from src.models.model_implementations import (
+src/models/__init__.py:10: in <module>
+    from .data_prep import (
+src/models/data_prep.py:37: in <module>
+    from sklearn.model_selection import GroupKFold, KFold, TimeSeriesSplit
+E   ModuleNotFoundError: No module named 'sklearn'
+___________ ERROR collecting tests/test_geospatial_visualization.py ____________
+ImportError while importing test module '/Users/deveshgautam/Desktop/Dryland AI/tests/test_geospatial_visualization.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_geospatial_visualization.py:29: in <module>
+    import geopandas as gpd
+E   ModuleNotFoundError: No module named 'geopandas'
+__________________ ERROR collecting tests/test_imd_client.py ___________________
+ImportError while importing test module '/Users/deveshgautam/Desktop/Dryland AI/tests/test_imd_client.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_imd_client.py:15: in <module>
+    from src.data_acquisition.imd_client import (
+src/data_acquisition/__init__.py:3: in <module>
+    from .imd_client import IMDClient, IMDClientError, IMDDataNotAvailableError
+src/data_acquisition/imd_client.py:21: in <module>
+    import imdlib
+E   ModuleNotFoundError: No module named 'imdlib'
+_________________ ERROR collecting tests/test_imd_processor.py _________________
+ImportError while importing test module '/Users/deveshgautam/Desktop/Dryland AI/tests/test_imd_processor.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_imd_processor.py:25: in <module>
+    import xarray as xr
+E   ModuleNotFoundError: No module named 'xarray'
+__________________ ERROR collecting tests/test_integration.py __________________
+ImportError while importing test module '/Users/deveshgautam/Desktop/Dryland AI/tests/test_integration.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_integration.py:25: in <module>
+    from rdflib import Graph, Namespace, Literal, URIRef, RDF
+E   ModuleNotFoundError: No module named 'rdflib'
+__________________ ERROR collecting tests/test_iwp_client.py ___________________
+ImportError while importing test module '/Users/deveshgautam/Desktop/Dryland AI/tests/test_iwp_client.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_iwp_client.py:11: in <module>
+    import geopandas as gpd
+E   ModuleNotFoundError: No module named 'geopandas'
+________________ ERROR collecting tests/test_knowledge_graph.py ________________
+ImportError while importing test module '/Users/deveshgautam/Desktop/Dryland AI/tests/test_knowledge_graph.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_knowledge_graph.py:16: in <module>
+    from rdflib import Graph, Namespace, RDF, RDFS, OWL, XSD, Literal, URIRef
+E   ModuleNotFoundError: No module named 'rdflib'
+_______________ ERROR collecting tests/test_nasa_power_client.py _______________
+ImportError while importing test module '/Users/deveshgautam/Desktop/Dryland AI/tests/test_nasa_power_client.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_nasa_power_client.py:15: in <module>
+    from src.data_acquisition.nasa_power_client import (
+src/data_acquisition/__init__.py:3: in <module>
+    from .imd_client import IMDClient, IMDClientError, IMDDataNotAvailableError
+src/data_acquisition/imd_client.py:21: in <module>
+    import imdlib
+E   ModuleNotFoundError: No module named 'imdlib'
+_____________ ERROR collecting tests/test_nasa_power_processor.py ______________
+ImportError while importing test module '/Users/deveshgautam/Desktop/Dryland AI/tests/test_nasa_power_processor.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_nasa_power_processor.py:24: in <module>
+    import xarray as xr
+E   ModuleNotFoundError: No module named 'xarray'
+___________________ ERROR collecting tests/test_ontology.py ____________________
+ImportError while importing test module '/Users/deveshgautam/Desktop/Dryland AI/tests/test_ontology.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_ontology.py:21: in <module>
+    from rdflib import Graph, Namespace, RDF, RDFS, OWL, XSD, URIRef
+E   ModuleNotFoundError: No module named 'rdflib'
+___________________ ERROR collecting tests/test_reporting.py ___________________
+ImportError while importing test module '/Users/deveshgautam/Desktop/Dryland AI/tests/test_reporting.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_reporting.py:19: in <module>
+    import rasterio
+E   ModuleNotFoundError: No module named 'rasterio'
+__________________ ERROR collecting tests/test_soil_client.py __________________
+ImportError while importing test module '/Users/deveshgautam/Desktop/Dryland AI/tests/test_soil_client.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_soil_client.py:12: in <module>
+    import geopandas as gpd
+E   ModuleNotFoundError: No module named 'geopandas'
+________________ ERROR collecting tests/test_soil_processor.py _________________
+ImportError while importing test module '/Users/deveshgautam/Desktop/Dryland AI/tests/test_soil_processor.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_soil_processor.py:20: in <module>
+    import geopandas as gpd
+E   ModuleNotFoundError: No module named 'geopandas'
+__________________ ERROR collecting tests/test_srtm_client.py __________________
+ImportError while importing test module '/Users/deveshgautam/Desktop/Dryland AI/tests/test_srtm_client.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_srtm_client.py:13: in <module>
+    import rasterio
+E   ModuleNotFoundError: No module named 'rasterio'
+________________ ERROR collecting tests/test_srtm_processor.py _________________
+ImportError while importing test module '/Users/deveshgautam/Desktop/Dryland AI/tests/test_srtm_processor.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_srtm_processor.py:23: in <module>
+    import xarray as xr
+E   ModuleNotFoundError: No module named 'xarray'
+=============================== warnings summary ===============================
+src/utils/metadata.py:66
+  /Users/deveshgautam/Desktop/Dryland AI/src/utils/metadata.py:66: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    @validator("download_date")
+
+src/utils/metadata.py:75
+  /Users/deveshgautam/Desktop/Dryland AI/src/utils/metadata.py:75: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    @validator("crs")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_ai_models.py
+ERROR tests/test_bhuvan_client.py
+ERROR tests/test_bhuvan_processor.py
+ERROR tests/test_cgwb_client.py
+ERROR tests/test_cgwb_processor.py
+ERROR tests/test_common_pipeline.py
+ERROR tests/test_dashboard.py
+ERROR tests/test_end_to_end_integration.py
+ERROR tests/test_experiments.py
+ERROR tests/test_geospatial_visualization.py
+ERROR tests/test_imd_client.py
+ERROR tests/test_imd_processor.py
+ERROR tests/test_integration.py
+ERROR tests/test_iwp_client.py
+ERROR tests/test_knowledge_graph.py
+ERROR tests/test_nasa_power_client.py
+ERROR tests/test_nasa_power_processor.py
+ERROR tests/test_ontology.py
+ERROR tests/test_reporting.py
+ERROR tests/test_soil_client.py
+ERROR tests/test_soil_processor.py
+ERROR tests/test_srtm_client.py
+ERROR tests/test_srtm_processor.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 23 errors during collection !!!!!!!!!!!!!!!!!!!
+2 warnings, 23 errors in 2.36s
