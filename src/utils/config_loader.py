@@ -12,6 +12,8 @@ from typing import Any, Dict, Optional
 import yaml
 from pydantic import BaseModel, Field, ValidationError, validator
 
+from src.utils.provenance import DataMode, set_data_mode
+
 
 class CRSConfig(BaseModel):
     name: str
@@ -54,6 +56,7 @@ class ProjectConfig(BaseModel):
     version: str
     description: str
     authoritative_spec: str
+    data_mode: str = "test"
     study_area: StudyAreaConfig
     directories: DirectoriesConfig
     logging: LoggingConfig
@@ -145,6 +148,8 @@ class ConfigLoader:
                 merged[key] = raw[key]
 
         self._project_config = ProjectConfig(**merged)
+        # Set the global data mode from config
+        set_data_mode(self._project_config.data_mode)
         return self._project_config
 
     def load_data_sources(self, path: Path | str | None = None) -> DataSourcesConfig:

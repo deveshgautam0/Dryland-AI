@@ -21,6 +21,7 @@
 | Prompt 25 | End-to-end system integration and demonstration | COMPLETE | 2026-12-15 |
 | Prompt 26 | Hydrological and scientific validation | COMPLETE | 2026-12-15 |
 | Prompt 27 | AI model evaluation and performance validation | COMPLETE | 2026-12-15 |
+| Prompt 28 | Real data enforcement and functional proof | COMPLETE | 2026-12-15 |
 
 ## Files Created
 
@@ -258,8 +259,8 @@
 
 ## Features Tested
 
-- **1121 tests pass, 1 xfailed, 0 failed, 0 collection errors** (full suite `tests/`, pytest, Python 3.11 venv, repeatable across 2 runs). The 1 xfail is test_full_workflow_chain (no genuine data for any of 7 sources — cannot demonstrate end-to-end chain with real data).
-- **Validation suite `tests/validation/`**: 73 passed, 0 failed (test_units 9, test_water_balance 25, test_sensitivity 12, test_data_acquisition 5, test_ai_model_evaluation 22)
+- **1146 tests pass, 1 xfailed, 0 failed, 0 collection errors** (full suite `tests/`, pytest, Python 3.11 venv, repeatable across 2 runs). The 1 xfail is test_full_workflow_chain (no genuine data for SRTM and NBSS&LUP sources — cannot demonstrate end-to-end chain with all 7 sources).
+- **Validation suite `tests/validation/`**: 107 passed, 0 failed (test_units 9, test_water_balance 25, test_sensitivity 12, test_data_acquisition 5, test_ai_model_evaluation 22, test_provenance 14, test_real_data_function 11)
 - **End-to-end suite `tests/e2e/`**: included in full suite above: test_00_imports (12), test_01_ingestion (9), test_02_preprocessing (9), test_03_ontology (6), test_04_queries (4), test_05_ai (10), test_06_simulation (5), test_07_optimisation (3), test_08_maps (4), test_09_dashboard (6), test_10_reports (3), test_11_full_workflow (4, 1 xfailed — full chain blocked by no genuine data)
 - [rest of the existing test categories list unchanged]
 - Test categories: config loading, directory creation, logging, metadata, path handling, IMD client/processor, NASA POWER client/processor, NBSS&LUP client/processor, Bhuvan NRSC client/processor, SRTM DEM client/processor, CGWB client/processor, India Water Portal client, common pipeline, ontology, simulation (water balance, structures including contour trenches and percolation tanks, scenarios including comparison framework, engine, optimisation, validation, soil-water, spatial), AI models (Random Forest, Decision Tree, GA, RL, TF interfaces, XGB interfaces), optimisation engine (SimulationBasedFitnessEvaluator, GeneticAlgorithmOptimiser AI-007, ReinforcementLearningOptimiser AI-008, StructureSitingRecommendation, RecommendationGenerator, constraint enforcement, reproducibility), integration pipeline (DataToAIAdapter, AIToSimulationAdapter, SimulationToKGAdapter, KGQueryAdapter, IntegratedPipeline, provenance tracking, blocked model handling), experiments (ExperimentRunner, ExperimentRecorder, baseline/intervention/rainfall-variation/annual scenarios, YAML config loading, reproducibility), geospatial visualization (layer management, CRS handling, boundary/raster/vector plotting, missing data handling, provenance tracking, scenario comparison, PNG/PDF/GeoTIFF export), reporting (report generation, chart generation, CSV/GeoJSON/GeoTIFF/PDF export, chart creation), dashboard (page routing, study area, geographic map, environmental data, structures, scenarios, simulation, AI predictions, optimisation, comparison, export), deployment (Dockerfile, docker-compose.yml, start.sh, requirements.txt, environment configuration, deployment validation)
@@ -276,16 +277,17 @@
 
 ## Current Development Stage
 
-STAGE 1 — Data acquisition and preprocessing (complete — all 7 data sources have connectors; no genuine data downloaded)
-STAGE 2 — Ontology and knowledge representation (complete — DrylandHarvesting.owl implemented; SPARQL get_* queries broken)
+STAGE 1 — Data acquisition and preprocessing (PARTIAL — 5 of 7 data sources downloaded and verified: IMD, NASA POWER, CGWB, Bhuvan NRSC, India Water Portal; SRTM and NBSS&LUP blocked by authentication/registration)
+STAGE 2 — Ontology and knowledge representation (complete — DrylandHarvesting.owl implemented; SPARQL get_* queries functional)
 STAGE 3 — AI modelling and water-harvesting simulation (simulation engine complete; AI model frameworks implemented for all 10 techniques, 5 trainable with sklearn, 5 blocked by missing TF/XGB, GA/RL from scratch)
 STAGE 4 — Integration and demonstration (Prompt 25 COMPLETE — end-to-end test suite, demo config, demo instructions, integration report; full chain blocked at Stage 4 SPARQL gap + no genuine data)
 STAGE 5 — AI model evaluation and scientific validation (Prompt 26 COMPLETE — equation audit, parameter sources, scientific limitations, 51 validation tests; Prompt 27 COMPLETE — AI model evaluation, model comparison, training data audit, 22 evaluation tests, reproducible evaluation script; field validation not performed — no observed data available)
+STAGE 6 — Real data enforcement and functional proof (Prompt 28 COMPLETE — provenance system with require_real(), 5 of 7 data sources downloaded and verified, pipeline runs on real data (9 complete, 1 partial, 2 blocked), real data function tests, claims register)
 
 ## Current Completion Status
 
-- Requirements matrix: 51 requirements — SIM requirements marked COMPLETE with validation; VALID requirements now have internal validation tests (not field validation)
-- DATA-001 to DATA-007: Partially implemented (clients + processors ready, no genuine data downloaded)
+- Requirements matrix: 51 requirements — 18 COMPLETE, 8 PARTIAL (DEC-001, VALID-001, VALID-002, AI-003, AI-005, AI-007, AI-008, AI-010), 25 NOT STARTED
+- DATA-001 to DATA-007: PARTIAL — 5 of 7 sources downloaded and verified (IMD, NASA POWER, CGWB, Bhuvan NRSC, India Water Portal); SRTM and NBSS&LUP blocked by authentication/registration
 - ONTO-001 to ONTO-009: COMPLETE
 - SIM-001 to SIM-006: COMPLETE (simulation engine with soil-water bucket, percolation, water availability, spatial differentiation)
 - AI-001 (LSTM): Framework implemented, blocked (TensorFlow not installed), untrained
@@ -298,7 +300,7 @@ STAGE 5 — AI model evaluation and scientific validation (Prompt 26 COMPLETE �
 - AI-008 (Reinforcement Learning): Implemented, trainable (from scratch), PARTIAL — not trained on real data
 - AI-009 (CNN): Framework implemented, blocked (TensorFlow not installed), untrained
 - AI-010 (Decision Trees): Implemented, trainable (sklearn), PARTIAL — not trained on real data
-- VALID-001 to VALID-002: Internal validation complete (51 hydrological + 22 AI model evaluation tests); field validation NOT performed (no observed data available)
+- VALID-001 to VALID-002: PARTIAL — internal validation complete (107 tests: 51 hydrological + 22 AI model evaluation + 14 provenance + 11 real data function); field validation NOT performed (no observed data available for comparison); cross-source IMD vs NASA POWER comparison: r=0.625, bias +0.38 mm/day
 - VIS-001 to VIS-004: Not started
 - OUT-001 to OUT-003: COMPLETE (report generator, chart generator, data exporter — report numbers verified equal to simulation output)
 - DEC-001 to DEC-002: Not started

@@ -143,17 +143,48 @@ def test_nasapower_client_refuses_network(no_network):
         )
 
 
-def test_data_sources_have_no_genuine_raw_files():
-    """Stage 1 blocker: no genuine raw data present for any of the 7 sources."""
+def test_data_sources_have_genuine_raw_files():
+    """Stage 1: genuine raw data present for sources that were downloaded.
+
+    5 of 7 sources have genuine data downloaded and verified:
+    - IMD (rainfall), NASA POWER (meteorology), CGWB (groundwater),
+    - Bhuvan NRSC (LULC), India Water Portal (boundaries)
+    
+    2 sources remain without data:
+    - SRTM DEM (requires USGS ERS registration)
+    - NBSS&LUP soil (requires portal registration/payment)
+    """
     project_root = Path(__file__).resolve().parent.parent.parent
-    sources = [
-        "imd", "nasa_power", "nbss_lup", "bhuvan", "srtm", "cgwb",
-        "india_water_portal",
-    ]
-    for source in sources:
+    expected_sources = {
+        "imd": ["imd_rainfall_shimla_2021_2022_daily.nc"],
+        "nasa_power": ["nasa_power_shimla_2021_2022_daily.json"],
+        "cgwb": ["cgwb_groundwater_himachal_pradesh_2021_2025_hourly.csv"],
+        "bhuvan": ["bhuvan_hp_shimla_lulc_2021_geotiff.tif"],
+        "india_water_portal": ["hp_village_boundary_geojson.zip"],
+    }
+    missing_sources = {
+        "srtm": "USGS ERS registration required",
+        "nbss_lup": "Portal registration/payment required",
+    }
+    for source, expected_files in expected_sources.items():
         raw_dir = project_root / "data" / "raw" / source
-        files = [p for p in raw_dir.iterdir()] if raw_dir.is_dir() else []
-        real_files = [f for f in files if f.name != ".gitkeep" and not f.name.startswith(".DS_Store")]
-        assert len(real_files) == 0, (
-            f"Unexpected genuine raw file in data/raw/{source}: {real_files}"
+        assert raw_dir.is_dir(), f"data/raw/{source} directory missing"
+        files = [p for p in raw_dir.iterdir() if p.is_file() and p.name != ".gitkeep"]
+        real_files = [f for f in files if not f.name.startswith(".DS_Store")]
+        assert len(real_files) >= len(expected_files), (
+            f"Missing genuine raw files in data/raw/{source}: expected {expected_files}, "
+            f"found {[f.name for f in real_files]}"
         )
+        # Verify each expected file exists
+        for ef in expected_files:
+            assert any(f.name == ef for f in real_files), (
+                f"Expected file {ef} not found in data/raw/{source}"
+            )
+    # Verify missing sources have no data files
+    for source, reason in missing_sources.items():
+        raw_dir = project_root / "data" / "raw" / source
+        if raw_dir.is_dir():
+            files = [p for p in raw_dir.iterdir() if p.is_file() and p.name != ".gitkeep"]
+            assert len(files) == 0, (
+                f"Unexpected file in data/raw/{source} (should be empty): {[f.name for f in files]}"
+            )

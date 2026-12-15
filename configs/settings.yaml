@@ -5,6 +5,7 @@ project:
   version: "0.1.0"
   description: "MSc research project implementing the methodology from MSc Thesis proposal 6.pdf"
   authoritative_spec: "MSc Thesis proposal 6.pdf"
+  data_mode: "real"
 
 # Study-area settings (watershed selection is TD-001, unresolved)
 study_area:
