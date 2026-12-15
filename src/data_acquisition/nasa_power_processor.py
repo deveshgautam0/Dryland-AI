@@ -468,7 +468,21 @@ class NASAPowerProcessor:
             ensure_directory(out_dir)
 
         out_path = out_dir / filename
-        ds.to_netcdf(out_path)
+        # scipy's netCDF backend cannot write variable-length unicode string
+        # arrays (e.g. a list of parameter names) as netCDF attributes.
+        # Convert list/array attributes to JSON strings on a copy so the
+        # original dataset is unchanged and the attribute can be decoded on read.
+        import json as _json
+
+        serializable_attrs = {}
+        for key, value in ds.attrs.items():
+            if isinstance(value, (list, tuple, np.ndarray)):
+                serializable_attrs[key] = _json.dumps(list(value))
+            else:
+                serializable_attrs[key] = value
+        ds_to_save = ds.copy()
+        ds_to_save.attrs = serializable_attrs
+        ds_to_save.to_netcdf(out_path)
         self.logger.info("Saved NetCDF: %s", out_path)
         return out_path
 

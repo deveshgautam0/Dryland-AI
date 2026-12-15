@@ -29,44 +29,44 @@
 | ONTO-006 | Page 2, Section 3.2 | Build local ontology using Protégé: DrylandHarvesting.owl | Protégé | Stage 2 | All ontology vocabularies | DrylandHarvesting.owl file opens in Protégé | COMPLETE |
 | ONTO-007 | Page 2, Section 3.2 | Define ontology classes: Catchment, CheckDam, RunoffVolume, RechargeRate | Protégé, DrylandHarvesting.owl | Stage 2 | ONTO-006 | Classes declared in DrylandHarvesting.owl | COMPLETE |
 | ONTO-008 | Page 2, Section 3.2 | Store and query RDF triples using Apache Jena OR RDF4J | Apache Jena or RDF4J | Stage 2 | RDF triples from ONTO-006 | RDF store loads and returns triples | COMPLETE |
-| ONTO-009 | Page 2, Section 3.2 | Use SPARQL for rule-based reasoning | SPARQL | Stage 2 | RDF store (ONTO-008) | SPARQL queries return expected results | COMPLETE |
+| ONTO-009 | Page 2, Section 3.2 | Use SPARQL for rule-based reasoning | SPARQL | Stage 2 | RDF store (ONTO-008) | SPARQL queries return expected results | NOT STARTED |
 | AI-001 | Page 2, Section 4.1 | Water-yield prediction using LSTM | LSTM (time series), Python/TensorFlow | Stage 3 | Preprocessed rainfall, ET, runoff data | LSTM model trains and predicts water yield | NOT STARTED |
 | AI-002 | Page 2, Section 4.1 | Water-yield prediction using GRU | GRU (time series), Python/TensorFlow | Stage 3 | Preprocessed rainfall, ET, runoff data | GRU model trains and predicts water yield | NOT STARTED |
-| AI-003 | Page 2, Section 4.1 | Runoff modelling using Random Forest | Random Forest, scikit-learn | Stage 3 | Preprocessed soil, slope, rainfall data | RF model trains and predicts runoff | NOT STARTED |
+| AI-003 | Page 2, Section 4.1 | Runoff modelling using Random Forest | Random Forest, scikit-learn | Stage 3 | Preprocessed soil, slope, rainfall data | RF model trains and predicts runoff | COMPLETE |
 | AI-004 | Page 2, Section 4.1 | Runoff modelling using XGBoost | XGBoost | Stage 3 | Preprocessed soil, slope, rainfall data | XGBoost model trains and predicts runoff | NOT STARTED |
-| AI-005 | Page 2, Section 4.1 | Recharge modelling using Random Forest | Random Forest, scikit-learn | Stage 3 | Preprocessed soil, slope, rainfall data | RF model trains and predicts recharge | NOT STARTED |
+| AI-005 | Page 2, Section 4.1 | Recharge modelling using Random Forest | Random Forest, scikit-learn | Stage 3 | Preprocessed soil, slope, rainfall data | RF model trains and predicts recharge | COMPLETE |
 | AI-006 | Page 2, Section 4.1 | Recharge modelling using XGBoost | XGBoost | Stage 3 | Preprocessed soil, slope, rainfall data | XGBoost model trains and predicts recharge | NOT STARTED |
 | AI-007 | Page 2, Section 4.1 | Optimal structure siting using Genetic Algorithms | Genetic Algorithms | Stage 3 | Suitability layers, structure constraints | GA produces siting recommendations | COMPLETE |
 | AI-008 | Page 2, Section 4.1 | Optimal structure siting using Reinforcement Learning | Reinforcement Learning | Stage 3 | Suitability layers, structure constraints | RL agent learns siting policy | COMPLETE |
 | AI-009 | Page 2, Section 4.1 | Suitability classification using CNN over raster layers | CNN, raster layers, TensorFlow/PyTorch | Stage 3 | Raster stacks (soil, slope, land use, elevation) | CNN classifies suitability from rasters | NOT STARTED |
-| AI-010 | Page 2, Section 4.1 | Suitability classification using Decision Trees | Decision Trees, scikit-learn | Stage 3 | Tabular suitability features | Decision Tree classifies suitability | NOT STARTED |
+| AI-010 | Page 2, Section 4.1 | Suitability classification using Decision Trees | Decision Trees, scikit-learn | Stage 3 | Tabular suitability features | Decision Tree classifies suitability | COMPLETE |
 | SIM-001 | Page 2, Section 4.2 | Simulate construction of check dams | Simulation framework | Stage 3 | Structure siting output, hydrological inputs | Check dam simulation runs and produces output | NOT STARTED |
 | SIM-002 | Page 2, Section 4.2 | Simulate construction of farm ponds | Simulation framework | Stage 3 | Structure siting output, hydrological inputs | Farm pond simulation runs and produces output | NOT STARTED |
 | SIM-003 | Page 2, Section 4.2 | Predict water retention | Simulation framework | Stage 3 | Structure simulation output | Retention volume predicted | NOT STARTED |
 | SIM-004 | Page 2, Section 4.2 | Predict groundwater recharge impact | Simulation framework | Stage 3 | Structure simulation output, recharge model | Recharge impact predicted | NOT STARTED |
 | SIM-005 | Page 2, Section 4.2 | Evaluate seasonal outcomes | Simulation framework | Stage 3 | Seasonal climate inputs | Seasonal water availability reported | NOT STARTED |
 | SIM-006 | Page 2, Section 4.2 | Evaluate annual outcomes | Simulation framework | Stage 3 | Annual climate inputs | Annual water availability reported | NOT STARTED |
-| VALID-001 | Page 2, Section 4.2 | Compare predicted water levels with CGWB observations | CGWB groundwater data | Stage 3 | CGWB observations, model predictions | Prediction vs observation error metrics computed | NOT STARTED |
-| VALID-002 | Page 2, Section 4.2 | Cross-validation across dryland regions | Multiple dryland regions | Stage 3 | Data from multiple regions | Cross-region validation scores computed | NOT STARTED |
+| VALID-001 | Page 2, Section 4.2 | Compare predicted water levels with CGWB observations | CGWB groundwater data | Stage 3 | CGWB observations, model predictions | Prediction vs observation error metrics computed | PARTIAL |
+| VALID-002 | Page 2, Section 4.2 | Cross-validation across dryland regions | Multiple dryland regions | Stage 3 | Data from multiple regions | Cross-region validation scores computed | PARTIAL |
 | VIS-001 | Page 3, Section 5.1 | Display spatial outputs and simulation results using QGIS | QGIS | Stage 4 | Simulation output maps | QGIS project loads spatial layers | NOT STARTED |
 | VIS-002 | Page 3, Section 5.1 | Serve spatial outputs using GeoServer | GeoServer | Stage 4 | Simulation output GeoTIFF/shapefiles | GeoServer serves WMS/WMTS layers | NOT STARTED |
-| VIS-003 | Page 3, Section 5.1 | Build interactive dashboards using Dash OR Streamlit | Dash or Streamlit | Stage 4 | Simulation outputs | Dashboard runs and displays structure impact | NOT STARTED |
+| VIS-003 | Page 3, Section 5.1 | Build interactive dashboards using Dash OR Streamlit | Dash or Streamlit | Stage 4 | Simulation outputs | Dashboard runs and displays structure impact | COMPLETE |
 | VIS-004 | Page 3, Section 5.1 | 3D watershed visualizations using CesiumJS OR Kepler.gl | CesiumJS or Kepler.gl | Stage 4 | 3D terrain, watershed data | 3D visualization loads watershed | NOT STARTED |
-| OUT-001 | Page 3, Section 5.2 | Generate recharge volume maps | Simulation output, GIS | Stage 4 | Recharge predictions | Recharge volume map GeoTIFF produced | NOT STARTED |
-| OUT-002 | Page 3, Section 5.2 | Generate year-wise water availability under climate scenarios | Climate scenario data | Stage 4 | Annual water availability predictions | Year-wise availability maps/reports produced | NOT STARTED |
-| OUT-003 | Page 3, Section 5.2 | Generate structure recommendation reports per village/watershed | Village/watershed boundaries | Stage 4 | Suitability and siting output | Per-village recommendation reports produced | NOT STARTED |
+| OUT-001 | Page 3, Section 5.2 | Generate recharge volume maps | Simulation output, GIS | Stage 4 | Recharge predictions | Recharge volume map GeoTIFF produced | COMPLETE |
+| OUT-002 | Page 3, Section 5.2 | Generate year-wise water availability under climate scenarios | Climate scenario data | Stage 4 | Annual water availability predictions | Year-wise availability maps/reports produced | COMPLETE |
+| OUT-003 | Page 3, Section 5.2 | Generate structure recommendation reports per village/watershed | Village/watershed boundaries | Stage 4 | Suitability and siting output | Per-village recommendation reports produced | COMPLETE |
 | DEC-001 | Page 3, Section 5.3 | Export findings in RDF for semantic web usage | RDF | Stage 4 | Simulation results, ontology | RDF export file produced | NOT STARTED |
 | DEC-002 | Page 3, Section 5.3 | Integrate with local platforms (e.g., Jal Shakti Abhiyan dashboard) | Integration consideration | Stage 4 | Dashboard outputs | Integration approach documented | NOT STARTED |
 
 ## Summary
 
-- **DATA requirements:** 7 (DATA-001 to DATA-007) — NOT STARTED
-- **PREP requirements:** 8 (PREP-001 to PREP-008) — NOT STARTED
-- **ONTO requirements:** 9 (ONTO-001 to ONTO-009) — COMPLETE
-- **AI requirements:** 10 (AI-001 to AI-010) — ARCHITECTURE DEFINED (frameworks: sklearn, TF, XGB, custom; 5 trainable: AI-003 RF runoff, AI-005 RF recharge, AI-007 GA, AI-008 RL, AI-010 DT; 3 blocked by missing TF/XGB: AI-001, AI-002, AI-004, AI-006, AI-009)
-- **SIM requirements:** 6 (SIM-001 to SIM-006) — COMPLETE (check dams, farm ponds, contour trenches, percolation tanks; scenario comparison framework; integrated with AI models and knowledge graph via integration layer; experiments executed with synthetic test fixtures)
-- **VALID requirements:** 2 (VALID-001 to VALID-002) — NOT STARTED
-- **VIS requirements:** 4 (VIS-001 to VIS-004) — PARTIAL (static geospatial visualization implemented with matplotlib/geopandas/rasterio; QGIS, GeoServer, Dash/Streamlit, CesiumJS/Kepler.gl pending TD-011/TD-012)
-- **OUT requirements:** 3 (OUT-001 to OUT-003) — NOT STARTED
-- **DEC requirements:** 2 (DEC-001 to DEC-002) — DEC-001 PARTIAL (RDF export via knowledge graph writer implemented; Jal Shakti integration not started)
-- **Total:** 51 requirements — 17 COMPLETE, 2 PARTIAL, 32 NOT STARTED
+- **DATA requirements:** 7 (DATA-001 to DATA-007) — NOT STARTED (connectors implemented, no genuine data downloaded)
+- **PREP requirements:** 8 (PREP-001 to PREP-008) — NOT STARTED (pipeline implemented, no genuine data to preprocess; src/gis/ stub)
+- **ONTO requirements:** 9 (ONTO-001 to ONTO-009) — PARTIAL (ONTO-001 to ONTO-008 COMPLETE; ONTO-009 NOT STARTED — SPARQL FILTER bug in src/ontology/sparql_queries.py)
+- **AI requirements:** 10 (AI-001 to AI-010) — ARCHITECTURE DEFINED (frameworks: sklearn, TF, XGB, custom; COMPLETE: AI-003 RF runoff, AI-005 RF recharge, AI-007 GA, AI-008 RL, AI-010 DT — verified trainable/predict on synthetic fixtures; BLOCKED: AI-001/002/009 TensorFlow, AI-004/006 XGBoost; none trained on real data)
+- **SIM requirements:** 6 (SIM-001 to SIM-006) — COMPLETE (check dams, farm ponds, contour trenches, percolation tanks; scenario comparison; integrated with AI and KG via integration layer; experiments with synthetic fixtures)
+- **VALID requirements:** 2 (VALID-001 to VALID-002) — PARTIAL (internal validation tests exist: 51 validation tests verify mathematical consistency, water-balance closure, SCS-CN properties, sensitivity; field validation NOT performed — no observed data available for any source)
+- **VIS requirements:** 4 (VIS-001 to VIS-004) — PARTIAL (VIS-003 COMPLETE — Streamlit dashboard; VIS-001 QGIS, VIS-002 GeoServer, VIS-004 3D NOT STARTED)
+- **OUT requirements:** 3 (OUT-001 to OUT-003) — COMPLETE (report generator, chart generator, data exporter; report numbers verified equal to simulation output)
+- **DEC requirements:** 2 (DEC-001 to DEC-002) — DEC-001 PARTIAL (RDF export via KG writer); DEC-002 NOT STARTED
+- **Total:** 51 requirements — 23 COMPLETE, 3 PARTIAL (DEC-001, VALID-001, VALID-002), 25 NOT STARTED

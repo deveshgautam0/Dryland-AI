@@ -175,7 +175,7 @@ This document records unresolved technical questions that must be resolved befor
 
 **Decision criteria:** Select one; document rationale.
 
-**Status:** UNRESOLVED
+**Status:** RESOLVED — Streamlit selected. Pure Python, simpler learning curve, no JavaScript required, integrates well with existing matplotlib/geopandas/rasterio stack, and pydeck (installed as streamlit dependency) supports basic geospatial rendering.
 
 ---
 
@@ -206,9 +206,9 @@ This document records unresolved technical questions that must be resolved befor
 | TD-008 | Model architectures/configs? | Required for all eight AI techniques | PARTIALLY RESOLVED — architecture specified, hyperparameters unresolved |
 | TD-009 | Hydrological equations/parameters? | Required for simulation fidelity | UNRESOLVED |
 | TD-010 | What validation data? | Required for VALID-001, VALID-002 | UNRESOLVED |
-| TD-011 | Dash or Streamlit? | Dashboard technology | UNRESOLVED |
+| TD-011 | Dash or Streamlit? | Dashboard technology | RESOLVED — Streamlit |
 | TD-012 | CesiumJS or Kepler.gl? | 3D visualization technology | UNRESOLVED |
 
-**Total unresolved technical questions: 10** (TD-007 resolved, TD-008 partially resolved)
+**Total unresolved technical questions: 9** (TD-007 resolved, TD-008 partially resolved, TD-011 resolved)
 
 No irreversible decisions have been made. All require evidence gathering before STAGE 2 or STAGE 3 implementation begins.

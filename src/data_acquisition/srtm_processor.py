@@ -500,7 +500,7 @@ class SRTMProcessor:
         ]
 
         # Initialize accumulation with 1 (each cell counts itself)
-        accumulation = np.ones((height, width), dtype="int32")
+        accumulation = np.ones((height, width), dtype="int64")
 
         # Process cells in order - simple iterative approach
         # For accuracy, a priority-flood algorithm would be better,
