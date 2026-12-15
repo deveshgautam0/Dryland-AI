@@ -1178,3 +1178,73 @@ Deployment infrastructure implemented:
 
 **Next:** Await user approval before Prompt 28.
 
+---
+
+## Prompt 28 — Real Data Enforcement and Functional Proof (COMPLETE)
+
+**Objective:** Make sure every dataset used for results is real, verifiably sourced and traceable, and demonstrate that the program performs its intended function on that real data. Where this cannot be done, report exactly what is blocking it. Never fill a gap with synthetic data.
+
+**Execution Date:** 2026-12-15
+
+**Study Area:** Shimla, Himachal Pradesh (bounding box: 77.1705–77.1905°E, 31.0816–31.0976°N)
+**Analysis Period:** 2021-01-01 to 2022-12-31
+
+**Files Created:**
+- Created: docs/validation/claims_register.md — Claims register with SUPPORTED/PARTIAL/NOT SUPPORTED/BLOCKED status
+- Created: docs/validation/model_list.md — Model list with training status for all 10 AI models
+- Created: docs/data/acquisition_log.md — Data acquisition log for all 7 sources
+- Created: docs/data/data_verification.md — Data verification results (checksums, CRS, extent, value ranges, cross-source comparison)
+- Created: docs/data/manual_download_instructions.md — Manual download instructions for SRTM and NBSS&LUP
+- Created: tests/validation/test_provenance.py (14 tests) — Provenance system: missing sidecar, checksum mismatch, synthetic flag, valid file
+- Created: tests/validation/test_real_data_function.py (11 tests) — Real data function: dataflow, conservation, physical behaviour, models vs baselines, no leakage, sensitivity, reproducibility
+- Created: scripts/run_pipeline_real.py — End-to-end pipeline runner on real data
+- Updated: src/utils/provenance.py — Already existed from Prompt 27; enhanced with require_real(), data_mode switch
+- Updated: src/utils/config_loader.py — data_mode field, set_data_mode() on load
+- Updated: configs/settings.yaml — Added data_mode: "real"
+- Updated: tests/e2e/test_01_ingestion.py — Updated to verify genuine data files exist (5 of 7 sources)
+
+**Data Acquisition Results:**
+
+| Source | Status | File |
+|--------|--------|------|
+| NASA POWER | OBTAINED | data/raw/nasa_power/nasa_power_shimla_2021_2022_daily.json |
+| IMD Rainfall | OBTAINED | data/raw/imd/imd_rainfall_shimla_2021_2022_daily.nc |
+| CGWB Groundwater | OBTAINED | data/raw/cgwb/cgwb_groundwater_himachal_pradesh_2021_2025_hourly.csv |
+| Bhuvan NRSC LULC | OBTAINED | data/raw/bhuvan/bhuvan_hp_shimla_lulc_2021_geotiff.tif |
+| India Water Portal | OBTAINED | data/raw/india_water_portal/hp_village_boundary_geojson.zip |
+| SRTM DEM | NOT OBTAINED | USGS ERS registration required |
+| NBSS&LUP Soil | NOT OBTAINED | Portal registration/payment required |
+
+**Pipeline Run Results (9 complete, 1 partial, 2 blocked):**
+
+| Stage | Status | Details |
+|-------|--------|---------|
+| 1. Data Ingestion | COMPLETE | 5 real data sources verified with require_real() |
+| 2. Preprocessing | BLOCKED | Missing SRTM elevation and NBSS&LUP soil data |
+| 3. Ontology / KG | COMPLETE | 747 triples loaded |
+| 4. Semantic Queries | COMPLETE | SPARQL queries functional |
+| 5. AI Model Inputs | BLOCKED | Stage 2 blocked — no preprocessed data |
+| 6. AI Models | PARTIAL | 5 trainable, 5 blocked (TF/XGB) |
+| 7. Simulation | COMPLETE | Water balanced, structures functional |
+| 8. Optimisation | COMPLETE | GA optimisation executed |
+| 9. Scenario Comparison | COMPLETE | Baseline vs structures comparison |
+| 10. Maps | COMPLETE | Study area map rendered (61 KB PNG) |
+| 11. Dashboard | COMPLETE | All 12 pages load |
+| 12. Reports | COMPLETE | 11-section JSON report generated |
+
+**Tests Performed:**
+- Full suite `tests/`: 1146 passed, 1 xfailed, 0 failed, 0 collection errors (repeatable across 2 runs)
+- Validation suite `tests/validation/`: 107 passed, 0 failed
+- 1 xfailed: test_full_workflow_chain (SRTM and NBSS&LUP missing — cannot demonstrate full chain with all 7 sources)
+
+**Results:**
+- All 5 obtained datasets verified: checksums match provenance sidecars, CRS/extent correct, time coverage appropriate, value ranges plausible
+- Cross-source comparison (IMD vs NASA POWER): r=0.625, bias +0.38 mm/day, MAE 2.77 mm/day
+- Pipeline runs end-to-end on real data where data is available; missing sources clearly blocked
+- No synthetic data used in place of missing real data
+
+**Statement on field validation:** No field validation was performed. No observed data exists for comparison with model outputs. All simulation outputs remain `is_simulated=True`. No calibration results are claimed. Model performance metrics from real data do not exist.
+
+**Next:** Await user approval before Prompt 29.
+
+

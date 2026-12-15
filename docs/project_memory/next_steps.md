@@ -69,8 +69,23 @@
     - scripts/evaluate_ai_models.py — Reproducible evaluation script
     - Full suite: 1121 passed, 1 xfailed, repeatable
 
+## STAGE 6 — Complete (Prompt 28)
+
+17. **Prompt 28 — Real Data Enforcement and Functional Proof** — COMPLETE.
+    - Provenance system: src/utils/provenance.py with require_real(), data_mode switch
+    - 5 of 7 data sources downloaded and verified: NASA POWER, IMD, CGWB, Bhuvan NRSC, India Water Portal
+    - SRTM and NBSS&LUP blocked (authentication/registration required)
+    - Pipeline runner: scripts/run_pipeline_real.py (9 complete, 1 partial, 2 blocked)
+    - Real data function tests: tests/validation/test_real_data_function.py (11 tests)
+    - Claims register: docs/validation/claims_register.md
+    - Model list: docs/validation/model_list.md
+    - Data acquisition log: docs/data/acquisition_log.md
+    - Data verification: docs/data/data_verification.md
+    - Manual download instructions: docs/data/manual_download_instructions.md
+    - Full suite: 1146 passed, 1 xfailed, repeatable
+
 ## Rules for Marking Complete
 
 - Do NOT mark a task complete unless its implementation AND verification (tests) have actually occurred.
 - All 51 requirements in docs/requirements_matrix.md must be verified before final delivery.
-- No field validation has been performed — no observed data exists for any of the 7 data sources.
+- No field validation has been performed — no observed data exists for any of the 7 data sources for comparison.

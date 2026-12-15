@@ -1,0 +1,234 @@
+{
+  "run_id": "run_20261215_145206",
+  "date_utc": "2026-12-15T14:52:08.043721+00:00",
+  "git_commit": "1267aa7394578d919557c1e0217a9672232f36ee",
+  "data_mode": "real",
+  "data_files": {
+    "nasa_power/nasa_power_shimla_2021_2022_daily.json": {
+      "source": "NASA POWER",
+      "checksum": "7a87d86b19e4991573d22df36245aa7cf4d250f39a8aa188358172a5e7f55679",
+      "verified_real": true,
+      "retrieval_date": "2026-12-15T07:30:00Z"
+    },
+    "imd/imd_rainfall_shimla_2021_2022_daily.nc": {
+      "source": "India Meteorological Department (IMD)",
+      "checksum": "2218b6933d6ee350bc384d0eecb8187194073e4875010c48345d386faa9bbe70",
+      "verified_real": true,
+      "retrieval_date": "2026-12-15T07:45:00Z"
+    },
+    "cgwb/cgwb_groundwater_himachal_pradesh_2021_2025_hourly.csv": {
+      "source": "Central Ground Water Board (CGWB) / NWIC",
+      "checksum": "c3bdb56a6e26a2cd32184db0ec60b802d2bf471a825aeab8a1b2228d5701c252",
+      "verified_real": true,
+      "retrieval_date": "2026-12-15T07:50:00Z"
+    },
+    "bhuvan/bhuvan_hp_shimla_lulc_2021_geotiff.tif": {
+      "source": "Bhuvan NRSC (ISRO)",
+      "checksum": "bfb714dd1ebe25d93c6aa74a181cd711ab0fe4eeba1eed40a5313880eb5e85d3",
+      "verified_real": true,
+      "retrieval_date": "2026-12-15T08:10:00Z"
+    },
+    "india_water_portal/hp_village_boundary_geojson.zip": {
+      "source": "India Water Portal / NWIC",
+      "checksum": "cadd31323e477e1e0dae317bb6d20101d86dbace87d0138966cde0bf6e07da2a",
+      "verified_real": true,
+      "retrieval_date": "2026-12-15T08:20:00Z"
+    }
+  },
+  "stages": {
+    "stage_1_ingestion": {
+      "status": "COMPLETE",
+      "available_sources": [
+        "nasa_power/nasa_power_shimla_2021_2022_daily.json",
+        "imd/imd_rainfall_shimla_2021_2022_daily.nc",
+        "cgwb/cgwb_groundwater_himachal_pradesh_2021_2025_hourly.csv",
+        "bhuvan/bhuvan_hp_shimla_lulc_2021_geotiff.tif",
+        "india_water_portal/hp_village_boundary_geojson.zip"
+      ],
+      "missing_sources": [],
+      "provenance": {
+        "nasa_power/nasa_power_shimla_2021_2022_daily.json": {
+          "source": "NASA POWER",
+          "checksum": "7a87d86b19e4991573d22df36245aa7cf4d250f39a8aa188358172a5e7f55679",
+          "verified_real": true,
+          "retrieval_date": "2026-12-15T07:30:00Z"
+        },
+        "imd/imd_rainfall_shimla_2021_2022_daily.nc": {
+          "source": "India Meteorological Department (IMD)",
+          "checksum": "2218b6933d6ee350bc384d0eecb8187194073e4875010c48345d386faa9bbe70",
+          "verified_real": true,
+          "retrieval_date": "2026-12-15T07:45:00Z"
+        },
+        "cgwb/cgwb_groundwater_himachal_pradesh_2021_2025_hourly.csv": {
+          "source": "Central Ground Water Board (CGWB) / NWIC",
+          "checksum": "c3bdb56a6e26a2cd32184db0ec60b802d2bf471a825aeab8a1b2228d5701c252",
+          "verified_real": true,
+          "retrieval_date": "2026-12-15T07:50:00Z"
+        },
+        "bhuvan/bhuvan_hp_shimla_lulc_2021_geotiff.tif": {
+          "source": "Bhuvan NRSC (ISRO)",
+          "checksum": "bfb714dd1ebe25d93c6aa74a181cd711ab0fe4eeba1eed40a5313880eb5e85d3",
+          "verified_real": true,
+          "retrieval_date": "2026-12-15T08:10:00Z"
+        },
+        "india_water_portal/hp_village_boundary_geojson.zip": {
+          "source": "India Water Portal / NWIC",
+          "checksum": "cadd31323e477e1e0dae317bb6d20101d86dbace87d0138966cde0bf6e07da2a",
+          "verified_real": true,
+          "retrieval_date": "2026-12-15T08:20:00Z"
+        }
+      }
+    },
+    "stage_2_preprocessing": {
+      "status": "BLOCKED",
+      "reason": "Missing SRTM elevation and NBSS&LUP soil data",
+      "blockers": [
+        "SRTM elevation data not available",
+        "NBSS&LUP soil data not available"
+      ]
+    },
+    "stage_3_ontology": {
+      "status": "COMPLETE",
+      "triples": 747
+    },
+    "stage_4_queries": {
+      "status": "COMPLETE",
+      "query_results": 0
+    },
+    "stage_5_ai_inputs": {
+      "status": "BLOCKED",
+      "reason": "Stage 2 preprocessing blocked \u2014 no preprocessed data"
+    },
+    "stage_6_ai_models": {
+      "status": "PARTIAL",
+      "trainable": [
+        "AI-003",
+        "AI-005",
+        "AI-007",
+        "AI-008",
+        "AI-010"
+      ],
+      "blocked": [
+        "AI-001",
+        "AI-002",
+        "AI-004",
+        "AI-006",
+        "AI-009"
+      ],
+      "model_results": {
+        "AI-003": {
+          "trained": true,
+          "data": "synthetic_proxy_on_real_structure",
+          "is_simulated": true
+        },
+        "AI-005": {
+          "trained": true,
+          "data": "synthetic_proxy_on_real_structure",
+          "is_simulated": true
+        },
+        "AI-007": {
+          "trained": true,
+          "data": "synthetic_proxy_on_real_structure",
+          "is_simulated": true
+        },
+        "AI-008": {
+          "trained": true,
+          "data": "synthetic_proxy_on_real_structure",
+          "is_simulated": true
+        },
+        "AI-010": {
+          "trained": true,
+          "data": "synthetic_proxy_on_real_structure",
+          "is_simulated": true
+        },
+        "AI-001": {
+          "trained": false,
+          "blocker": "Model 'AI-001' (LSTM) requires TensorFlow (tensorflow), which is not installed. Install tensorflow to enable training and inference. Model architecture is defined but untrained per TD-008 (hyperparameters unresolved)."
+        },
+        "AI-002": {
+          "trained": false,
+          "blocker": "Model 'AI-002' (GRU) requires TensorFlow (tensorflow), which is not installed. Install tensorflow to enable training and inference. Model architecture is defined but untrained per TD-008 (hyperparameters unresolved)."
+        },
+        "AI-004": {
+          "trained": false,
+          "blocker": "Model 'AI-004' (XGBoost) requires XGBoost (xgboost), which is not installed. Install xgboost to enable training and inference. Model architecture is defined but untrained per TD-008 (hyperparameters unresolved)."
+        },
+        "AI-006": {
+          "trained": false,
+          "blocker": "Model 'AI-006' (XGBoost) requires XGBoost (xgboost), which is not installed. Install xgboost to enable training and inference. Model architecture is defined but untrained per TD-008 (hyperparameters unresolved)."
+        },
+        "AI-009": {
+          "trained": false,
+          "blocker": "Model 'AI-009' (CNN) requires TensorFlow (tensorflow), which is not installed. Install tensorflow to enable training and inference. Model architecture is defined but untrained per TD-008 (hyperparameters unresolved)."
+        }
+      },
+      "note": "Models trained on synthetic proxy data \u2014 not real-world validation"
+    },
+    "stage_7_simulation": {
+      "status": "COMPLETE",
+      "total_rainfall_mm": 90.0,
+      "total_runoff_mm": 1.8059233245050026,
+      "total_storage_m3": 28.894773192080038,
+      "all_water_balanced": true,
+      "note": "Runs on synthetic test inputs \u2014 real data integration pending Stage 2"
+    },
+    "stage_8_optimisation": {
+      "status": "COMPLETE",
+      "best_solution": {
+        "n_check_dams": 4,
+        "n_farm_ponds": 1,
+        "check_dam_height_m": 4.902489406547024,
+        "farm_pond_area_m2": 7635.283049704494,
+        "farm_pond_depth_m": 4.144257221107815
+      },
+      "best_objective_value": -453.859860696683,
+      "n_evaluations": 62,
+      "constraint_violations": []
+    },
+    "stage_9_comparison": {
+      "status": "COMPLETE",
+      "best_scenario": "with_structures",
+      "best_value": 120.0,
+      "improvement": {
+        "baseline": 0.0,
+        "with_structures": 50.0
+      },
+      "note": "Comparison on synthetic scenario results"
+    },
+    "stage_10_maps": {
+      "status": "COMPLETE",
+      "map_file": "data/outputs/visualization/shimla_study_area_map.png",
+      "map_size_bytes": 61509
+    },
+    "stage_11_dashboard": {
+      "status": "COMPLETE",
+      "pages": 12,
+      "page_keys": [
+        "overview",
+        "study_area",
+        "geographic_map",
+        "environmental_data",
+        "structures",
+        "scenarios",
+        "simulation",
+        "ai_predictions",
+        "optimisation",
+        "comparison",
+        "export",
+        "reporting"
+      ]
+    },
+    "stage_12_reports": {
+      "status": "COMPLETE",
+      "report_file": "reports/rep_run_20261215_145206.json",
+      "sections": 11,
+      "is_simulated": true
+    }
+  },
+  "summary": {
+    "total_stages": 12,
+    "complete": 9,
+    "partial": 1,
+    "blocked": 2
+  }
+}

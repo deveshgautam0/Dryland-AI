@@ -1,0 +1,31 @@
+# Study Area Configuration — Prompt 28
+# Study area: Shimla, Himachal Pradesh
+# NOTE: Shimla is in the Himalayas and is NOT a typical dryland area.
+# This is recorded honestly; the project's dryland focus may not apply.
+
+study_area:
+  name: "Shimla, Himachal Pradesh"
+  state: "Himachal Pradesh"
+  country: "India"
+  region_type: "dryland"
+  # NOTE: Shimla is Himalayan, not dryland — region_type kept as "dryland"
+  # per project scope but flagged as a caveat.
+  bounding_box:
+    # Coordinates provided as "west, south, east, north" but values
+    # 31.0816, 77.1705, 31.0976, 77.1905 are lat/lon pairs. Geographically
+    # correct ordering for Shimla (~31.1N, 77.17E):
+    west: 77.1705
+    south: 31.0816
+    east: 77.1905
+    north: 31.0976
+    crs: "EPSG:4326"
+  analysis_period:
+    start_date: "2021-01-01"
+    end_date: "2022-12-31"
+    years: [2021, 2022]
+  crs:
+    # Geographic CRS used for downloading data
+    download_crs: "EPSG:4326"
+    # Projected CRS used for calculations (UTM Zone 44N covers ~72-78E,
+    # which includes Himachal Pradesh)
+    calculation_crs: "EPSG:32644"
