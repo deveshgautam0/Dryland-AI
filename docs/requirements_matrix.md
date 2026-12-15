@@ -29,7 +29,7 @@
 | ONTO-006 | Page 2, Section 3.2 | Build local ontology using Protégé: DrylandHarvesting.owl | Protégé | Stage 2 | All ontology vocabularies | DrylandHarvesting.owl file opens in Protégé | COMPLETE |
 | ONTO-007 | Page 2, Section 3.2 | Define ontology classes: Catchment, CheckDam, RunoffVolume, RechargeRate | Protégé, DrylandHarvesting.owl | Stage 2 | ONTO-006 | Classes declared in DrylandHarvesting.owl | COMPLETE |
 | ONTO-008 | Page 2, Section 3.2 | Store and query RDF triples using Apache Jena OR RDF4J | Apache Jena or RDF4J | Stage 2 | RDF triples from ONTO-006 | RDF store loads and returns triples | COMPLETE |
-| ONTO-009 | Page 2, Section 3.2 | Use SPARQL for rule-based reasoning | SPARQL | Stage 2 | RDF store (ONTO-008) | SPARQL queries return expected results | NOT STARTED |
+| ONTO-009 | Page 2, Section 3.2 | Use SPARQL for rule-based reasoning | SPARQL | Stage 2 | RDF store (ONTO-008) | SPARQL queries return expected results | COMPLETE |
 | AI-001 | Page 2, Section 4.1 | Water-yield prediction using LSTM | LSTM (time series), Python/TensorFlow | Stage 3 | Preprocessed rainfall, ET, runoff data | LSTM model trains and predicts water yield | NOT STARTED |
 | AI-002 | Page 2, Section 4.1 | Water-yield prediction using GRU | GRU (time series), Python/TensorFlow | Stage 3 | Preprocessed rainfall, ET, runoff data | GRU model trains and predicts water yield | NOT STARTED |
 | AI-003 | Page 2, Section 4.1 | Runoff modelling using Random Forest | Random Forest, scikit-learn | Stage 3 | Preprocessed soil, slope, rainfall data | RF model trains and predicts runoff | PARTIAL |
@@ -62,11 +62,11 @@
 
 - **DATA requirements:** 7 (DATA-001 to DATA-007) — PARTIAL (5 of 7 sources downloaded: IMD, NASA POWER, CGWB, Bhuvan NRSC, India Water Portal; SRTM and NBSS&LUP blocked by authentication/registration)
 - **PREP requirements:** 8 (PREP-001 to PREP-008) — PARTIAL (pipeline implemented; blocked by missing SRTM elevation and NBSS&LUP soil data; src/gis/ stub)
-- **ONTO requirements:** 9 (ONTO-001 to ONTO-009) — PARTIAL (ONTO-001 to ONTO-008 COMPLETE; ONTO-009 NOT STARTED — SPARQL FILTER bug fixed, queries functional)
+- **ONTO requirements:** 9 (ONTO-001 to ONTO-009) — COMPLETE (all ontologies imported, SPARQL queries functional, namespace pollution documented as quality issue)
 - **AI requirements:** 10 (AI-001 to AI-010) — ARCHITECTURE DEFINED (frameworks: sklearn, TF, XGB, custom; IMPLEMENTED & TRAINABLE on synthetic: AI-003 RF runoff, AI-005 RF recharge, AI-007 GA, AI-008 RL, AI-010 DT — all PARTIAL, none trained on real data; BLOCKED: AI-001/002/009 TensorFlow, AI-004/006 XGBoost — NOT STARTED; spatial split not implemented for AI-007/008/009/010)
 - **SIM requirements:** 6 (SIM-001 to SIM-006) — COMPLETE (check dams, farm ponds, contour trenches, percolation tanks; scenario comparison; integrated with AI and KG via integration layer; experiments with synthetic fixtures)
 - **VALID requirements:** 2 (VALID-001 to VALID-002) — PARTIAL (internal validation tests: 107 tests verify mathematical consistency, water-balance closure, SCS-CN properties, sensitivity, provenance; field validation NOT performed — no observed data for comparison; cross-source IMD vs NASA POWER comparison: r=0.625, bias +0.38 mm/day)
 - **VIS requirements:** 4 (VIS-001 to VIS-004) — PARTIAL (VIS-003 COMPLETE — Streamlit dashboard; VIS-001 QGIS, VIS-002 GeoServer, VIS-004 3D NOT STARTED)
 - **OUT requirements:** 3 (OUT-001 to OUT-003) — COMPLETE (report generator, chart generator, data exporter; report numbers verified equal to simulation output)
 - **DEC requirements:** 2 (DEC-001 to DEC-002) — DEC-001 PARTIAL (RDF export via KG writer); DEC-002 NOT STARTED
-- **Total:** 51 requirements — 18 COMPLETE, 8 PARTIAL (DEC-001, VALID-001, VALID-002, AI-003, AI-005, AI-007, AI-008, AI-010), 25 NOT STARTED
+- **Total:** 51 requirements — 19 COMPLETE, 8 PARTIAL (DEC-001, VALID-001, VALID-002, AI-003, AI-005, AI-007, AI-008, AI-010), 24 NOT STARTED

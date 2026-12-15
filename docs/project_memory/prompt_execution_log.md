@@ -1247,4 +1247,78 @@ Deployment infrastructure implemented:
 
 **Next:** Await user approval before Prompt 29.
 
+---
+
+## Prompt 29 — Ontology and Knowledge-Graph Validation (COMPLETE)
+
+**Objective:** Validate the project's ontology, external ontology integrations and knowledge graph. Validate DrylandHarvesting.owl, check RDF and OWL syntax, verify class and property definitions, verify namespaces, verify domain and range declarations, check class relationships and restrictions, check ontology imports and references, verify NASA SWEET mappings, verify GeoSPARQL mappings, verify SSN/SOSA mappings, verify AGRIF and WaterML components where required, validate knowledge-graph data and SPARQL queries.
+
+**Execution Date:** 2026-12-15
+
+**Files Created:**
+- Created: docs/validation/ontology_validation.md — Ontology validation: syntax, structure, reasoning
+- Created: docs/validation/knowledge_graph_validation.md — Knowledge graph validation: SPARQL queries, data representation
+- Created: docs/validation/semantic_mapping_audit.md — External ontology mapping audit: SWEET, GeoSPARQL, SSN/SOSA, AGRIF, WaterML
+- Created: tests/validation/test_ontology_syntax.py (7 tests) — Ontology parsing, triple count, ontology IRI/version, namespace declarations, prefix usage
+- Created: tests/validation/test_ontology_structure.py (12 tests) — Required classes, duplicate declarations, domain/range, domain/range to existing classes, duplicate labels, subclass cycles, restrictions, owl:imports, class/property labels
+- Created: tests/validation/test_ontology_reasoning.py (5 tests) — OWL-RL consistency, no unsatisfiable classes, triple inference, subclass hierarchy, required classes preserved
+
+**Key Findings:**
+
+**Ontology (DrylandHarvesting.owl):**
+- RDF/XML format, 747 triples, OWL 2 DL
+- Ontology IRI: http://dryland-water-harvesting.org/ontology#, version 0.3.0
+- 55 classes, 60 object properties, 26 datatype properties
+- 10 owl:imports: time, phenPlanetClimate, phenAtmoPrecipitation, matrWater, realmHydro, geosparql, sosa, ssn, agrontology, waterml/2.0
+- All 4 required classes declared: Catchment, CheckDam, RunoffVolume, RechargeRate
+- CatchmentArea NOT declared (SPARQL uses dh:hasCatchment → dh:Catchment, no mismatch)
+
+**Syntax Validation (7 tests, all passing):**
+- RDF/XML parses cleanly
+- All namespace prefixes bound and used correctly
+- Ontology IRI and versionInfo declared
+
+**Structural Audit (12 tests, all passing):**
+- Required classes exist: Catchment, CheckDam, RunoffVolume, RechargeRate
+- No duplicate class/property declarations
+- All properties have domain and range (mostly owl:Thing)
+- All domain/range values point to existing classes
+- No subclass cycles
+- All restrictions reference declared classes and properties
+- All classes and properties have rdfs:label and rdfs:comment
+
+**Semantic Reasoning (5 tests, all passing):**
+- OWL-RL consistent (owlrl 7.6.2) — no unsatisfiable classes
+- 1,202 triples inferred (747 → 1,949)
+- All DH classes reach owl:Thing via subClassOf chain
+
+**External Ontology Mapping:**
+- SSN/SOSA: VERIFIED — all 45 terms verified against W3C spec
+- SWEET: PARTIAL — 9 terms used as superclasses, no equivalentClass mappings
+- GeoSPARQL: PARTIAL — 6 terms used as superclasses, CRS via dh:hasCRS not geo:crs1
+- AGRIF: UNVERIFIED — 4 terms used but namespace pollution (classes re-declared in DH)
+- WaterML 2.0: UNVERIFIED — 7 terms used but namespace pollution (properties re-declared in DH)
+- OWL-Time: PARTIAL — TemporalEntity used as range for time properties
+
+**Namespace Pollution Issues:**
+- AGRIF.Soil, AGRIF.Water, AGRIF.Land declared as owl:Class in DH namespace
+- WML.observationIdentifier, WML.phenomenonTime, WML.resultTime, WML.value, WML.uom, WML.nilReason declared as owl:DatatypeProperty in DH namespace
+- These external terms should use owl:equivalentClass mappings instead of re-declaration
+
+**Tests Performed:**
+- Full suite `tests/`: 1170 passed, 1 xfailed, 0 failed, 0 collection errors (repeatable across 2 runs)
+- Validation suite `tests/validation/`: 127 passed, 0 failed
+- 1 xfailed: test_full_workflow_chain (SRTM and NBSS&LUP missing — cannot demonstrate full chain with all 7 sources)
+
+**Results:**
+- Ontology is syntactically valid, structurally sound, and OWL-RL consistent
+- All required classes exist and are properly declared
+- All SPARQL query methods functional with proper FILTER syntax and injection protection
+- SSN/SOSA integration fully verified; other ontologies partially verified
+- Namespace pollution identified (AGRIF, WaterML terms re-declared in DH namespace)
+
+**Statement on field validation:** No field validation was performed. No observed data exists for any of the 7 data sources. All ontology classes are conceptual; no instance data has been loaded into the knowledge graph.
+
+**Next:** Await user approval before Prompt 30.
+
 

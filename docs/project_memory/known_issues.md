@@ -82,6 +82,56 @@
 - Seepage and evaporation losses applied as fixed volumes per time step
 - No sediment transport or sediment-induced capacity loss
 
+## Ontology Issues (Prompt 29)
+
+### Critical impact
+- **Namespace pollution in DrylandHarvesting.owl** — AGRIF.Soil, AGRIF.Water, AGRIF.Land are declared as `rdf:type owl:Class` in the DH namespace, and WML.observationIdentifier, WML.phenomenonTime, WML.resultTime, WML.value, WML.uom, WML.nilReason are declared as `rdf:type owl:DatatypeProperty`. These external vocabulary terms are being claimed as DH-owned classes/properties instead of being mapped via `owl:equivalentClass`. This creates incorrect namespace ownership and prevents proper reasoning across ontologies.
+- **No `agrif`/`wml` namespace prefixes in serialized RDF/XML** — The knowledge_graph.py binds these prefixes, but they are not serialized in the OWL file, so tools reading the file directly cannot use prefix shorthand.
+
+### Moderate impact
+- **CatchmentArea not declared** — The SPARQL query templates reference `dh:hasCatchment` (mapping to DH.Catchment), not `dh:hasCatchmentArea`. The class `CatchmentArea` does not exist in the ontology. No functional impact since queries use `dh:hasCatchment`, but documentation referencing `CatchmentArea` is incorrect.
+- **33 properties with owl:Thing domain, 50 with owl:Thing range** — Provides minimal constraint for automated reasoning.
+- **9 duplicate label groups** — SSN/SOSA/WaterML terms share labels with DH terms (e.g., both `sosa:ObservableProperty` and `dh:ObservableProperty` have label "Observable Property"). Expected when importing external vocabularies; DH uses distinct URIs.
+- **One restriction with datatype someValuesFrom** — `CheckDam` has restriction `someValuesFrom hasCheckDamHeight some xsd:double`. Datatype as someValuesFrom target is unusual but valid in OWL 2.
+
+### Low impact
+- None specific to ontology
+
+## Ontology Validation Results (Prompt 29)
+
+### Syntax Validation (7 tests, all passing)
+- RDF/XML parses without errors (747 triples)
+- Ontology declares itself as owl:Ontology with version 0.3.0
+- 30 namespace prefixes bound
+- All used prefixes declared in triples
+
+### Structural Audit (12 tests, all passing)
+- All 4 required classes exist: Catchment, CheckDam, RunoffVolume, RechargeRate
+- CatchmentArea NOT declared (Catchment exists instead — no functional impact)
+- No duplicate class/property declarations
+- All properties have domain and range (mostly owl:Thing)
+- All domain/range values point to existing classes (or XSD datatypes)
+- No subclass cycles
+- All restrictions reference declared classes and properties
+- All 10 owl:imports entries declared
+- All classes and properties have labels
+
+### Semantic Reasoning (5 tests, all passing)
+- OWL-RL consistent (owlrl 7.6.2)
+- No unsatisfiable classes (no DH class is subclass of owl:Nothing)
+- 1,202 triples inferred (747 → 1,949)
+- All DH classes reach owl:Thing via subClassOf chain
+
+### External Ontology Mapping Status
+| Standard | Terms Used | Verified Terms | Status |
+|----------|-----------|--------------|--------|
+| SWEET | 9 | 0 | PARTIAL |
+| GeoSPARQL | 6 | 0 | PARTIAL |
+| SSN/SOSA | 45 | 45 | VERIFIED |
+| AGRIF | 4 | 0 | UNVERIFIED |
+| WaterML 2.0 | 7 | 0 | UNVERIFIED |
+| OWL-Time | 2 | 0 | PARTIAL |
+
 ## Incompatible Libraries
 - None identified
 
@@ -117,4 +167,3 @@
 
 ### Low impact
 - **Metadata split_method mismatch** — `SklearnClassificationModel.train()` records `data_spec.train_test_split_method` (e.g., "spatial") in metadata even when a temporal split was actually used (because spatial split is not implemented).
-
