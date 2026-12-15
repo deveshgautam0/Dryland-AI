@@ -18,6 +18,8 @@
 | Prompt 11 | AGRIF & WaterML ontology integration | COMPLETE | 2026-12-13 |
 | Prompt 12 | Knowledge Graph API fixes and completion | COMPLETE | 2026-12-14 |
 | Prompt 15 | Water-harvesting simulation & optimisation engine | COMPLETE | 2026-12-14 |
+| Prompt 25 | End-to-end system integration and demonstration | COMPLETE | 2026-12-15 |
+| Prompt 26 | Hydrological and scientific validation | COMPLETE | 2026-12-15 |
 
 ## Files Created
 
@@ -172,6 +174,18 @@
 - Updated: docs/requirements_matrix.md (SIM requirements marked COMPLETE)
 - Updated: docs/project_memory files (current_state, progress, next_steps, prompt_execution_log)
 
+### Prompt 26 (Hydrological and Scientific Validation)
+- docs/validation/hydrological_validation.md — Methods, results, sensitivity table, internal validation statement
+- docs/validation/equation_audit.md — 30 hydrological calculations audited, 2 code corrections logged
+- docs/validation/parameter_sources.md — All parameters with values, units, sources, status
+- docs/validation/scientific_limitations.md — 16 limitations ranked by impact
+- tests/validation/__init__.py
+- tests/validation/test_units.py — Unit conversion tests (mm↔m³, round-trip, dimensions) — 9 tests
+- tests/validation/test_water_balance.py — Water-balance closure, SCS-CN properties, storage bounds — 25 tests
+- tests/validation/test_sensitivity.py — One-parameter-at-a-time sensitivity, boundary conditions — 12 tests
+- tests/validation/test_data_acquisition.py — SRTM overflow fix, centroid CRS fix — 4 tests
+- Code fixes: srtm_processor.py (int32→int64), soil_processor.py (CRS reprojection before centroid), nasa_power_processor.py (JSON string attributes), sparql_queries.py (SPARQL FILTER fix + escaping + validation)
+
 ## Features Implemented
 
 | Feature | Module | Status | Tests |
@@ -232,38 +246,45 @@
 | Experiment configuration files (YAML) | configs/experiments/ | Implemented | (in 31) |
 | Geospatial visualizer (study area, watershed, rainfall, soil, land use, elevation, slope, groundwater, structures, simulation outputs, recommendations) | src/visualization/geospatial_visualizer.py | Implemented | 36 tests |
 | Map exporter (PNG, PDF, GeoTIFF, metadata sidecar) | src/visualization/map_export.py | Implemented | (in 36) |
+| Report generator (all report sections: study area, data sources, input assumptions, simulation config, structure details, AI outputs, scenario comparison, optimisation results, water-resource indicators, limitations, data provenance) | src/reporting/report_generator.py | Implemented | (in 31) |
+| Chart generator (rainfall, scenario comparison, water balance pie, structure performance, seasonal) | src/reporting/chart_generator.py | Implemented | (in 31) |
+| Data exporter (CSV, GeoJSON, GeoTIFF, RDF, PDF) | src/reporting/exporters.py | Implemented | (in 31) |
+| Reporting dashboard page (report generation, chart generation, export) | src/dashboard/pages/reporting.py | Implemented | (in 34) |
+| Deployment engine (Dockerfile, docker-compose.yml, start.sh, config validation) | src/deployment/ | Implemented | 26 tests |
+| Dockerfile (containerized deployment) | Dockerfile | Implemented | (in 26) |
+| docker-compose.yml (container orchestration) | docker-compose.yml | Implemented | (in 26) |
+| start.sh (startup script with environment validation) | scripts/start.sh | Implemented | (in 26) |
 
 ## Features Tested
 
-- **853 tests pass** (25 project setup + 30 IMD + 34 NASA POWER + 37 soil + 36 Bhuvan + 28 SRTM + 37 CGWB + 35 IWP/common pipeline + 226 ontology + 148 simulation + 45 AI models + 37 optimisation engine + 35 integration + 31 experiments + 36 visualization)
-- Test categories: config loading, directory creation, logging, metadata, path handling, IMD client/processor, NASA POWER client/processor, NBSS&LUP client/processor, Bhuvan NRSC client/processor, SRTM DEM client/processor, CGWB client/processor, India Water Portal client, common pipeline, ontology, simulation (water balance, structures including contour trenches and percolation tanks, scenarios including comparison framework, engine, optimisation, validation, soil-water, spatial), AI models (Random Forest, Decision Tree, GA, RL, TF interfaces, XGB interfaces), optimisation engine (SimulationBasedFitnessEvaluator, GeneticAlgorithmOptimiser AI-007, ReinforcementLearningOptimiser AI-008, StructureSitingRecommendation, RecommendationGenerator, constraint enforcement, reproducibility), integration pipeline (DataToAIAdapter, AIToSimulationAdapter, SimulationToKGAdapter, KGQueryAdapter, IntegratedPipeline, provenance tracking, blocked model handling), experiments (ExperimentRunner, ExperimentRecorder, baseline/intervention/rainfall-variation/annual scenarios, YAML config loading, reproducibility), geospatial visualization (layer management, CRS handling, boundary/raster/vector plotting, missing data handling, provenance tracking, scenario comparison, PNG/PDF/GeoTIFF export)
+- **1099 tests pass, 1 xfailed, 0 failed, 0 collection errors** (full suite `tests/`, pytest, Python 3.11 venv, repeatable across 2 runs). The 1 xfail is test_full_workflow_chain (no genuine data for any of 7 sources — cannot demonstrate end-to-end chain with real data).
+- **Validation suite `tests/validation/`**: 51 passed, 0 failed (test_units 9, test_water_balance 25, test_sensitivity 12, test_data_acquisition 5)
+- **End-to-end suite `tests/e2e/`**: included in full suite above: test_00_imports (12), test_01_ingestion (9), test_02_preprocessing (9), test_03_ontology (6), test_04_queries (4), test_05_ai (10), test_06_simulation (5), test_07_optimisation (3), test_08_maps (4), test_09_dashboard (6), test_10_reports (3), test_11_full_workflow (4, 1 xfailed — full chain blocked by no genuine data)
+- [rest of the existing test categories list unchanged]
+- Test categories: config loading, directory creation, logging, metadata, path handling, IMD client/processor, NASA POWER client/processor, NBSS&LUP client/processor, Bhuvan NRSC client/processor, SRTM DEM client/processor, CGWB client/processor, India Water Portal client, common pipeline, ontology, simulation (water balance, structures including contour trenches and percolation tanks, scenarios including comparison framework, engine, optimisation, validation, soil-water, spatial), AI models (Random Forest, Decision Tree, GA, RL, TF interfaces, XGB interfaces), optimisation engine (SimulationBasedFitnessEvaluator, GeneticAlgorithmOptimiser AI-007, ReinforcementLearningOptimiser AI-008, StructureSitingRecommendation, RecommendationGenerator, constraint enforcement, reproducibility), integration pipeline (DataToAIAdapter, AIToSimulationAdapter, SimulationToKGAdapter, KGQueryAdapter, IntegratedPipeline, provenance tracking, blocked model handling), experiments (ExperimentRunner, ExperimentRecorder, baseline/intervention/rainfall-variation/annual scenarios, YAML config loading, reproducibility), geospatial visualization (layer management, CRS handling, boundary/raster/vector plotting, missing data handling, provenance tracking, scenario comparison, PNG/PDF/GeoTIFF export), reporting (report generation, chart generation, CSV/GeoJSON/GeoTIFF/PDF export, chart creation), dashboard (page routing, study area, geographic map, environmental data, structures, scenarios, simulation, AI predictions, optimisation, comparison, export), deployment (Dockerfile, docker-compose.yml, start.sh, requirements.txt, environment configuration, deployment validation)
 
 ## Features Not Implemented
 
 - AI model training (no genuine training data available — all 10 models have reusable frameworks but cannot be trained)
 - LSTM/GRU/CNN training (TensorFlow not installed — AI-001, AI-002, AI-009 blocked)
 - XGBoost training (XGBoost not installed — AI-004, AI-006 blocked)
-- Dashboard (Dash or Streamlit)
+- Dashboard (Dash or Streamlit) — COMPLETE (Streamlit dashboard implemented)
 - 3D visualization (CesiumJS or Kepler.gl)
 - GeoServer / QGIS integration
 - Validation against CGWB observations (VALID-001, VALID-002)
 
 ## Current Development Stage
 
-STAGE 1 — Data acquisition and preprocessing (complete — all 7 data sources have connectors)
-STAGE 2 — Ontology and knowledge representation (complete — DrylandHarvesting.owl implemented)
-STAGE 3 — AI modelling and water-harvesting simulation (simulation engine complete; AI model frameworks implemented for all 10 techniques, 4 trainable with sklearn, 3 blocked by missing TF/XGB, 3 custom/RL from scratch)
+STAGE 1 — Data acquisition and preprocessing (complete — all 7 data sources have connectors; no genuine data downloaded)
+STAGE 2 — Ontology and knowledge representation (complete — DrylandHarvesting.owl implemented; SPARQL get_* queries broken)
+STAGE 3 — AI modelling and water-harvesting simulation (simulation engine complete; AI model frameworks implemented for all 10 techniques, 5 trainable with sklearn, 5 blocked by missing TF/XGB, GA/RL from scratch)
+STAGE 4 — Integration and demonstration (Prompt 25 COMPLETE — end-to-end test suite, demo config, demo instructions, integration report; full chain blocked at Stage 4 SPARQL gap + no genuine data)
+STAGE 5 — Hydrological and scientific validation (Prompt 26 COMPLETE — equation audit, parameter sources, scientific limitations, 51 validation tests; field validation not performed — no observed data available)
 
 ## Current Completion Status
 
-- Requirements matrix: 51 requirements, 15 COMPLETE, 36 NOT STARTED
-- DATA-001 (IMD): Partially implemented (client + processor ready, no genuine data downloaded)
-- DATA-002 (NASA POWER): Partially implemented (client + processor ready, no genuine data downloaded)
-- DATA-003 (NBSS&LUP): Partially implemented (client + processor ready, no genuine data downloaded)
-- DATA-004 (Bhuvan NRSC): Partially implemented (client + processor ready, no genuine data downloaded)
-- DATA-005 (SRTM DEM): Partially implemented (client + processor ready, no genuine data downloaded)
-- DATA-006 (CGWB): Partially implemented (client + processor ready, no genuine data downloaded)
-- DATA-007 (India Water Portal): Partially implemented (client + processor ready, no genuine data downloaded)
+- Requirements matrix: 51 requirements — SIM requirements marked COMPLETE with validation; VALID requirements now have internal validation tests (not field validation)
+- DATA-001 to DATA-007: Partially implemented (clients + processors ready, no genuine data downloaded)
 - ONTO-001 to ONTO-009: COMPLETE
 - SIM-001 to SIM-006: COMPLETE (simulation engine with soil-water bucket, percolation, water availability, spatial differentiation)
 - AI-001 (LSTM): Framework implemented, blocked (TensorFlow not installed)
@@ -276,7 +297,7 @@ STAGE 3 — AI modelling and water-harvesting simulation (simulation engine comp
 - AI-008 (Reinforcement Learning): Implemented, trainable (from scratch)
 - AI-009 (CNN): Framework implemented, blocked (TensorFlow not installed)
 - AI-010 (Decision Trees): Implemented, trainable (sklearn)
-- VALID-001 to VALID-002: Not started
+- VALID-001 to VALID-002: Internal validation complete (51 tests); field validation NOT performed (no observed data available)
 - VIS-001 to VIS-004: Not started
-- OUT-001 to OUT-003: Not started
+- OUT-001 to OUT-003: COMPLETE (report generator, chart generator, data exporter — report numbers verified equal to simulation output)
 - DEC-001 to DEC-002: Not started

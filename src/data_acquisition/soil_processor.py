@@ -609,8 +609,29 @@ class SoilProcessor:
                 f"Attribute '{attribute}' not found in GeoDataFrame"
             )
 
-        # Extract centroids for point representation
-        centroids = gdf.geometry.centroid
+        # Extract centroids for point representation.
+        # Reproject to a projected CRS before computing centroids to avoid
+        # inaccurate results from geographic (degree) coordinates, then
+        # transform back to geographic for storage as lons/lats.
+        if gdf.crs is not None and gdf.crs.is_geographic:
+            # Select a UTM zone based on the data's mean longitude
+            # Use total_bounds instead of centroids to avoid geographic-CRS
+            # centroid computation warnings.
+            bounds = gdf.total_bounds  # [minx, miny, maxx, maxy]
+            mean_lon = (bounds[0] + bounds[2]) / 2.0
+            utm_zone = int((mean_lon + 180) / 6) + 1
+            utm_zone = max(1, min(60, utm_zone))
+            utm_crs = f"EPSG:326{utm_zone:02d}"
+            gdf_for_centroid = gdf.to_crs(utm_crs)
+        else:
+            gdf_for_centroid = gdf
+
+        centroids = gdf_for_centroid.geometry.centroid
+
+        # Transform centroids back to the original CRS for lons/lats storage
+        if gdf.crs is not None and gdf.crs.is_geographic:
+            centroids = centroids.to_crs(gdf.crs)
+
         lons = np.asarray(centroids.x.values, dtype=float)
         lats = np.asarray(centroids.y.values, dtype=float)
         values = np.asarray(gdf[attribute].values)

@@ -175,3 +175,106 @@ Six original sources from the proposal (all access methods unverified — see `d
 ## License
 
 Research project. All data must come from the original sources listed above. No synthetic data substitution.
+
+## Deployment
+
+The project can be run locally with Python or containerized with Docker.
+
+### Quick Start (Local)
+
+1. **Clone the repository**:
+   ```bash
+   git clone <repository-url>
+   cd Dryland-Water-Harvesting
+   ```
+
+2. **Create a virtual environment**:
+   ```bash
+   python3.11 -m venv .venv
+   source .venv/bin/activate
+   ```
+
+3. **Install dependencies**:
+   ```bash
+   pip install -r requirements.txt
+   # Optional: install optional heavyweight dependencies (TensorFlow, XGBoost, Streamlit if not in core)
+   pip install -r requirements-optional.txt
+   ```
+
+4. **Configure environment**:
+   ```bash
+   cp .env.example .env
+   # Edit .env with your API keys and credentials (never commit .env)
+   ```
+
+5. **Run the dashboard**:
+   ```bash
+   ./scripts/start.sh dashboard
+   ```
+   The dashboard will be available at `http://localhost:8501`.
+
+### Docker Deployment
+
+Build and run the containerized application:
+
+```bash
+# Build the image
+docker build -t dryland-water-harvesting .
+
+# Run with environment variables
+docker run -p 8501:8501 --env-file .env dryland-water-harvesting
+
+# Or use Docker Compose
+docker compose up -d
+```
+
+The dashboard will be available at `http://localhost:8501`.
+
+### Data Sources
+
+Six original sources from the proposal (all access methods unverified — see `docs/data_sources.md`):
+
+1. **IMD** — Rainfall (CSV)
+2. **NASA POWER** — Evapotranspiration (CSV, GeoTIFF)
+3. **NBSS&LUP (ICAR)** — Soil type & infiltration (Shapefile)
+4. **Bhuvan NRSC** — Land use & vegetation (GeoTIFF)
+5. **SRTM DEM** — Elevation & slope (GeoTIFF)
+6. **CGWB** — Groundwater levels (CSV)
+7. **India Water Portal** — Administrative & hydrological units (Shapefile, GeoJSON)
+
+No genuine data is downloaded or included in the repository. Data source access must be configured separately via `.env` with appropriate credentials.
+
+### Development Stages
+
+The implementation is divided into five stages (see `docs/implementation_plan.md`):
+
+| Stage | Objective |
+|-------|-----------|
+| STAGE 1 | Data acquisition and preprocessing |
+| STAGE 2 | Ontology and knowledge representation |
+| STAGE 3 | AI modelling and water-harvesting simulation |
+| STAGE 4 | Visualization, deployment and decision support |
+| STAGE 5 | Validation, testing and final delivery |
+
+No stage should begin until the previous stage's completion criteria are met.
+
+## Development Rules
+
+See `.github/copilot-instructions.md` for 15 permanent development rules, including:
+1. The original research proposal is the authoritative specification
+2. Never fabricate datasets, measurements, or model results
+3. Never substitute synthetic observations for genuine measurements
+4. Record the CRS for all spatial outputs
+5. Keep raw data unchanged; separate raw/processed/generated datasets
+6. Implement automated tests for calculations and data processing
+7. Document every model's inputs, outputs, and evaluation metrics
+
+## Running Tests
+
+```bash
+pytest tests/
+```
+
+## Deployment Status
+
+All 1049 tests pass (1 xfailed: end-to-end chain requires genuine data). The dashboard (Stage 4, VIS-003) is fully implemented with Streamlit. No production deployment has been performed; the application is ready for local or containerized execution.

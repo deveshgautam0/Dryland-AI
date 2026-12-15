@@ -69,6 +69,55 @@ WML = Namespace("http://www.opengis.net/waterml/2.0")
 TIME = Namespace("http://www.w3.org/2006/time#")
 
 
+def _sparql_escape(value: str) -> str:
+    """Escape backslashes, double quotes, newlines and carriage returns
+    for safe SPARQL string interpolation."""
+    return (
+        value.replace("\\", "\\\\")
+        .replace('"', '\\"')
+        .replace("\n", "\\n")
+        .replace("\r", "\\r")
+    )
+
+
+def _validate_date(value: str, param_name: str) -> str:
+    """Validate that *value* is an ISO-8601 date or date-time string.
+
+    Returns the value unchanged when valid; raises ``ValueError`` otherwise.
+    Dates are interpolated into SPARQL as xsd:dateTime literals, so they must
+    be well-formed — they are never passed through raw.
+    """
+    from datetime import datetime
+
+    if not isinstance(value, str):
+        raise ValueError(f"{param_name} must be a string, got {type(value).__name__}")
+    for fmt in ("%Y-%m-%dT%H:%M:%S", "%Y-%m-%dT%H:%M:%S.%f", "%Y-%m-%d"):
+        try:
+            datetime.strptime(value, fmt)
+            return value
+        except ValueError:
+            continue
+    raise ValueError(
+        f"{param_name} must be an ISO-8601 date or date-time "
+        f"(YYYY-MM-DD or YYYY-MM-DDTHH:MM:SS), got {value!r}"
+    )
+
+
+def _validate_number(value, param_name: str) -> str:
+    """Validate that *value* is an int or float and return it as a string.
+
+    Numbers are interpolated directly into SPARQL FILTER expressions, so they
+    must be numeric — never a raw string that could inject SPARQL syntax.
+    """
+    if isinstance(value, bool):
+        raise ValueError(f"{param_name} must be a number, got bool")
+    if not isinstance(value, (int, float)):
+        raise ValueError(
+            f"{param_name} must be a number, got {type(value).__name__}"
+        )
+    return str(value)
+
+
 class SPARQLQueryError(Exception):
     """Base exception for SPARQL query errors."""
     pass
@@ -121,12 +170,24 @@ class SPARQLQueryEngine:
             List of observation results with keys: observation, date,
             value, unit, station.
         """
-        query = """
+        filter_clauses: list[str] = []
+        if state:
+            filter_clauses.append(f'?state = "{_sparql_escape(state)}"')
+        if start_date:
+            filter_clauses.append(f'?date >= "{_validate_date(start_date, "start_date")}"^^xsd:dateTime')
+        if end_date:
+            filter_clauses.append(f'?date <= "{_validate_date(end_date, "end_date")}"^^xsd:dateTime')
+
+        filter_block = ""
+        if filter_clauses:
+            filter_block = "FILTER(" + " && ".join(filter_clauses) + ")\n"
+
+        query = f"""
         PREFIX dh: <http://dryland-water-harvesting.org/ontology#>
         PREFIX sosa: <http://www.w3.org/ns/sosa/>
         PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
-        SELECT ?obs ?date ?value ?unit ?station WHERE {
+        SELECT ?obs ?date ?value ?unit ?station WHERE {{
             ?obs a dh:RainfallObservation ;
                  sosa:hasResult ?result ;
                  sosa:hasResultTime ?date ;
@@ -134,22 +195,10 @@ class SPARQLQueryEngine:
                  sosa:isMadeBySensor ?station .
             ?result sosa:hasSimpleResult ?value ;
                     sosa:hasUnit ?unit .
-            FILTER(!bound(?state) || ?state dh:hasStateName ?stateName)
+            OPTIONAL {{ ?obs dh:hasState ?state . }}
+            {filter_block}
+        }}
         """
-        filter_clauses = []
-        if state:
-            filter_clauses.append(f'?state dh:hasName "{state}"')
-        if start_date:
-            filter_clauses.append(f'?date >= "{start_date}"^^xsd:dateTime')
-        if end_date:
-            filter_clauses.append(f'?date <= "{end_date}"^^xsd:dateTime')
-
-        if filter_clauses:
-            query = query.replace(
-                "?obs sosa:isMadeBySensor ?station .",
-                f"?obs sosa:isMadeBySensor ?station .\n" +
-                "FILTER(" + " && ".join(filter_clauses) + ")"
-            )
 
         if limit:
             query += f"\nLIMIT {limit}"
@@ -178,6 +227,16 @@ class SPARQLQueryEngine:
         list of dict
             List of observation results.
         """
+        filter_clauses: list[str] = []
+        if start_date:
+            filter_clauses.append(f'?date >= "{_validate_date(start_date, "start_date")}"^^xsd:dateTime')
+        if end_date:
+            filter_clauses.append(f'?date <= "{_validate_date(end_date, "end_date")}"^^xsd:dateTime')
+
+        filter_block = ""
+        if filter_clauses:
+            filter_block = "FILTER(" + " && ".join(filter_clauses) + ")\n"
+
         query = f"""
         PREFIX dh: <http://dryland-water-harvesting.org/ontology#>
         PREFIX sosa: <http://www.w3.org/ns/sosa/>
@@ -191,7 +250,7 @@ class SPARQLQueryEngine:
             ?result sosa:hasSimpleResult ?value ;
                     sosa:hasUnit ?unit .
             ?obs sosa:isMadeBySensor <{station_uri}> .
-            FILTER(?date >= "{start_date}"^^xsd:dateTime && ?date <= "{end_date}"^^xsd:dateTime)
+            {filter_block}
         }}
         ORDER BY ?date
         """
@@ -229,12 +288,26 @@ class SPARQLQueryEngine:
         list of dict
             List of observation results.
         """
-        query = """
+        filter_clauses: list[str] = []
+        if state:
+            filter_clauses.append(f'?state = "{_sparql_escape(state)}"')
+        if district:
+            filter_clauses.append(f'?district = "{_sparql_escape(district)}"')
+        if start_date:
+            filter_clauses.append(f'?date >= "{_validate_date(start_date, "start_date")}"^^xsd:dateTime')
+        if end_date:
+            filter_clauses.append(f'?date <= "{_validate_date(end_date, "end_date")}"^^xsd:dateTime')
+
+        filter_block = ""
+        if filter_clauses:
+            filter_block = "FILTER(" + " && ".join(filter_clauses) + ")\n"
+
+        query = f"""
         PREFIX dh: <http://dryland-water-harvesting.org/ontology#>
         PREFIX sosa: <http://www.w3.org/ns/sosa/>
         PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
-        SELECT ?obs ?date ?value ?unit ?station ?state ?district WHERE {
+        SELECT ?obs ?date ?value ?unit ?station ?state ?district WHERE {{
             ?obs a dh:GroundwaterObservation ;
                  sosa:hasResult ?result ;
                  sosa:hasResultTime ?date ;
@@ -244,25 +317,9 @@ class SPARQLQueryEngine:
                     sosa:hasUnit ?unit .
             ?station dh:hasState ?state ;
                      dh:hasDistrict ?district .
-            FILTER(!bound(?state) || ?state dh:hasName ?stateName)
-            FILTER(!bound(?district) || ?district dh:hasName ?districtName)
+            {filter_block}
         }}
         """
-        filter_clauses = []
-        if state:
-            filter_clauses.append(f'?state dh:hasName "{state}"')
-        if district:
-            filter_clauses.append(f'?district dh:hasName "{district}"')
-        if start_date:
-            filter_clauses.append(f'?date >= "{start_date}"^^xsd:dateTime')
-        if end_date:
-            filter_clauses.append(f'?date <= "{end_date}"^^xsd:dateTime')
-
-        if filter_clauses:
-            query = query.replace(
-                "?station dh:hasState ?state ;\n                     dh:hasDistrict ?district .",
-                "?station dh:hasState ?state ;\n                     dh:hasDistrict ?district .\nFILTER(" + " && ".join(filter_clauses) + ")"
-            )
 
         if limit:
             query += f"\nLIMIT {limit}"
@@ -295,33 +352,30 @@ class SPARQLQueryEngine:
         list of dict
             List of soil characteristic results.
         """
-        query = """
+        filter_clauses: list[str] = []
+        if state:
+            filter_clauses.append(f'?state = "{_sparql_escape(state)}"')
+        if soil_type:
+            filter_clauses.append(f'?soilType = "{_sparql_escape(soil_type)}"')
+
+        filter_block = ""
+        if filter_clauses:
+            filter_block = "FILTER(" + " && ".join(filter_clauses) + ")\n"
+
+        query = f"""
         PREFIX dh: <http://dryland-water-harvesting.org/ontology#>
         PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
-        SELECT ?soil ?soilType ?soilDepth ?soilDrainage ?state ?district WHERE {
+        SELECT ?soil ?soilType ?soilDepth ?soilDrainage ?state ?district WHERE {{
             ?soil a dh:SoilCharacteristic ;
                   dh:hasSoilTexture ?soilType ;
                   dh:hasSoilDepth ?soilDepth ;
                   dh:hasSoilDrainage ?soilDrainage ;
                   dh:hasState ?state ;
                   dh:hasDistrict ?district .
-            FILTER(!bound(?state) || ?state dh:hasName ?stateName)
-            FILTER(!bound(?soilType) || ?soilType dh:hasName ?soilTypeName)
+            {filter_block}
         }}
         """
-        filter_clauses = []
-        if state:
-            filter_clauses.append(f'?state dh:hasName "{state}"')
-        if soil_type:
-            filter_clauses.append(f'?soilType dh:hasName "{soil_type}"')
-
-        if filter_clauses:
-            query = query.replace(
-                "FILTER(!bound(?state) || ?state dh:hasName ?stateName)\n"
-                "FILTER(!bound(?soilType) || ?soilType dh:hasName ?soilTypeName)",
-                "FILTER(" + " && ".join(filter_clauses) + ")"
-            )
 
         if limit:
             query += f"\nLIMIT {limit}"
@@ -354,31 +408,28 @@ class SPARQLQueryEngine:
         list of dict
             List of land use results.
         """
-        query = """
+        filter_clauses: list[str] = []
+        if state:
+            filter_clauses.append(f'?state = "{_sparql_escape(state)}"')
+        if land_use_type:
+            filter_clauses.append(f'?landUseType = "{_sparql_escape(land_use_type)}"')
+
+        filter_block = ""
+        if filter_clauses:
+            filter_block = "FILTER(" + " && ".join(filter_clauses) + ")\n"
+
+        query = f"""
         PREFIX dh: <http://dryland-water-harvesting.org/ontology#>
         PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
-        SELECT ?landUse ?landUseType ?state ?district WHERE {
+        SELECT ?landUse ?landUseType ?state ?district WHERE {{
             ?landUse a dh:LandUseCategory ;
                      dh:hasLandUseCategory ?landUseType ;
                      dh:hasState ?state ;
                      dh:hasDistrict ?district .
-            FILTER(!bound(?state) || ?state dh:hasName ?stateName)
-            FILTER(!bound(?landUseType) || ?landUseType dh:hasName ?landUseTypeName)
+            {filter_block}
         }}
         """
-        filter_clauses = []
-        if state:
-            filter_clauses.append(f'?state dh:hasName "{state}"')
-        if land_use_type:
-            filter_clauses.append(f'?landUseType dh:hasName "{land_use_type}"')
-
-        if filter_clauses:
-            query = query.replace(
-                "FILTER(!bound(?state) || ?state dh:hasName ?stateName)\n"
-                "FILTER(!bound(?landUseType) || ?landUseType dh:hasName ?landUseTypeName)",
-                "FILTER(" + " && ".join(filter_clauses) + ")"
-            )
 
         if limit:
             query += f"\nLIMIT {limit}"
@@ -414,31 +465,30 @@ class SPARQLQueryEngine:
         list of dict
             List of elevation results.
         """
-        query = """
+        filter_clauses: list[str] = []
+        if state:
+            filter_clauses.append(f'?state = "{_sparql_escape(state)}"')
+        if min_elevation is not None:
+            filter_clauses.append(f'?value >= {_validate_number(min_elevation, "min_elevation")}')
+        if max_elevation is not None:
+            filter_clauses.append(f'?value <= {_validate_number(max_elevation, "max_elevation")}')
+
+        filter_block = ""
+        if filter_clauses:
+            filter_block = "FILTER(" + " && ".join(filter_clauses) + ")\n"
+
+        query = f"""
         PREFIX dh: <http://dryland-water-harvesting.org/ontology#>
         PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
-        SELECT ?elevation ?value ?state ?district WHERE {
+        SELECT ?elevation ?value ?state ?district WHERE {{
             ?elevation a dh:ElevationCharacteristic ;
                        dh:hasElevation ?value ;
                        dh:hasState ?state ;
                        dh:hasDistrict ?district .
-            FILTER(!bound(?state) || ?state dh:hasName ?stateName)
+            {filter_block}
         }}
         """
-        filter_clauses = []
-        if state:
-            filter_clauses.append(f'?state dh:hasName "{state}"')
-        if min_elevation is not None:
-            filter_clauses.append(f'?value >= {min_elevation}')
-        if max_elevation is not None:
-            filter_clauses.append(f'?value <= {max_elevation}')
-
-        if filter_clauses:
-            query = query.replace(
-                "FILTER(!bound(?state) || ?state dh:hasName ?stateName)",
-                "FILTER(" + " && ".join(filter_clauses) + ")"
-            )
 
         if limit:
             query += f"\nLIMIT {limit}"
@@ -471,30 +521,29 @@ class SPARQLQueryEngine:
         list of dict
             List of check dam results.
         """
-        query = """
+        filter_clauses: list[str] = []
+        if state:
+            filter_clauses.append(f'?state = "{_sparql_escape(state)}"')
+        if watershed:
+            filter_clauses.append(f'?catchment = "{_sparql_escape(watershed)}"')
+
+        filter_block = ""
+        if filter_clauses:
+            filter_block = "FILTER(" + " && ".join(filter_clauses) + ")\n"
+
+        query = f"""
         PREFIX dh: <http://dryland-water-harvesting.org/ontology#>
         PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
-        SELECT ?dam ?height ?width ?state ?catchment WHERE {
+        SELECT ?dam ?height ?width ?state ?catchment WHERE {{
             ?dam a dh:CheckDam ;
                  dh:hasCheckDamHeight ?height ;
                  dh:hasCheckDamWidth ?width ;
                  dh:hasState ?state ;
                  dh:hasCatchment ?catchment .
-            FILTER(!bound(?state) || ?state dh:hasName ?stateName)
+            {filter_block}
         }}
         """
-        filter_clauses = []
-        if state:
-            filter_clauses.append(f'?state dh:hasName "{state}"')
-        if watershed:
-            filter_clauses.append(f'?catchment dh:hasName "{watershed}"')
-
-        if filter_clauses:
-            query = query.replace(
-                "FILTER(!bound(?state) || ?state dh:hasName ?stateName)",
-                "FILTER(" + " && ".join(filter_clauses) + ")"
-            )
 
         if limit:
             query += f"\nLIMIT {limit}"
@@ -520,26 +569,25 @@ class SPARQLQueryEngine:
         list of dict
             List of farm pond results.
         """
-        query = """
+        filter_clauses: list[str] = []
+        if state:
+            filter_clauses.append(f'?state = "{_sparql_escape(state)}"')
+
+        filter_block = ""
+        if filter_clauses:
+            filter_block = "FILTER(" + " && ".join(filter_clauses) + ")\n"
+
+        query = f"""
         PREFIX dh: <http://dryland-water-harvesting.org/ontology#>
         PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
-        SELECT ?pond ?volume ?state WHERE {
+        SELECT ?pond ?volume ?state WHERE {{
             ?pond a dh:FarmPond ;
                   dh:hasFarmPondVolume ?volume ;
                   dh:hasState ?state .
-            FILTER(!bound(?state) || ?state dh:hasName ?stateName)
+            {filter_block}
         }}
         """
-        filter_clauses = []
-        if state:
-            filter_clauses.append(f'?state dh:hasName "{state}"')
-
-        if filter_clauses:
-            query = query.replace(
-                "FILTER(!bound(?state) || ?state dh:hasName ?stateName)",
-                "FILTER(" + " && ".join(filter_clauses) + ")"
-            )
 
         if limit:
             query += f"\nLIMIT {limit}"
@@ -569,25 +617,24 @@ class SPARQLQueryEngine:
         list of dict
             List of simulation scenario results.
         """
-        query = """
+        filter_clauses: list[str] = []
+        if scenario_type:
+            filter_clauses.append(f'?scenarioType = "{_sparql_escape(scenario_type)}"')
+
+        filter_block = ""
+        if filter_clauses:
+            filter_block = "FILTER(" + " && ".join(filter_clauses) + ")\n"
+
+        query = f"""
         PREFIX dh: <http://dryland-water-harvesting.org/ontology#>
         PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
-        SELECT ?scenario ?scenarioType WHERE {
+        SELECT ?scenario ?scenarioType WHERE {{
             ?scenario a dh:SimulationScenario ;
                       dh:hasScenarioType ?scenarioType .
-            FILTER(!bound(?scenarioType) || ?scenarioType dh:hasName ?scenarioTypeName)
+            {filter_block}
         }}
         """
-        filter_clauses = []
-        if scenario_type:
-            filter_clauses.append(f'?scenarioType dh:hasName "{scenario_type}"')
-
-        if filter_clauses:
-            query = query.replace(
-                "FILTER(!bound(?scenarioType) || ?scenarioType dh:hasName ?scenarioTypeName)",
-                "FILTER(" + " && ".join(filter_clauses) + ")"
-            )
 
         if limit:
             query += f"\nLIMIT {limit}"
@@ -613,27 +660,26 @@ class SPARQLQueryEngine:
         list of dict
             List of model output results.
         """
-        query = """
+        filter_clauses: list[str] = []
+        if model_name:
+            filter_clauses.append(f'?modelName = "{_sparql_escape(model_name)}"')
+
+        filter_block = ""
+        if filter_clauses:
+            filter_block = "FILTER(" + " && ".join(filter_clauses) + ")\n"
+
+        query = f"""
         PREFIX dh: <http://dryland-water-harvesting.org/ontology#>
         PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
-        SELECT ?model ?modelName ?accuracy ?rmse WHERE {
+        SELECT ?model ?modelName ?accuracy ?rmse WHERE {{
             ?model a dh:AIModelOutput ;
                    dh:hasModelName ?modelName ;
                    dh:hasModelAccuracy ?accuracy ;
                    dh:hasModelRMSE ?rmse .
-            FILTER(!bound(?modelName) || ?modelName dh:hasName ?modelNameValue)
+            {filter_block}
         }}
         """
-        filter_clauses = []
-        if model_name:
-            filter_clauses.append(f'?modelName dh:hasName "{model_name}"')
-
-        if filter_clauses:
-            query = query.replace(
-                "FILTER(!bound(?modelName) || ?modelName dh:hasName ?modelNameValue)",
-                "FILTER(" + " && ".join(filter_clauses) + ")"
-            )
 
         if limit:
             query += f"\nLIMIT {limit}"
