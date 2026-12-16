@@ -84,6 +84,35 @@
     - Manual download instructions: docs/data/manual_download_instructions.md
     - Full suite: 1146 passed, 1 xfailed, repeatable
 
+18. **Prompt 29 — Ontology and Knowledge-Graph Validation** — COMPLETE.
+    - docs/validation/ontology_validation.md — Ontology validation: syntax, structure, reasoning
+    - docs/validation/knowledge_graph_validation.md — Knowledge graph validation: SPARQL queries, data representation
+    - docs/validation/semantic_mapping_audit.md — External ontology mapping audit: SWEET, GeoSPARQL, SSN/SOSA, AGRIF, WaterML
+    - tests/validation/test_ontology_syntax.py (7 tests)
+    - tests/validation/test_ontology_structure.py (12 tests)
+    - tests/validation/test_ontology_reasoning.py (6 tests) — includes HermiT reasoner test
+    - Full suite: 1170 passed, 1 xfailed, repeatable
+
+19. **Prompt 30 — Performance, Reliability and Robustness Testing** — COMPLETE.
+    - docs/validation/performance_report.md — Performance benchmarks and analysis
+    - docs/validation/reliability_report.md — Reliability/fault-injection test results
+    - docs/validation/robustness_report.md — Robustness (error clarity, logging, silent results, recovery)
+    - docs/validation/real_data_proof.md — Real data proof (Part C of Prompt 29)
+    - scripts/benchmarks/bench_common.py — Shared benchmarking utilities
+    - scripts/benchmarks/bench_preprocessing.py — Data ingestion and preprocessing benchmarks
+    - scripts/benchmarks/bench_knowledge_graph.py — Ontology and SPARQL query benchmarks
+    - scripts/benchmarks/bench_ai_inference.py — AI model training/inference benchmarks
+    - scripts/benchmarks/bench_simulation.py — Water-harvesting simulation benchmarks
+    - scripts/benchmarks/bench_optimisation.py — GA and RL optimisation benchmarks
+    - scripts/benchmarks/bench_maps.py — Map rendering and export benchmarks
+    - scripts/benchmarks/bench_dashboard.py — Streamlit dashboard benchmark
+    - scripts/benchmarks/bench_reports.py — Report generation benchmarks
+    - scripts/prove_real_data_pull.py — Live NASA POWER API data pull
+    - scripts/check_setup.py — Setup and access check for data sources
+    - docs/STATUS_SETUP.md — Setup status for each data source and service
+    - docs/STATUS_FOR_USER.md — Plain-language status for users
+    - Full suite: 1171 passed, 1 xfailed, repeatable
+
 ## Rules for Marking Complete
 
 - Do NOT mark a task complete unless its implementation AND verification (tests) have actually occurred.

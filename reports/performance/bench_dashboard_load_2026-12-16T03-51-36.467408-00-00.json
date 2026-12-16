@@ -1,0 +1,21 @@
+{
+  "benchmark": "bench_dashboard_load",
+  "timestamp": "2026-12-16T03:51:36.467408+00:00",
+  "git_commit": "d2265532c4a662e18079942c5400487046fca73b",
+  "result": {
+    "dashboard_load_s": {
+      "n_runs": 3,
+      "min_s": 0.06087620800008153,
+      "max_s": 0.08953075000044919,
+      "mean_s": 0.07667538900022919,
+      "median_s": 0.07961920900015684,
+      "std_s": 0.0145523280425054,
+      "times_s": [
+        0.06087620800008153,
+        0.07961920900015684,
+        0.08953075000044919
+      ]
+    },
+    "app_path": "/Users/deveshgautam/Desktop/Dryland AI/src/dashboard/app.py"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "benchmark": "bench_optimisation_ga",
+  "timestamp": "2026-12-16T03:49:53.997315+00:00",
+  "git_commit": "d2265532c4a662e18079942c5400487046fca73b",
+  "result": {
+    "ga_gen5_pop12": {
+      "method": "genetic_algorithm",
+      "n_generations": 5,
+      "population_size": 12,
+      "n_evaluations": 60,
+      "n_runs": 3,
+      "min_s": 0.7281084999995073,
+      "max_s": 1.0221684579992143,
+      "mean_s": 0.898853471999549,
+      "median_s": 0.9462834579999253,
+      "std_s": 0.15265980939230298,
+      "times_s": [
+        0.7281084999995073,
+        0.9462834579999253,
+        1.0221684579992143
+      ]
+    },
+    "ga_gen10_pop20": {
+      "method": "genetic_algorithm",
+      "n_generations": 10,
+      "population_size": 20,
+      "n_evaluations": 200,
+      "n_runs": 3,
+      "min_s": 2.73183120900012,
+      "max_s": 2.9829475830001684,
+      "mean_s": 2.8758519446667683,
+      "median_s": 2.912777042000016,
+      "std_s": 0.12956641321166307,
+      "times_s": [
+        2.73183120900012,
+        2.912777042000016,
+        2.9829475830001684
+      ]
+    },
+    "ga_gen20_pop30": {
+      "method": "genetic_algorithm",
+      "n_generations": 20,
+      "population_size": 30,
+      "n_evaluations": 600,
+      "n_runs": 3,
+      "min_s": 8.107480707999457,
+      "max_s": 8.754914916000416,
+      "mean_s": 8.486750458000037,
+      "median_s": 8.597855750000235,
+      "std_s": 0.3377144546140932,
+      "times_s": [
+        8.107480707999457,
+        8.597855750000235,
+        8.754914916000416
+      ]
+    }
+  }
+}

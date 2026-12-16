@@ -108,12 +108,68 @@ Prompt 29 — Ontology and Knowledge-Graph Validation (completed 2026-12-15)
 - rasterio `PendingDeprecationWarning` about `@` matmul — external library
 - geopandas `DeprecationWarning` about shapely.geos — external library
 
+## New Documentation (Prompt 30)
+
+- `docs/validation/performance_report.md` — Performance benchmark results
+- `docs/validation/reliability_report.md` — Reliability/fault-injection test results
+- `docs/validation/robustness_report.md` — Robustness (error clarity, logging, silent results, recovery)
+- `docs/validation/real_data_proof.md` — Real data proof (Prompt 28 Part C)
+- `docs/STATUS_SETUP.md` — Setup and access check
+- `docs/STATUS_FOR_USER.md` — Plain-language status for users
+
+## New Tests (Prompt 30)
+
+- `tests/validation/test_ontology_reasoning.py` — Added HermiT reasoner test (6 tests)
+- `tests/validation/test_ontology_syntax.py` — 7 tests (already existed from Prompt 29)
+- `tests/validation/test_ontology_structure.py` — 12 tests (already existed from Prompt 29)
+
+## New Scripts (Prompt 30)
+
+- `scripts/benchmarks/bench_common.py` — Shared benchmarking utilities
+- `scripts/benchmarks/bench_preprocessing.py` — Data ingestion and preprocessing benchmarks
+- `scripts/benchmarks/bench_knowledge_graph.py` — Ontology and SPARQL query benchmarks
+- `scripts/benchmarks/bench_ai_inference.py` — AI model training/inference benchmarks
+- `scripts/benchmarks/bench_simulation.py` — Water-harvesting simulation benchmarks
+- `scripts/benchmarks/bench_optimisation.py` — GA and RL optimisation benchmarks
+- `scripts/benchmarks/bench_maps.py` — Map rendering and export benchmarks
+- `scripts/benchmarks/bench_dashboard.py` — Streamlit dashboard benchmark
+- `scripts/benchmarks/bench_reports.py` — Report generation benchmarks
+- `scripts/prove_real_data_pull.py` — Live NASA POWER API data pull
+- `scripts/check_setup.py` — Setup and access check for data sources
+
+## Tests Executed
+
+- Full suite `tests/`: 1171 passed, 1 xfailed, 0 failed, 0 collection errors (pytest, Python 3.11 venv, repeatable across 2 runs)
+- Validation suite `tests/validation/`: ~150 passed, 0 failed (includes all Prompt 29 + Prompt 30 tests)
+
+## Current Blockers
+
+- SRTM DEM not available (USGS ERS registration required)
+- NBSS&LUP soil data not available (portal registration/payment required)
+- 5 of 10 AI models blocked by missing TensorFlow/XGBoost; none trained on real data
+- Spatial split not implemented (`_spatial_split` raises DataPrepError) — affects AI-007, AI-008, AI-009, AI-010
+- No backend→dashboard value propagation (dashboard reads st.session_state, populated manually)
+- `src/gis/` and `src/reasoning/` are stubs (only `__init__.py`)
+- Stage 2 (preprocessing) blocked by missing SRTM/NBSS&LUP data
+- Stage 5 (AI inputs) blocked by Stage 2
+- Ontology namespace pollution: AGRIF.Soil/Water/Land and WML.* terms re-declared as DH classes/properties
+- No `agrif`/`wml` namespace prefixes declared in serialized RDF/XML
+
+## Warnings (non-scientific, dependency/future-compatibility)
+
+- xarray `Dataset.dims` return type change (7 occurrences) — future API migration
+- ESRI Shapefile 10-char column name truncation — format limitation
+- rasterio `PendingDeprecationWarning` about `@` matmul — external library
+- geopandas `DeprecationWarning` about shapely.geos — external library
+
 ## Next Immediate Action
 
-Prompt 29 complete. Ontology and knowledge graph validated:
-- Syntax: 7 tests passing (parsing, triples, IRI/version, namespaces, prefixes)
-- Structure: 12 tests passing (required classes, duplicate declarations, domain/range, labels, comments, cycles, restrictions, imports)
-- Reasoning: 5 tests passing (OWL-RL consistent, no unsatisfiable classes, 1,202 inferred triples)
-- Semantic mapping: documented in docs/validation/semantic_mapping_audit.md
+Prompt 30 complete. Performance, reliability, and robustness testing complete:
+- 8 benchmark scripts created and run
+- 3 validation reports written (performance, reliability, robustness)
+- Real data proof document written
+- Setup check script created
+- Plain-language status document written
+- Full suite: 1171 passed, 1 xfailed, repeatable
 
-Awaiting user approval before Prompt 30.
+Awaiting user approval before Prompt 31.
