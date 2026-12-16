@@ -1,7 +1,5 @@
 # AI-Based Sustainable Water Harvesting Simulation for Dryland Areas of India
 
-MSc research project implementing the complete methodology from **MSc Thesis proposal 6.pdf**.
-
 ## Research Objective
 
 To simulate sustainable water harvesting practices in dryland areas of India using AI, open datasets, and ontologies. The project simulates and evaluates the impact of water harvesting structures (check dams, contour trenches, percolation tanks) to optimize water availability and sustainability in dryland regions.
