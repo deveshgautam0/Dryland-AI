@@ -3,15 +3,17 @@
 # Original research proposal (do not modify, but keep tracked)
 MSc Thesis proposal 6.pdf
 
-# Large raw datasets - never commit raw data
+# Large raw datasets - never commit data
 data/raw/*
 !data/raw/.gitkeep
 
 # Processed and generated data - large, do not commit
 data/processed/*
 data/outputs/*
+data/generated/*
 !data/processed/.gitkeep
 !data/outputs/.gitkeep
+!data/generated/.gitkeep
 
 # Virtual environments
 .venv/
