@@ -133,17 +133,22 @@ All 10 imports are declared. Whether the external ontology files are actually re
 
 ## 5. Level 3: Semantic Reasoning
 
-**Test file:** `tests/validation/test_ontology_reasoning.py` (5 tests, all passing)
+**Test file:** `tests/validation/test_ontology_reasoning.py` (6 tests, all passing)
 
-**Reasoner:** owlrl (OWL-RL semantics), version 7.6.2
+**Reasoners:** owlrl (OWL-RL semantics), version 7.6.2; HermiT (full OWL DL reasoner) via owlready2 0.51, Java Temurin 27.0.1.1
 
-**Note:** Java JRE is not available in this environment, so HermiT/Pellet full OWL DL reasoners cannot be run. owlrl implements OWL-RL (a rule-based subset of OWL 2 RL), which can detect some inconsistencies but cannot guarantee full OWL DL consistency.
+**Note:** owlrl implements OWL-RL (a rule-based subset of OWL 2 RL), which can detect some inconsistencies but cannot guarantee full OWL DL consistency. HermiT is a full OWL DL reasoner and provides stronger consistency guarantees.
 
 ### 5.1 Consistency
 
 **PASS** — The ontology is OWL-RL consistent:
 - No class (except `owl:Nothing` itself) is equivalent to `owl:Nothing`
 - No DH class is a subclass of `owl:Nothing` (no unsatisfiable classes)
+
+**HermiT (full OWL DL reasoner) confirmation:**
+- Ontology is consistent (no unsatisfiable classes)
+- No class is equivalent to `owl:Nothing` except `owl:Nothing` itself
+- No DH class is a subclass of `owl:Nothing`
 
 ### 5.2 Inferred Triples
 
@@ -183,7 +188,7 @@ Key inferred DH subclass relationships (non-reflexive):
 | Issue | Severity | Description |
 |-------|----------|-------------|
 | AGRIF/WaterML terms declared in DH namespace | Moderate | `AGRIF.Soil`, `AGRIF.Water`, `AGRIF.Land`, `WML.observationIdentifier`, `WML.phenomenonTime`, etc. are declared as classes/properties in the DH namespace, but their URIs belong to external vocabularies. This is namespace pollution — the ontology claims to define terms it doesn't own. |
-| CatchmentArea not declared | Low | SPARQL references `CatchmentArea` but only `Catchment` exists. No actual mismatch in query code. |
+| CatchmentArea not declared | Low | The project's example query references `:CatchmentArea`, but the ontology declares `Catchment`, not `CatchmentArea`. The actual SPARQL query code uses `dh:hasCatchment ?catchment`, which correctly matches `dh:Catchment`. No functional mismatch in the code, but the class name `CatchmentArea` referenced in documentation does not exist in the ontology. |
 | Properties with owl:Thing domain/range | Low | 33 properties have `owl:Thing` domain, 50 have `owl:Thing` range — provides minimal constraint. |
 | Duplicate labels | Low | 9 label groups shared between external vocabularies (SSN/SOSA/WaterML) and DH terms. |
 | SomeValuesFrom xsd:double | Low | `CheckDam` has restriction `someValuesFrom hasCheckDamHeight some xsd:double` — datatype as someValuesFrom target is unusual but valid. |
@@ -201,6 +206,7 @@ The `DrylandHarvesting.owl` ontology:
 - ✅ Declares itself as `owl:Ontology` with version 0.3.0
 - ✅ Declares all required classes (Catchment, CheckDam, RunoffVolume, RechargeRate)
 - ✅ Is OWL-RL consistent (no unsatisfiable classes)
+- ✅ Is HermiT-consistent (full OWL DL reasoner, no unsatisfiable classes)
 - ✅ Infers 1,202 additional triples through OWL-RL reasoning
 - ⚠️ Declares classes/properties in external namespaces (AGRIF, WaterML) — namespace pollution
 - ⚠️ Does not declare `agrif`/`wml` namespace prefixes in serialized RDF/XML
