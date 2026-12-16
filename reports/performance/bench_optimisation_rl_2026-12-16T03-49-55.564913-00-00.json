@@ -1,0 +1,58 @@
+{
+  "benchmark": "bench_optimisation_rl",
+  "timestamp": "2026-12-16T03:49:55.564913+00:00",
+  "git_commit": "d2265532c4a662e18079942c5400487046fca73b",
+  "result": {
+    "rl_ep5_steps5": {
+      "method": "reinforcement_learning",
+      "n_episodes": 5,
+      "max_steps_per_episode": 5,
+      "n_evaluations": 25,
+      "n_runs": 3,
+      "min_s": 0.020827583000027516,
+      "max_s": 0.02093629199953284,
+      "mean_s": 0.020896749999640935,
+      "median_s": 0.02092637499936245,
+      "std_s": 6.010525850320422e-05,
+      "times_s": [
+        0.020827583000027516,
+        0.02092637499936245,
+        0.02093629199953284
+      ]
+    },
+    "rl_ep10_steps10": {
+      "method": "reinforcement_learning",
+      "n_episodes": 10,
+      "max_steps_per_episode": 10,
+      "n_evaluations": 100,
+      "n_runs": 3,
+      "min_s": 0.07613279099950887,
+      "max_s": 0.07647904199984623,
+      "mean_s": 0.07625726366616921,
+      "median_s": 0.07615995799915254,
+      "std_s": 0.00019254540616131494,
+      "times_s": [
+        0.07613279099950887,
+        0.07615995799915254,
+        0.07647904199984623
+      ]
+    },
+    "rl_ep20_steps20": {
+      "method": "reinforcement_learning",
+      "n_episodes": 20,
+      "max_steps_per_episode": 20,
+      "n_evaluations": 400,
+      "n_runs": 3,
+      "min_s": 0.28949837500022113,
+      "max_s": 0.2925062500007698,
+      "mean_s": 0.29098087500036246,
+      "median_s": 0.2909380000000965,
+      "std_s": 0.001504395793655135,
+      "times_s": [
+        0.28949837500022113,
+        0.2909380000000965,
+        0.2925062500007698
+      ]
+    }
+  }
+}

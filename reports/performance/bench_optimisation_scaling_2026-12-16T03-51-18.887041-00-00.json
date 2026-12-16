@@ -1,0 +1,109 @@
+{
+  "benchmark": "bench_optimisation_scaling",
+  "timestamp": "2026-12-16T03:51:18.887041+00:00",
+  "git_commit": "d2265532c4a662e18079942c5400487046fca73b",
+  "result": {
+    "ga_gen10_pop20": {
+      "method": "genetic_algorithm",
+      "n_generations": 10,
+      "population_size": 20,
+      "n_evaluations": 200,
+      "n_runs": 3,
+      "min_s": 2.815123708000101,
+      "max_s": 2.9865310000004683,
+      "mean_s": 2.8880108610001116,
+      "median_s": 2.8623778749997655,
+      "std_s": 0.08853192879518243,
+      "times_s": [
+        2.815123708000101,
+        2.8623778749997655,
+        2.9865310000004683
+      ]
+    },
+    "ga_gen20_pop20": {
+      "method": "genetic_algorithm",
+      "n_generations": 20,
+      "population_size": 20,
+      "n_evaluations": 400,
+      "n_runs": 3,
+      "min_s": 4.949431000000004,
+      "max_s": 5.680146624999907,
+      "mean_s": 5.33378904166663,
+      "median_s": 5.371789499999977,
+      "std_s": 0.36683696280487865,
+      "times_s": [
+        4.949431000000004,
+        5.371789499999977,
+        5.680146624999907
+      ]
+    },
+    "ga_gen50_pop20": {
+      "method": "genetic_algorithm",
+      "n_generations": 50,
+      "population_size": 20,
+      "n_evaluations": 1000,
+      "n_runs": 3,
+      "min_s": 11.986295374999827,
+      "max_s": 12.275282583999797,
+      "mean_s": 12.131757249999888,
+      "median_s": 12.133693791000042,
+      "std_s": 0.14450333693268824,
+      "times_s": [
+        11.986295374999827,
+        12.133693791000042,
+        12.275282583999797
+      ]
+    },
+    "rl_ep10_steps10": {
+      "method": "reinforcement_learning",
+      "n_episodes": 10,
+      "max_steps_per_episode": 10,
+      "n_evaluations": 100,
+      "n_runs": 3,
+      "min_s": 0.07623775000047317,
+      "max_s": 0.07639149999977235,
+      "mean_s": 0.07631715266688843,
+      "median_s": 0.07632220800041978,
+      "std_s": 7.699956408291739e-05,
+      "times_s": [
+        0.07623775000047317,
+        0.07632220800041978,
+        0.07639149999977235
+      ]
+    },
+    "rl_ep20_steps10": {
+      "method": "reinforcement_learning",
+      "n_episodes": 20,
+      "max_steps_per_episode": 10,
+      "n_evaluations": 200,
+      "n_runs": 3,
+      "min_s": 0.15259775000049558,
+      "max_s": 0.1542496249994656,
+      "mean_s": 0.15342069433336292,
+      "median_s": 0.15341470800012758,
+      "std_s": 0.0008259537700106166,
+      "times_s": [
+        0.15259775000049558,
+        0.15341470800012758,
+        0.1542496249994656
+      ]
+    },
+    "rl_ep50_steps10": {
+      "method": "reinforcement_learning",
+      "n_episodes": 50,
+      "max_steps_per_episode": 10,
+      "n_evaluations": 500,
+      "n_runs": 3,
+      "min_s": 0.37655508299940266,
+      "max_s": 0.38062708399957046,
+      "mean_s": 0.3784970556665333,
+      "median_s": 0.37830900000062684,
+      "std_s": 0.002042503791049491,
+      "times_s": [
+        0.37655508299940266,
+        0.37830900000062684,
+        0.38062708399957046
+      ]
+    }
+  }
+}

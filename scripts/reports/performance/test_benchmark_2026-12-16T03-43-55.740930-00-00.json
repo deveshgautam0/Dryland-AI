@@ -1,0 +1,8 @@
+{
+  "benchmark": "test_benchmark",
+  "timestamp": "2026-12-16T03:43:55.740930+00:00",
+  "git_commit": "d2265532c4a662e18079942c5400487046fca73b",
+  "result": {
+    "test": "value"
+  }
+}
