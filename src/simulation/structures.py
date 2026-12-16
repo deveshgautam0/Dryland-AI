@@ -687,7 +687,7 @@ def create_check_dam(
     design_life_years: int | None = None,
     width_m: float | None = None,
     length_m: float | None = None,
-) -> CheckDam:
+    ) -> CheckDam:
     """Create a CheckDam with estimated storage capacity.
 
     Storage capacity estimated from catchment area and dam height using
@@ -718,15 +718,20 @@ def create_check_dam(
     design_life_years : int, optional
         Design life in years.
     width_m : float, optional
-        Dam crest width [m].
-    length_m : float, optional
-        Dam length [m].
 
-    Returns
-    -------
-    CheckDam
-        Configured check dam structure.
+    Raises
+    ------
+    ValueError
+        If catchment_area_m2 or dam_height_m is not positive.
     """
+    if catchment_area_m2 <= 0:
+        raise ValueError(
+            f"catchment_area_m2 must be positive, got {catchment_area_m2}"
+        )
+    if dam_height_m <= 0:
+        raise ValueError(
+            f"dam_height_m must be positive, got {dam_height_m}"
+        )
     storage_m3 = check_dam_storage_m3(
         catchment_area_m2, dam_height_m,
         trap_efficiency if trap_efficiency is not None

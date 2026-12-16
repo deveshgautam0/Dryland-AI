@@ -140,6 +140,9 @@ class ReportGenerator:
         ReportOutput
             Complete report output with all sections and exported files.
         """
+        if not report_id or not report_id.strip():
+            raise ValueError("report_id must be a non-empty string")
+
         self.logger.info("Generating report: %s", report_id)
 
         # Build report sections
@@ -668,7 +671,7 @@ def generate_report(
     limitations: list[str] | None = None,
     output_dir: str | Path | None = None,
 ) -> ReportOutput:
-    """Convenience function to generate a simulation report.
+    """Generate a comprehensive simulation report.
 
     Parameters
     ----------
@@ -683,7 +686,7 @@ def generate_report(
     study_area_info : dict, optional
         Study-area information.
     dataset_sources : dict, optional
-        Dataset sources and coverage.
+        Dataset sources and coverage information.
     input_assumptions : dict, optional
         Input assumptions.
     structure_details : dict, optional
@@ -691,15 +694,18 @@ def generate_report(
     ai_model_outputs : dict, optional
         AI model outputs.
     limitations : list of str, optional
-        Documented limitations.
+        Documented limitations and uncertainty.
     output_dir : str or Path, optional
-        Output directory for the report.
+        Output directory for report files.
 
     Returns
     -------
     ReportOutput
-        Complete report output.
+        Complete report output with all sections and metadata.
     """
+    if not report_id or not report_id.strip():
+        raise ValueError("report_id must be a non-empty string")
+
     generator = ReportGenerator(output_dir=output_dir)
     return generator.generate_report(
         report_id=report_id,

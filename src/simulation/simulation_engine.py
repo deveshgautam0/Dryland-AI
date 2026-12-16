@@ -152,6 +152,11 @@ class SimulationInputs:
                 f"Initial moisture fraction must be in [0, 1], "
                 f"got {self.initial_soil_moisture_fraction}"
             )
+        if not isinstance(self.soil_group, SoilGroup):
+            raise ValueError(
+                f"soil_group must be a SoilGroup enum value, "
+                f"got {type(self.soil_group).__name__}: {self.soil_group}"
+            )
 
     @property
     def n_steps(self) -> int:

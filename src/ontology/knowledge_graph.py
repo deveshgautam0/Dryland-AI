@@ -111,10 +111,10 @@ class KnowledgeGraph:
             If the file cannot be loaded.
         """
         try:
-            self.graph.parse(str(file_path), format="xml")
+            self.graph.parse(str(ontology_path), format="xml")
         except Exception as exc:
             raise KnowledgeGraphError(
-                f"Failed to load ontology from {file_path}: {exc}"
+                f"Failed to load ontology from {ontology_path}: {exc}"
             ) from exc
 
     def add_triple(
