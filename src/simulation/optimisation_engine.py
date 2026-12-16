@@ -310,6 +310,18 @@ class GeneticAlgorithmOptimiser:
         random_seed: int = 42,
         budget_inr: float = DEFAULT_BUDGET_INR,
     ) -> None:
+        if population_size <= 0:
+            raise ValueError(
+                f"population_size must be positive, got {population_size}"
+            )
+        if generations <= 0:
+            raise ValueError(
+                f"generations must be positive, got {generations}"
+            )
+        if budget_inr < 0:
+            raise ValueError(
+                f"budget_inr must be non-negative, got {budget_inr}"
+            )
         self.problem = problem
         self.evaluator = evaluator
         self.population_size = population_size
@@ -739,6 +751,18 @@ class ReinforcementLearningOptimiser:
         budget_inr: float = DEFAULT_BUDGET_INR,
         random_seed: int = 42,
     ) -> None:
+        if n_episodes <= 0:
+            raise ValueError(
+                f"n_episodes must be positive, got {n_episodes}"
+            )
+        if max_steps_per_episode <= 0:
+            raise ValueError(
+                f"max_steps_per_episode must be positive, got {max_steps_per_episode}"
+            )
+        if budget_inr < 0:
+            raise ValueError(
+                f"budget_inr must be non-negative, got {budget_inr}"
+            )
         self.problem = problem
         self.evaluator = evaluator
         self.learning_rate = learning_rate

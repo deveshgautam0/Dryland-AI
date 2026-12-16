@@ -59,6 +59,16 @@ class CommonPipeline:
     ) -> None:
         self.logger = get_logger(__name__)
 
+        # Validate target CRS
+        try:
+            from pyproj import CRS
+
+            CRS.from_user_input(target_crs)
+        except Exception as exc:
+            raise ValueError(
+                f"Invalid target CRS: {target_crs}. Error: {exc}"
+            ) from exc
+
         self.target_crs = target_crs
 
         if output_dir is None:
@@ -95,7 +105,12 @@ class CommonPipeline:
         dict
             CRS validation results.
         """
-        source_crs_str = str(gdf.crs) if gdf.crs is not None else None
+        if gdf.crs is None:
+            raise ValueError(
+                "GeoDataFrame has no CRS set. Assign a CRS before calling validate_crs()."
+            )
+
+        source_crs_str = str(gdf.crs)
 
         result = {
             "source_crs": source_crs_str,
@@ -132,13 +147,9 @@ class CommonPipeline:
             Reprojected GeoDataFrame.
         """
         if gdf.crs is None:
-            self.logger.warning(
-                "GeoDataFrame has no CRS; cannot reproject. "
-                "Setting CRS to %s without transformation.",
-                self.target_crs,
+            raise ValueError(
+                "GeoDataFrame has no CRS set. Assign a CRS before calling reproject_gdf()."
             )
-            gdf = gdf.set_crs(self.target_crs)
-            return gdf
 
         if str(gdf.crs) != self.target_crs:
             self.logger.info(
@@ -340,13 +351,9 @@ class CommonPipeline:
         aligned = []
         for i, df in enumerate(dfs):
             if date_column not in df.columns:
-                self.logger.warning(
-                    "DataFrame %d missing date column; skipping alignment",
-                    i,
+                raise ValueError(
+                    f"DataFrame {i} missing required date column '{date_column}'"
                 )
-                aligned.append(df)
-                continue
-
             df_copy = df.copy()
             df_copy[date_column] = pd.to_datetime(
                 df_copy[date_column], errors="coerce"

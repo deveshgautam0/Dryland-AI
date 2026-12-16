@@ -58,7 +58,11 @@ class IMDClient:
         else:
             self.data_dir = Path(data_dir)
 
-        ensure_directory(self.data_dir)
+        if not self.data_dir.exists():
+            raise IMDClientError(
+                f"IMD data directory does not exist: {self.data_dir}. "
+                "Download IMD data first or place .grd files in this directory."
+            )
 
         self.logger.info(
             "IMDClient initialized: data_dir=%s, var_type=%s",
