@@ -165,7 +165,6 @@ class MapExporter:
                 bbox_inches="tight",
                 metadata={
                     "Title": "Dryland Water Harvesting Map",
-                    "Description": description,
                     "Creator": "Dryland Water Harvesting Project",
                 },
             )

@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Optional
 
-from pydantic import BaseModel, Field, validator
+from pydantic import BaseModel, Field, field_validator
 
 
 class DatasetMetadata(BaseModel):
@@ -63,7 +63,7 @@ class DatasetMetadata(BaseModel):
         None, description="True if this is a raw (unchanged) dataset"
     )
 
-    @validator("download_date")
+    @field_validator("download_date")
     def _validate_download_date(cls, v: str) -> str:
         """Ensure download_date is a valid ISO-8601 date."""
         try:
@@ -72,7 +72,7 @@ class DatasetMetadata(BaseModel):
             raise ValueError(f"download_date must be ISO-8601 format, got: {v}") from exc
         return v
 
-    @validator("crs")
+    @field_validator("crs")
     def _validate_crs(cls, v: Optional[str]) -> Optional[str]:
         """Ensure CRS is non-empty if provided."""
         if v is not None and v.strip() == "":
