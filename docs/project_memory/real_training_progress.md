@@ -21,7 +21,8 @@ Branch: `real-training` | Base commit: `52303da` | Tag: `real-training-start`
 ## Data fixes F0 to F7
 
 - [x] Phase F0: Safety and provenance corrections (evidence files in reports/training/, sidecar date fix, description UNVERIFIED, corrections list, checksum match, provenance tests + full suite x2 identical: 1345 passed/1 skipped/1 xfailed/0 failed)
-- [ ] Phase F1: Station coordinates (cgwb_station_locations.csv + metadata, 8 unexplained stations tested, coord_status column, test_station_coordinates.py)
+- [x] Phase F0: Safety and provenance corrections (evidence files in reports/training/, sidecar date fix, description UNVERIFIED, corrections list, checksum match, provenance tests + full suite x2 identical: 1345 passed/1 skipped/1 xfailed/0 failed)
+- [x] Phase F1: Station coordinates (cgwb_station_locations.csv + metadata, 8 unexplained stations tested, coord_status column, test_station_coordinates.py) — COMPLETE
 - [ ] Phase F2: Level sign meaning (level_sign_method.md decision rule, rain-response test, seasonal test, per-station decision, data_provider_query.md, level_sign_findings.md, test_sign_logic.py)
 - [ ] Phase F3: QC of groundwater data (src/training/cgwb_qc.py, docs/training/qc_rules.md, data/processed/cgwb_clean_daily.csv, reports/training/cgwb_qc_summary.csv, test_cgwb_qc.py, mutation checks + audit)
 - [ ] Phase F4: Fill rainfall/temperature gap 2022–2025 (IMD imdlib + NASA POWER, cell de-dup, provenance, cross-check, station_forcing_daily.csv, cell-sharing report, tests + audit)
