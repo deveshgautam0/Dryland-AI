@@ -917,3 +917,4 @@ def test_ontology_summary(ontology_graph: Graph) -> None:
     print(f"Object properties: {len(obj_props)}")
     print(f"Datatype properties: {len(dt_props)}")
     print(f"{'='*60}")
+    assert len(classes) > 0, "Ontology should declare at least one class"

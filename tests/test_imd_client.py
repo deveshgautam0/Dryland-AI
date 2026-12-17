@@ -76,7 +76,7 @@ def test_client_invalid_var_type() -> None:
 
 def test_validate_date_range_valid(imd_client: IMDClient) -> None:
     """validate_date_range should accept valid ranges."""
-    imd_client.validate_date_range(2020, 2022)
+    assert imd_client.validate_date_range(2020, 2022) is None
 
 
 def test_validate_date_range_start_after_end(imd_client: IMDClient) -> None:

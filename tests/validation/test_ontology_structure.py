@@ -92,6 +92,7 @@ def test_no_duplicate_class_declarations():
 def test_properties_have_domain_and_range():
     """Object and datatype properties should have domain and range."""
     g = _load_graph()
+    assert len(g) > 0, "Ontology graph must load"
     missing_domain = []
     missing_range = []
     for s, p, o in g:
@@ -107,6 +108,22 @@ def test_properties_have_domain_and_range():
                 missing_domain.append(str(prop_uri))
             if not has_range:
                 missing_range.append(str(prop_uri))
+    dh_props = [
+        str(s)
+        for s, p, o in g
+        if p == RDF.type
+        and o in (OWL.ObjectProperty, OWL.DatatypeProperty)
+        and str(s).startswith(str(DH))
+    ]
+    for prop_uri in dh_props:
+        has_domain = any(
+            s2 == prop_uri and p2 == RDFS.domain for s2, p2, o2 in g
+        )
+        has_range = any(
+            s2 == prop_uri and p2 == RDFS.range for s2, p2, o2 in g
+        )
+        assert has_domain, f"DH property {prop_uri} missing domain"
+        assert has_range, f"DH property {prop_uri} missing range"
     if missing_domain:
         print(f"\nProperties without domain: {missing_domain}")
     if missing_range:
@@ -122,6 +139,7 @@ def test_properties_have_domain_and_range():
 def test_domain_range_point_to_existing_classes():
     """Domain and range values should point to declared classes."""
     g = _load_graph()
+    assert len(g) > 0, "Ontology graph must load"
     declared_classes = set(
         str(s) for s, p, o in g if p == RDF.type and o == OWL.Class
     )
@@ -149,6 +167,7 @@ def test_domain_range_point_to_existing_classes():
 def test_no_duplicate_labels():
     """No two classes/properties should have the same rdfs:label."""
     g = _load_graph()
+    assert len(g) > 0, "Ontology graph must load"
     labels = {}
     for s, p, o in g:
         if p == RDFS.label:
@@ -198,6 +217,7 @@ def test_no_subclass_cycles():
 def test_restrictions_reference_declared_terms():
     """OWL Restrictions should reference declared classes and properties."""
     g = _load_graph()
+    assert len(g) > 0, "Ontology graph must load"
     declared_classes = set(
         str(s) for s, p, o in g if p == RDF.type and o == OWL.Class
     )
@@ -241,6 +261,7 @@ def test_owl_imports_entries():
 def test_classes_have_labels():
     """Classes should have rdfs:labels."""
     g = _load_graph()
+    assert len(g) > 0, "Ontology graph must load"
     missing_labels = []
     for s, p, o in g:
         if p == RDF.type and o == OWL.Class:
@@ -249,6 +270,22 @@ def test_classes_have_labels():
             )
             if not has_label:
                 missing_labels.append(str(s))
+    core_classes = [
+        str(DH.Catchment),
+        str(DH.CheckDam),
+        str(DH.RunoffVolume),
+        str(DH.RechargeRate),
+    ]
+    for cls_uri in core_classes:
+        assert cls_uri in {
+            str(s)
+            for s, p, o in g
+            if p == RDF.type and o == OWL.Class
+        }, f"Core class {cls_uri} must be declared"
+        has_label = any(
+            s2 == cls_uri and p2 == RDFS.label for s2, p2, o2 in g
+        )
+        assert has_label, f"Core class {cls_uri} must have rdfs:label"
     if missing_labels:
         print(f"\nClasses without labels: {missing_labels}")
     print(f"\nClasses without labels: {len(missing_labels)}")
@@ -257,6 +294,7 @@ def test_classes_have_labels():
 def test_properties_have_labels():
     """Properties should have rdfs:labels."""
     g = _load_graph()
+    assert len(g) > 0, "Ontology graph must load"
     missing_labels = []
     for s, p, o in g:
         if p == RDF.type and o in (OWL.ObjectProperty, OWL.DatatypeProperty):
@@ -265,6 +303,18 @@ def test_properties_have_labels():
             )
             if not has_label:
                 missing_labels.append(str(s))
+    core_props = [str(DH.hasFeatureOfInterest), str(DH.observes), str(DH.hasResult)]
+    declared_props = {
+        str(s)
+        for s, p, o in g
+        if p == RDF.type and o in (OWL.ObjectProperty, OWL.DatatypeProperty)
+    }
+    for prop_uri in core_props:
+        if prop_uri in declared_props:
+            has_label = any(
+                s2 == prop_uri and p2 == RDFS.label for s2, p2, o2 in g
+            )
+            assert has_label, f"Core property {prop_uri} must have rdfs:label"
     if missing_labels:
         print(f"\nProperties without labels: {missing_labels}")
     print(f"\nProperties without labels: {len(missing_labels)}")

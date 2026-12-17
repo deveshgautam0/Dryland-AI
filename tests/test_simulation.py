@@ -285,6 +285,36 @@ class TestStructureStorage:
         with pytest.raises(ValueError):
             check_dam_storage_m3(1000.0, 2.0, trap_efficiency=-0.1)
 
+    def test_check_dam_storage_includes_trap_efficiency(self) -> None:
+        """check_dam_storage_m3 must multiply by trap_efficiency (hand-worked)."""
+        # 10000 m2 * 3.0 m * 0.6 trap_efficiency = 18000 m3
+        v = check_dam_storage_m3(10000.0, 3.0, trap_efficiency=0.6)
+        assert v == pytest.approx(18000.0)
+
+    def test_available_capacity_clamps_at_zero(self) -> None:
+        """available_capacity_m3 must never be negative (clamps at zero)."""
+        params = StructureParameters(
+            structure_id="cd_cap",
+            structure_type="check_dam",
+            catchment_area_m2=10000.0,
+            storage_capacity_m3=500.0,
+        )
+        cd = CheckDam(params)
+        cd.current_storage_m3 = 800.0  # over capacity
+        assert cd.available_capacity_m3 == 0.0
+        assert cd.is_full is True
+
+    def test_fill_ratio_zero_capacity_returns_zero(self) -> None:
+        """fill_ratio with zero storage capacity returns 0.0 (guards divide-by-zero)."""
+        params = StructureParameters(
+            structure_id="cd_zero",
+            structure_type="check_dam",
+            catchment_area_m2=10000.0,
+            storage_capacity_m3=0.0,
+        )
+        cd = CheckDam(params)
+        assert cd.fill_ratio == 0.0
+
     def test_farm_pond_storage_positive(self) -> None:
         """Farm pond storage should be positive."""
         v = farm_pond_storage_m3(500.0, 3.0)

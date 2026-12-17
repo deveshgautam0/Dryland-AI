@@ -174,7 +174,8 @@ class TestPythonDependencies:
             import streamlit
         except ImportError:
             pytest.fail("Streamlit not installed - required for dashboard (VIS-003)")
-        assert streamlit.__version__ is not None
+        assert isinstance(streamlit.__version__, str)
+        assert len(streamlit.__version__) > 0
 
     def test_streamlit_version(self):
         """Streamlit version meets minimum requirement."""
@@ -301,26 +302,26 @@ class TestIntegrationWithExistingModules:
         """simulation_engine can be imported (deployment dependency)."""
         try:
             from src.simulation.simulation_engine import WaterHarvestingSimulationEngine
-            assert WaterHarvestingSimulationEngine is not None
         except ImportError as e:
             pytest.fail(f"simulation_engine not importable: {e}")
+        assert callable(WaterHarvestingSimulationEngine)
 
     def test_visualization_importable(self):
         """visualization modules can be imported."""
         try:
             from src.visualization import GeospatialVisualizer, MapExporter
-            assert GeospatialVisualizer is not None
-            assert MapExporter is not None
         except ImportError as e:
             pytest.fail(f"visualization modules not importable: {e}")
+        assert callable(GeospatialVisualizer)
+        assert callable(MapExporter)
 
     def test_dashboard_importable(self):
         """dashboard can be imported."""
         try:
             from src.dashboard.app import main
-            assert main is not None
         except ImportError as e:
             pytest.fail(f"dashboard not importable: {e}")
+        assert callable(main)
 
 
 class TestReproducibility:
