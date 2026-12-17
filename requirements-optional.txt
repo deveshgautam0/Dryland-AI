@@ -2,9 +2,11 @@
 # Install only as needed: pip install -r requirements-optional.txt
 
 # Deep learning (TensorFlow, per proposal Section 4 / Page 2 tools)
-# Installed versions: tensorflow==2.16.2, keras==3.16.0
+# Installed versions: tensorflow==2.16.2, keras==3.3.3
+# Keras MUST be <3.4 for model.save() to work on this platform
+# (Keras 3.16 raises ValueError: NoneType copy mode not allowed).
 tensorflow==2.16.2
-keras==3.16.0
+keras>=3.0,<3.4
 
 # Alternative: PyTorch (if TensorFlow not preferred)
 # torch>=2.1.0,<2.4
