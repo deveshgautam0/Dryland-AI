@@ -18,10 +18,19 @@ Branch: `real-training` | Base commit: `52303da` | Tag: `real-training-start`
 - [ ] Phase T8: Integrate real-trained models into the pipeline (model registry, pipeline real-mode guard, dashboard/report numbers, real-data-proof tests)
 - [ ] Phase T9: Tests, documents and records (audit + mutation, model cards, data card, claims register, requirements matrix, STATUS_FOR_USER, final runs x2)
 
-## Notes
+## Data fixes F0 to F7
 
-- User input block is blank (study area, bounding box, period, Task C choice, specific yield). Will need user input at Phase T1/T6 or earlier if blocking.
-- Existing Shimla files are real but not dryland — used ONLY as "PIPELINE DEMO, NOT DRYLAND" until dryland data exists.
+- [x] Phase F0: Safety and provenance corrections (evidence files in reports/training/, sidecar date fix, description UNVERIFIED, corrections list, checksum match, provenance tests + full suite x2 identical: 1345 passed/1 skipped/1 xfailed/0 failed)
+- [ ] Phase F1: Station coordinates (cgwb_station_locations.csv + metadata, 8 unexplained stations tested, coord_status column, test_station_coordinates.py)
+- [ ] Phase F2: Level sign meaning (level_sign_method.md decision rule, rain-response test, seasonal test, per-station decision, data_provider_query.md, level_sign_findings.md, test_sign_logic.py)
+- [ ] Phase F3: QC of groundwater data (src/training/cgwb_qc.py, docs/training/qc_rules.md, data/processed/cgwb_clean_daily.csv, reports/training/cgwb_qc_summary.csv, test_cgwb_qc.py, mutation checks + audit)
+- [ ] Phase F4: Fill rainfall/temperature gap 2022–2025 (IMD imdlib + NASA POWER, cell de-dup, provenance, cross-check, station_forcing_daily.csv, cell-sharing report, tests + audit)
+- [ ] Phase F5: How much usable data (coverage table per year/season, monsoon seasons per station, split designs, verdict table, split_design.md, task_definitions update)
+- [ ] Phase F6: Dryland dataset screening (NWIC CKAN for dryland states, sample downloads under 50 MB, aridity criterion, dryland_candidates.md, rankings)
+- [ ] Phase F7: Specific yield and Task C label source (parameter_sources.md, site-selection guidelines, decisions_needed.md)
+
+## After F7
+Report state of each of the eight problems: fixed / partly fixed / waiting for user. Update docs/STATUS_FOR_USER.md in plain language. Do not begin Phase T2 until the user confirms study area, level-sign answer, and Task C option.
 
 ## T0 Keras saving decision (RESOLVED)
 
@@ -30,4 +39,9 @@ Branch: `real-training` | Base commit: `52303da` | Tag: `real-training-start`
 - Decision: pin `tensorflow==2.16.2`, `keras>=3.0,<3.4` (tested 3.3.3) in requirements-optional.txt and environment.yml.
 - Code change: replaced `tf.train_Checkpoint` + sidecar workaround in TensorFlowModelBase.save/load with standard Keras `.keras` save + sidecar joblib for scaler/metadata. save() appends `.keras` extension when caller passes a bare path.
 - Full suite after change: 1345 passed, 1 skipped (Docker), 1 xfailed, 0 failed (identical x2).
+
+## Notes
+
+- User input block is blank (study area, bounding box, period, Task C choice, specific yield). Will need user input at Phase T1/T6 or earlier if blocking.
+- Existing Shimla files are real but not dryland — used ONLY as "PIPELINE DEMO, NOT DRYLAND" until dryland data exists.
 

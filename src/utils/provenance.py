@@ -53,6 +53,8 @@ class ProvenanceRecord:
     temporal_extent: dict[str, str]  # {start_date, end_date}
     variables_and_units: dict[str, str]  # {variable: unit}
     verified_real: bool = False
+    corrections: list[dict] = field(default_factory=list)
+    data_checksum_verified: dict | None = None
 
 
 @dataclass
