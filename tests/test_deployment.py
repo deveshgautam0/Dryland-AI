@@ -13,12 +13,14 @@ Covers:
 All tests use synthetic/test infrastructure — no genuine data required.
 """
 
+
 import os
 import subprocess
 import tempfile
 from pathlib import Path
 
 import pytest
+pytestmark = [pytest.mark.unit]
 import yaml
 
 # Project root is two levels up from tests/

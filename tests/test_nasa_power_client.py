@@ -4,12 +4,14 @@ All tests use MOCKED API responses - no actual NASA POWER API calls are made.
 NASA POWER data access is unverified (see docs/data_sources.md).
 """
 
+
 from __future__ import annotations
 
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
+pytestmark = [pytest.mark.unit]
 import requests
 
 from src.data_acquisition.nasa_power_client import (

@@ -10,9 +10,11 @@ Tests cover:
 - Invalid input handling
 """
 
+
 from pathlib import Path
 
 import pytest
+pytestmark = [pytest.mark.unit]
 from rdflib import Graph, Namespace, RDF, RDFS, OWL, XSD, Literal, URIRef
 
 from src.ontology.knowledge_graph import (

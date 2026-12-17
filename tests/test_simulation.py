@@ -15,8 +15,10 @@ Covers:
 - Negative/out-of-range detection
 """
 
+
 from datetime import datetime
 import pytest
+pytestmark = [pytest.mark.unit]
 
 from src.simulation.optimisation import (
     Constraint,

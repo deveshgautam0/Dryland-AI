@@ -10,12 +10,14 @@ All tests use synthetic test fixtures — clearly labeled as such.
 No performance results are presented as real-world model performance.
 """
 
+
 import json
 import os
 import tempfile
 from pathlib import Path
 import numpy as np
 import pytest
+pytestmark = [pytest.mark.unit]
 import rasterio
 from rasterio.transform import from_bounds
 from shapely.geometry import Point

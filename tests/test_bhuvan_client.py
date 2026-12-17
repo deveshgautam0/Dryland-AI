@@ -4,12 +4,14 @@ All tests use MOCKED API responses - no actual Bhuvan WMS API calls are made.
 Bhuvan data access is partially verified (see docs/data_sources.md).
 """
 
+
 from __future__ import annotations
 
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
+pytestmark = [pytest.mark.unit]
 import requests
 
 from src.data_acquisition.bhuvan_client import (

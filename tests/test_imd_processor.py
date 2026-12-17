@@ -14,6 +14,7 @@ Tests cover:
 - Invalid input handling
 """
 
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -22,6 +23,7 @@ from unittest.mock import MagicMock
 import numpy as np
 import pandas as pd
 import pytest
+pytestmark = [pytest.mark.unit]
 import xarray as xr
 
 from src.data_acquisition.imd_client import IMDClient

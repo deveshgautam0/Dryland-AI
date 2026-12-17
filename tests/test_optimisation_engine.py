@@ -18,9 +18,11 @@ All tests use synthetic test data only — clearly marked as test fixtures.
 No performance results are presented as real-world model performance.
 """
 
+
 import os
 import tempfile
 import pytest
+pytestmark = [pytest.mark.unit]
 import numpy as np
 
 from src.models.ai_architecture import get_model_config

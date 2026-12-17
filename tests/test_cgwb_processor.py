@@ -13,6 +13,7 @@ Tests cover:
 - Invalid input handling
 """
 
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -20,6 +21,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pytest
+pytestmark = [pytest.mark.unit]
 import xarray as xr
 
 from src.data_acquisition.cgwb_processor import (
