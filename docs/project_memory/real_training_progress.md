@@ -21,7 +21,6 @@ Branch: `real-training` | Base commit: `52303da` | Tag: `real-training-start`
 ## Data fixes F0 to F7
 
 - [x] Phase F0: Safety and provenance corrections (evidence files in reports/training/, sidecar date fix, description UNVERIFIED, corrections list, checksum match, provenance tests + full suite x2 identical: 1345 passed/1 skipped/1 xfailed/0 failed)
-- [x] Phase F0: Safety and provenance corrections (evidence files in reports/training/, sidecar date fix, description UNVERIFIED, corrections list, checksum match, provenance tests + full suite x2 identical: 1345 passed/1 skipped/1 xfailed/0 failed)
 - [x] Phase F1: Station coordinates (cgwb_station_locations.csv + metadata, 8 unexplained stations tested, coord_status column, test_station_coordinates.py) — COMPLETE
 - [ ] Phase F2: Level sign meaning (level_sign_method.md decision rule, rain-response test, seasonal test, per-station decision, data_provider_query.md, level_sign_findings.md, test_sign_logic.py)
 - [ ] Phase F3: QC of groundwater data (src/training/cgwb_qc.py, docs/training/qc_rules.md, data/processed/cgwb_clean_daily.csv, reports/training/cgwb_qc_summary.csv, test_cgwb_qc.py, mutation checks + audit)
@@ -29,6 +28,15 @@ Branch: `real-training` | Base commit: `52303da` | Tag: `real-training-start`
 - [ ] Phase F5: How much usable data (coverage table per year/season, monsoon seasons per station, split designs, verdict table, split_design.md, task_definitions update)
 - [ ] Phase F6: Dryland dataset screening (NWIC CKAN for dryland states, sample downloads under 50 MB, aridity criterion, dryland_candidates.md, rankings)
 - [ ] Phase F7: Specific yield and Task C label source (parameter_sources.md, site-selection guidelines, decisions_needed.md)
+
+## Dashboard fixes D0 to D5
+
+- [ ] Phase D0: Safety and facts (branch/dashboard tag, warning text locations, dashboard page audit table, provenance verification, docs/validation/dashboard_data_audit.md)
+- [ ] Phase D1: Truthful data status (generated, not typed) — src/utils/data_status.py, banner generation, replace hard-coded warnings, show status on every page, integration tests, mutations + audit
+- [ ] Phase D2: A real-data demo mode — data-mode selector, real-mode availability guard, run records, NOT AVAILABLE messages, tests
+- [ ] Phase D3: Parameter registry and verified sources — configs/parameters.yaml, status badges, sensitivity table, dashboard panel, tests, docs
+- [ ] Phase D4: TD-001 watershed selection (options only) — decision entry, user action list, watershed_plan.md
+- [ ] Phase D5: Verify and record — full suite x2 + audit + mutation, STATUS_FOR_USER update, requirements matrix correction, exact user steps, commit on dashboard-real-data
 
 ## After F7
 Report state of each of the eight problems: fixed / partly fixed / waiting for user. Update docs/STATUS_FOR_USER.md in plain language. Do not begin Phase T2 until the user confirms study area, level-sign answer, and Task C option.
