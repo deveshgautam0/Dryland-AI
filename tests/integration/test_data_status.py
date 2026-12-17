@@ -232,7 +232,7 @@ def test_real_and_verified_vs_found(tmp_path, monkeypatch):
             # If real_and_verified is used, this source should NOT be included
             assert imd_in_status[0].real_and_verified is False
     finally:
-        monkeypatch.setattr(ds_module, 'load_provenance', original_load)
+        monkeypatch.undo()
 
 def test_verified_real_requires_both_conditions(tmp_path, monkeypatch):
     """verified_real should be True only when both verified_real=True and
@@ -288,7 +288,7 @@ def test_verified_real_requires_both_conditions(tmp_path, monkeypatch):
             f"With 'and', expected 0 verified sources, got {status.real_source_count}"
         )
     finally:
-        monkeypatch.setattr(ds_module, 'load_provenance', original_load)
+        monkeypatch.undo()
 
 def test_banner_changes_with_data_mode(tmp_path, monkeypatch):
     """Banner text should change when data_mode changes. Tests M17 mutation."""
