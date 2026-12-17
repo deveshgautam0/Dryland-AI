@@ -1,12 +1,36 @@
 """Regression tests for hydrological simulation water-balance calculations.
 
-These tests use fixed baseline values computed from synthetic fixtures to
-detect regressions in hydrological calculations. All data is SYNTHETIC
-test data — never real observations.
+All data is SYNTHETIC test data — never real observations.
 
-Baseline values are computed once and stored here as expected values.
-Any change to hydrological equations should be verified against these
-baselines before being accepted.
+Expected values are HAND-WORKED from the synthetic inputs (arithmetic shown in
+comments), never copied from the code's own output.
+
+Inputs
+------
+rainfall_series_mm = [10, 20, 15, 5, 25, 8, 12]   (sum = 95 mm)
+et_series_mm       = [2, 3, 2, 1, 5, 1.5, 2.5]
+soil_group = SoilGroup.C, land_use = "agricultural", condition "fair"
+  -> SCS Curve Number CN = 78  (cn_for_soil_land_use table, water_balance.py:760)
+catchment_area_m2 = 10000, dam_height_m = 3.0, trap_efficiency = 0.6
+
+SCS-CN (USDA NRCS TR-55 1986):
+  S  = (1000/CN - 10) inches * 25.4 = (1000/78 - 10)*25.4 = 71.641 mm
+  Ia = 0.2 * S = 14.328 mm
+  Q  = (P - Ia)^2 / (P - Ia + S)  if P > Ia, else 0
+
+Per-step runoff (mm):
+  P=10  -> 0        (P <= Ia)
+  P=20  -> (20-14.328)^2 / (20-14.328 + 71.641) = 0.4161
+  P=15  -> (15-14.328)^2 / (15-14.328 + 71.641) = 0.00624
+  P=5   -> 0        (P <= Ia)
+  P=25  -> (25-14.328)^2 / (25-14.328 + 71.641) = 1.3836
+  P=8   -> 0        (P <= Ia)
+  P=12  -> 0        (P <= Ia)
+total_runoff_mm = 0 + 0.4161 + 0.00624 + 0 + 1.3836 + 0 + 0 = 1.8059 mm
+
+Runoff volume = 1.8059 mm * 10000 m2 / 1000 = 18.059 m3
+Check-dam retained storage = runoff volume * trap_efficiency
+  = 18.059 * 0.6 = 10.835 m3  (total_storage_m3)
 """
 
 import pytest
@@ -20,12 +44,10 @@ from src.simulation.water_balance import SoilGroup
 
 pytestmark = [pytest.mark.validation, pytest.mark.regression]
 
-# Baseline values computed with seed=42, catchment_area=10000 m2,
-# soil_group=C, land_use=agricultural, check dam height=3.0m
-
-BASELINE_TOTAL_RAINFALL_MM = 90.0
-BASELINE_TOTAL_RUNOFF_MM = 27.0
-BASELINE_TOTAL_STORAGE_M3 = 500.0
+# Hand-worked analytical baselines (see arithmetic in module docstring).
+BASELINE_TOTAL_RAINFALL_MM = 95.0
+BASELINE_TOTAL_RUNOFF_MM = 1.81        # approx 1.8059 mm
+BASELINE_TOTAL_STORAGE_M3 = 10.84      # approx 10.835 m3
 BASELINE_MAX_WATER_BALANCE_ERROR_MM = 1.0
 
 
@@ -54,8 +76,8 @@ def test_regression_baseline_water_balance():
     out = engine.run_simulation(scenario, inputs)
 
     assert out.total_rainfall_mm == BASELINE_TOTAL_RAINFALL_MM
-    assert out.total_runoff_mm == BASELINE_TOTAL_RUNOFF_MM
-    assert out.total_storage_m3 == BASELINE_TOTAL_STORAGE_M3
+    assert out.total_runoff_mm == pytest.approx(BASELINE_TOTAL_RUNOFF_MM, abs=0.01)
+    assert out.total_storage_m3 == pytest.approx(BASELINE_TOTAL_STORAGE_M3, abs=0.01)
     assert out.max_water_balance_error_mm <= BASELINE_MAX_WATER_BALANCE_ERROR_MM
     assert out.all_water_balanced is True
 

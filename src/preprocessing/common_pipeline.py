@@ -321,6 +321,15 @@ class CommonPipeline:
         list of pd.DataFrame
             Aligned DataFrames.
         """
+        # Validate that every DataFrame has the requested date column so that
+        # a missing column is reported clearly (naming the column) rather than
+        # being swallowed into a vague "no valid dates found" error below.
+        for i, df in enumerate(dfs):
+            if date_column not in df.columns:
+                raise ValueError(
+                    f"DataFrame {i} missing required date column '{date_column}'"
+                )
+
         # Build common time axis
         all_dates = []
         for df in dfs:

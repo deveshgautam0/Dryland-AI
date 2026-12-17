@@ -1,0 +1,25 @@
+# Prompt 31 Progress — Complete Automated Testing and Regression Suite
+
+Branch: `testing-suite` | Baseline commit: `87937cd` | Tag: `prompt31-start`
+
+## Checklist (Phases 0 to 12)
+
+- [x] Phase 0: Safety and progress file (baseline commit, tag, progress file, starting test results)
+- [x] Phase 1: Repair the regressions (imd_client.py ensure_directory restored; report_generator.py syntax fixed; common_pipeline.py missing-column check reordered; report_generator.py report_id validation added; tests/reliability/conftest.py added for no_network fixture; regression test rewritten with hand-worked analytical baselines; 4 test verdicts given; test_04_queries unchanged 33/33)
+- [ ] Phase 2: Pytest configuration (pytest.ini, conftest network guard, markers, random order x2)
+- [ ] Phase 3: Inventory, coverage and traceability (test_strategy.md, requirements traceability)
+- [ ] Phase 4: Test quality audit and mutation check (scripts/audit_tests.py, scripts/mutation_check.py)
+- [ ] Phase 5: Tests for areas 1 to 5 (connectors, preprocessing, raster/vector, soil/environment, ontology loading)
+- [ ] Phase 6: Tests for areas 6 to 10 (knowledge-graph queries, AI training/inference, hydrology, structures, optimisation)
+- [ ] Phase 7: Tests for areas 11 to 15 (scenarios, geospatial visualization, dashboard, reports, deployment/config)
+- [ ] Phase 8: Reliability and error-handling tests (tests/reliability/, reliability_report.md)
+- [ ] Phase 9: Fix genuine defects found (SOSA terms, flow accumulation, centroids, dims, pydantic, map_export, etc.)
+- [ ] Phase 10: Regression baselines (baselines/, regression_test_report.md, update_baselines.py)
+- [ ] Phase 11: Full run and records (run_all_tests.sh, test_results.md, requirements_matrix, STATUS_FOR_USER, CI workflow)
+- [ ] Phase 12: Finish (final status report, commit, stop for approval before Prompt 32)
+
+## Notes
+
+- Baseline had uncommitted changes: imd_client.py fix (restoring ensure_directory), broken report_generator.py (syntax error), 2 weakened/changed reliability tests. All committed as checkpoint 87937cd.
+- 40MB of runtime log noise (logs/dryland.log.1..3) left uncommitted.
+- Starting test results to be pasted below after first full run.

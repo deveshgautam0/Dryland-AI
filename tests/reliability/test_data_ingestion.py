@@ -29,7 +29,10 @@ from src.data_acquisition.imd_client import (
     IMDClientError,
     IMDDataNotAvailableError,
 )
-from src.data_acquisition.nasa_power_client import NASAPowerClient
+from src.data_acquisition.nasa_power_client import (
+    NASAPowerClient,
+    NASAPowerClientError,
+)
 from src.data_acquisition.soil_client import (
     SoilClient,
     SoilClientError,
@@ -40,9 +43,18 @@ pytestmark = [pytest.mark.validation, pytest.mark.real_data]
 
 
 def test_imd_client_missing_data_dir(tmp_path):
-    """IMDClient with missing data dir must raise clear error."""
+    """IMDClient.open_local with a nonexistent data dir must raise a clear error.
+
+    Note: IMDClient.__init__ now creates the data directory via
+    ensure_directory(), so a missing dir no longer fails at construction.
+    The "missing or empty data folder" error is raised where local .grd data
+    is opened, i.e. in open_local().
+    """
+    client = IMDClient(data_dir=tmp_path, var_type="rain")
+    missing = tmp_path / "nonexistent_subdir"
+    assert not missing.exists()
     with pytest.raises(IMDClientError, match="does not exist"):
-        IMDClient(data_dir="/nonexistent/imd/dir", var_type="rain")
+        client.open_local(start_year=2020, end_year=2020, file_dir=missing)
 
 
 def test_imd_client_no_data_files(tmp_path):
