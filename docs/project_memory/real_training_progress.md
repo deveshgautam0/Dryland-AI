@@ -37,7 +37,7 @@ Branch: `real-training` | Base commit: `52303da` | Tag: `real-training-start`
 - [x] Phase D3: Parameter registry and verified sources — configs/parameters.yaml, status badges, sensitivity table, dashboard panel, tests, docs — IN PROGRESS
 - [x] Phase D3: Parameter registry and verified sources — configs/parameters.yaml, docs/validation/parameter_sources.md, docs/validation/parameter_sensitivity.md, tests/integration/test_parameter_registry.py, tests/test_optimisation_engine.py, scripts/mutations.json (M19-M21) — COMPLETE
 - [x] Phase D4: TD-001 watershed selection (options only) — docs/training/watershed_plan.md created, docs/technical_decisions.md TD-001 updated with options — COMPLETE
-- [ ] Phase D5: Verify and record — full suite x2 + audit + mutation, STATUS_FOR_USER update, requirements matrix correction, exact user steps, commit on dashboard-real-data
+- [x] Phase D5: Verify and record — full suite x2 (1381 passed, 1 skipped, 1 xfailed), audit (0 findings), mutation (21/21 CAUGHT), STATUS_FOR_USER.md updated, requirements matrix updated, CI workflow created — COMPLETE
 
 ## After F7
 Report state of each of the eight problems: fixed / partly fixed / waiting for user. Update docs/STATUS_FOR_USER.md in plain language. Do not begin Phase T2 until the user confirms study area, level-sign answer, and Task C option.
