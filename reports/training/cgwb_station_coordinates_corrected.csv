@@ -1,0 +1,102 @@
+Station,District,Latitude,Longitude,in_district_orig,in_district_swap,corrected_latitude,corrected_longitude,fix_method
+Ambwala ,SOLAN,31.13,76.68,True,False,31.13,76.68,original_in_district
+Amokhla,UNA,31.78,76.09,True,False,31.78,76.09,original_in_district
+Andora,UNA,31.3475,76.27833333,True,False,31.3475,76.27833333,original_in_district
+Badhera,UNA,31.44,76.2,True,False,31.44,76.2,original_in_district
+Badoh Kuthera ,UNA,76.11,31.6,False,True,31.6,76.11,swapped_lat_lon
+Badukhar.,KANGRA,75.82,32.03,False,True,32.03,75.82,swapped_lat_lon
+Baggi,MANDI,76.96,31.57,False,True,31.57,76.96,swapped_lat_lon
+Bagla,MANDI,76.94,31.63,False,True,31.63,76.94,swapped_lat_lon
+Bahru,HAMIRPUR,76.54,31.87,False,True,31.87,76.54,swapped_lat_lon
+Balabathuri,UNA,31.58166667,76.5116667,False,False,31.58166667,76.5116667,unexplained_in_box_district_unclear
+Behar Patehr,UNA,31.83,76.05,True,False,31.83,76.05,original_in_district
+Beri,HAMIRPUR,76.55,31.87,False,True,31.87,76.55,swapped_lat_lon
+Bhaira,UNA,31.58055556,76.19777778,True,False,31.58055556,76.19777778,original_in_district
+Bijapur,UNA,31.64,76.12,True,False,31.64,76.12,original_in_district
+Chadhiyal,MANDI,31.63891667,76.95341667,True,False,31.63891667,76.95341667,original_in_district
+Chauntra,MANDI,76.73,32.01,False,True,32.01,76.73,swapped_lat_lon
+Chhatri,MANDI,76.94,31.6,False,True,31.6,76.94,swapped_lat_lon
+Chhatru,LAHUL and SPITI,77.36,32.31,False,True,32.31,77.36,swapped_lat_lon
+Dadoh,MANDI,31.55,76.93,True,False,31.55,76.93,original_in_district
+Danghera,UNA,31.5,76.27,True,False,31.5,76.27,original_in_district
+Dangoh ,UNA,76.01,31.77,False,True,31.77,76.01,swapped_lat_lon
+Dehar,MANDI,31.42444444,76.8105,True,False,31.42444444,76.8105,original_in_district
+Dehen,KANGRA,76.5,32.07,False,True,32.07,76.5,swapped_lat_lon
+Dhab,MANDI,76.94,31.61,False,True,31.61,76.94,swapped_lat_lon
+Dhamandri ,UNA,31.5725,76.26194444,True,False,31.5725,76.26194444,original_in_district
+Dhanotu Ballah,KANGRA,76.19,31.86,False,True,31.86,76.19,swapped_lat_lon
+Dhelan ,UNA,31.42833333,76.33083333,True,False,31.42833333,76.33083333,original_in_district
+Fatehpur,KANGRA,32.10352778,75.94633333,True,False,32.10352778,75.94633333,original_in_district
+Gaibung,KINNAUR,78.44,31.77,False,True,31.77,78.44,swapped_lat_lon
+Galva,UNA,31.47416667,76.27888889,True,False,31.47416667,76.27888889,original_in_district
+Gurpalah,UNA,31.32941667,76.29208333,True,False,31.32941667,76.29208333,original_in_district
+Guru ka Majra,SOLAN,76.77,30.97,False,True,30.97,76.77,swapped_lat_lon
+Haler,KANGRA,75.69,32.18,False,True,32.18,75.69,swapped_lat_lon
+Jahu,HAMIRPUR,76.72,31.58,False,False,76.72,31.58,unexplained_in_box_district_unclear
+Jaisal-Matlahar.,KANGRA,32.13122222,75.9855,True,False,32.13122222,75.9855,original_in_district
+Jaisinghpur,KANGRA,76.6,31.89,False,False,76.6,31.89,unexplained_in_box_district_unclear
+Jakhu,HAMIRPUR,76.57,31.88,False,True,31.88,76.57,swapped_lat_lon
+Jandpur,KANGRA,76.58,32.07,False,True,32.07,76.58,swapped_lat_lon
+Jassur,KANGRA,32.29961111,76.09461111,False,False,32.29961111,76.09461111,unexplained_in_box_district_unclear
+Jattonwala ,SIRMAUR,30.49833333,77.44527778,True,False,30.49833333,77.44527778,original_in_district
+Jeetpur Behri ,UNA,76.04,31.7,False,True,31.7,76.04,swapped_lat_lon
+Jhoron,SIRMAUR,30.51433333,77.20488889,True,False,30.51433333,77.20488889,original_in_district
+Jijal,KANGRA,76.29,31.82,False,True,31.82,76.29,swapped_lat_lon
+Jispa,LAHUL and SPITI,77.14,32.61,False,True,32.61,77.14,swapped_lat_lon
+Kala Nal,KANGRA,32.16,76.92,True,False,32.16,76.92,original_in_district
+Kandrori,KANGRA,30.51433333,77.20488889,False,False,30.51433333,77.20488889,unexplained_in_box_district_unclear
+Kandwal,KANGRA,32.28605556,75.76875,True,False,32.28605556,75.76875,original_in_district
+Kangra,KANGRA,32.1,76.27,True,False,32.1,76.27,original_in_district
+Katha ,SOLAN,76.82,30.94,False,True,30.94,76.82,swapped_lat_lon
+Kaza,LAHUL and SPITI,78.06,32.22,False,True,32.22,78.06,swapped_lat_lon
+Kharota.,KANGRA,32.10555556,75.98811111,True,False,32.10555556,75.98811111,original_in_district
+Kheri,SIRMAUR,30.52072222,77.19688889,True,False,30.52072222,77.19688889,original_in_district
+Kunsal,KANGRA,76.64,32.02,False,True,32.02,76.64,swapped_lat_lon
+Kursain.,KANGRA,75.67,32.12,False,True,32.12,75.67,swapped_lat_lon
+Kutiyara,KANGRA,76.33,31.78,False,False,76.33,31.78,unexplained_in_box_district_unclear
+Losar,LAHUL and SPITI,77.76,32.43,False,True,32.43,77.76,swapped_lat_lon
+Marwari,UNA,75.97,31.81,False,True,31.81,75.97,swapped_lat_lon
+Mawa ,UNA,76.0,31.75,False,True,31.75,76.0,swapped_lat_lon
+Mehatpur_4,UNA,31.40944444,76.345,True,False,31.40944444,76.345,original_in_district
+Nakroh ,UNA,76.05,31.74,False,True,31.74,76.05,swapped_lat_lon
+Nangal chowk,KANGRA,31.92,76.1,True,False,31.92,76.1,original_in_district
+Nangran,UNA,31.39861111,76.29777778,True,False,31.39861111,76.29777778,original_in_district
+Naulakha,MANDI,31.56394444,76.90444444,True,False,31.56394444,76.90444444,original_in_district
+Padauri,UNA,31.24472222,76.19527778,False,False,31.24472222,76.19527778,unexplained_in_box_district_unclear
+ Palampur,KANGRA,76.53,32.09,False,True,32.09,76.53,swapped_lat_lon
+Panchrukhi,KANGRA,76.56,32.07,False,True,32.07,76.56,swapped_lat_lon
+Panjawar,UNA,31.54777778,76.47555556,False,False,31.54777778,76.47555556,unexplained_in_box_district_unclear
+Pubowal,UNA,31.38,76.2,True,False,31.38,76.2,original_in_district
+Raipur_6,UNA,31.36888889,76.2375,True,False,31.36888889,76.2375,original_in_district
+Raison,KULLU,31.87013889,77.15575,True,False,31.87013889,77.15575,original_in_district
+Rajol,KANGRA,76.25,32.17,False,True,32.17,76.25,swapped_lat_lon
+Raksham,KINNAUR,78.26,31.42,False,True,31.42,78.26,swapped_lat_lon
+RamNagar ,UNA,31.67,76.07,True,False,31.67,76.07,original_in_district
+Rey.,KANGRA,31.98,75.86,True,False,31.98,75.86,original_in_district
+Sai,MANDI,76.9,31.58,False,True,31.58,76.9,swapped_lat_lon
+Sandholi,SOLAN,76.78,30.93,False,True,30.93,76.78,swapped_lat_lon
+Sanoli Mazara,UNA,31.35361111,76.33727778,True,False,31.35361111,76.33727778,original_in_district
+Sansarpur_1,KANGRA,75.93,31.92,False,True,31.92,75.93,swapped_lat_lon
+Shahpur ,KANGRA,76.17,32.22,False,True,32.22,76.17,swapped_lat_lon
+Shah Talai ,BILASPUR,76.51,31.45,False,True,31.45,76.51,swapped_lat_lon
+Shambuwala,SIRMAUR,30.52,77.32,True,False,30.52,77.32,original_in_district
+Shamshi,KULLU,77.13,31.9,False,True,31.9,77.13,swapped_lat_lon
+Shiunta,CHAMBA,76.08,32.3,False,True,32.3,76.08,swapped_lat_lon
+ShreeNainaDeviJi,BILASPUR,76.81,31.3,False,True,31.3,76.81,swapped_lat_lon
+Singhan,UNA,31.32,76.23,True,False,31.32,76.23,original_in_district
+Singhnai,UNA,31.68,76.04,True,False,31.68,76.04,original_in_district
+Singhnei,UNA,76.04,31.68,False,True,31.68,76.04,swapped_lat_lon
+Sissu,LAHUL and SPITI,77.12,32.47,False,True,32.47,77.12,swapped_lat_lon
+Sloh Beri,UNA,31.83472222,75.9755,True,False,31.83472222,75.9755,original_in_district
+Spillo,KINNAUR,78.44,31.65,False,True,31.65,78.44,swapped_lat_lon
+Sundernagar,MANDI,31.52591667,76.88638889,True,False,31.52591667,76.88638889,original_in_district
+Sundernagar-1,MANDI,31.53627778,76.89066667,True,False,31.53627778,76.89066667,original_in_district
+Tabo ,LAHUL and SPITI,78.38,32.09,False,True,32.09,78.38,swapped_lat_lon
+Tahliwal ,UNA,31.34941667,76.26805556,True,False,31.34941667,76.26805556,original_in_district
+Takarla,UNA,31.6,76.16,True,False,31.6,76.16,original_in_district
+Takarla-1,UNA,31.62388889,76.17888889,True,False,31.62388889,76.17888889,original_in_district
+Takka,UNA,31.35361111,76.33722222,True,False,31.35361111,76.33722222,original_in_district
+Thapkour,KANGRA,75.71,32.25,False,True,32.25,75.71,swapped_lat_lon
+Udaipur,CHAMBA,76.1,32.58,False,True,32.58,76.1,swapped_lat_lon
+Udaipur-1,LAHUL and SPITI,76.66,32.71,False,True,32.71,76.66,swapped_lat_lon
+Upper Bangani,SIRMAUR,30.5,77.71,True,False,30.5,77.71,original_in_district
