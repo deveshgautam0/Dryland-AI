@@ -1353,11 +1353,11 @@ class TensorFlowModelBase(BaseAIModel):
     TensorFlow, and deterministic ops are enabled, so training with the same
     seed produces identical outputs.
 
-    Persistence note: Keras 3's ``model.save()`` (``.keras`` format) does not
-    serialize on this platform (TF 2.16 / Keras 3.16 on macOS raises
-    ``ValueError: NoneType copy mode not allowed``). Models are persisted with
-    ``tf.train.Checkpoint`` (weights) plus a sidecar joblib file holding the
-    scaler, feature names and training metadata.
+    Persistence note: models are saved with Keras ``model.save()`` (.keras)
+    plus a sidecar joblib file holding the scaler, feature names and training
+    metadata. Requires ``keras>=3.0,<3.4`` (tested with Keras 3.3.3 on
+    TensorFlow 2.16.2 on macOS); newer Keras 3 releases fail to serialize with
+    ``ValueError: NoneType copy mode not allowed``.
     """
 
     FRAMEWORK_REQUIRED = "tensorflow"
@@ -1596,22 +1596,28 @@ class TensorFlowModelBase(BaseAIModel):
 
     # ------------------------------------------------------------------- save
     def save(self, filepath: str | Path) -> None:
-        """Persist the trained model via tf.train.Checkpoint + sidecar joblib.
+        """Persist the trained model via Keras ``model.save()`` (.keras) plus a
+        sidecar joblib file holding the scaler, feature names and metadata.
 
-        Keras 3's ``model.save()`` (.keras) does not serialize on this platform,
-        so weights are checkpointed and the scaler/metadata are stored in a
-        sidecar ``<filepath>.meta`` joblib file.
+        Requires ``keras>=3.0,<3.4`` (tested with Keras 3.3.3 on TensorFlow
+        2.16.2). Newer Keras 3 releases fail to serialize on this platform
+        with ``ValueError: NoneType copy mode not allowed``.
         """
         if not self.is_trained:
             raise DataPrepError(
                 f"Model '{self.model_id}' is not trained. "
                 f"Cannot save untrained model."
             )
-        import tensorflow as tf
+        from tensorflow import keras
 
-        self._checkpoint_prefix = tf.train.Checkpoint(model=self._model).save(
-            str(filepath)
-        )
+        # Keras 3 requires a .keras or .h5 extension; append .keras when the
+        # caller passed a bare path (e.g. a tmp_path filename without one).
+        save_path = str(filepath)
+        if not save_path.endswith((".keras", ".h5")):
+            save_path = save_path + ".keras"
+        self._model.save(save_path)
+        # The sidecar lives next to the saved model file.
+        sidecar_path = save_path + ".meta"
         sidecar = {
             "scaler": self._scaler,
             "feature_names": self._feature_names,
@@ -1619,17 +1625,20 @@ class TensorFlowModelBase(BaseAIModel):
             "training_metadata": self._training_metadata,
             "model_id": self.model_id,
             "random_seed": self.random_seed,
-            "checkpoint_prefix": self._checkpoint_prefix,
         }
-        joblib.dump(sidecar, str(filepath) + ".meta")
+        joblib.dump(sidecar, sidecar_path)
 
     # ------------------------------------------------------------------- load
     def load(self, filepath: str | Path) -> None:
-        """Restore a checkpointed model and its sidecar metadata."""
-        import tensorflow as tf
+        """Restore a Keras-saved model and its sidecar metadata."""
         from tensorflow import keras
 
-        sidecar = joblib.load(str(filepath) + ".meta")
+        # Mirror the extension handling in save().
+        load_path = str(filepath)
+        if not load_path.endswith((".keras", ".h5")):
+            load_path = load_path + ".keras"
+        self._model = keras.models.load_model(load_path)
+        sidecar = joblib.load(load_path + ".meta")
         self._scaler = sidecar["scaler"]
         self._feature_names = list(sidecar["feature_names"])
         self._target_name = sidecar["target_name"]
@@ -1638,14 +1647,6 @@ class TensorFlowModelBase(BaseAIModel):
         self._n_features = int(len(self._feature_names))
         self._n_outputs = 1
 
-        self._model = self._build_model(self._n_features, self._n_outputs)
-        self._model.compile(
-            optimizer=keras.optimizers.Adam(learning_rate=self.learning_rate),
-            loss="mse",
-        )
-        tf.train.Checkpoint(model=self._model).restore(
-            sidecar["checkpoint_prefix"]
-        ).expect_partial().run_restore_ops()
         self._is_fitted = True
         self._training_status = TrainingStatus.TRAINED
 

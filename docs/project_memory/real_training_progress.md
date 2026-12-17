@@ -1,0 +1,30 @@
+# Real Training Progress — Prompt "Real-data training and validation" (Phases T0 to T9)
+
+Branch: `real-training` | Base commit: `4ae1253` | Tag: `real-training-start`
+
+## Checklist (Phases T0 to T9)
+
+- [x] Phase T0: Safety, environment and clean-up of earlier claims (branch/tag, progress file, Keras saving decision, earlier-claim corrections, full suite x2)
+- [ ] Phase T1: Define the learning tasks honestly (docs/training/task_definitions.md)
+- [ ] Phase T2: Assemble real input data for the training period (docs/data/data_verification.md)
+- [ ] Phase T3: Build the training dataset (src/training/dataset_builder.py, configs/experiments/train_task_a.yaml, docs/training/split_design.md, data/processed/training/, tests/training/test_leakage.py)
+- [ ] Phase T4: Metrics and baselines (src/training/metrics.py, tests/training/test_metrics.py, src/training/baselines.py)
+- [ ] Phase T5: Train and evaluate (one model family at a time; reports/training/<run_id>/, FREEZE.md, verdict table)
+- [ ] Phase T6: Site suitability (task C) — depends on user Task C decision
+- [ ] Phase T7: Simulator plausibility and optimisers (docs/validation/simulator_plausibility.md)
+- [ ] Phase T8: Integrate real-trained models into the pipeline (model registry, pipeline real-mode guard, dashboard/report numbers, real-data-proof tests)
+- [ ] Phase T9: Tests, documents and records (audit + mutation, model cards, data card, claims register, requirements matrix, STATUS_FOR_USER, final runs x2)
+
+## Notes
+
+- User input block is blank (study area, bounding box, period, Task C choice, specific yield). Will need user input at Phase T1/T6 or earlier if blocking.
+- Existing Shimla files are real but not dryland — used ONLY as "PIPELINE DEMO, NOT DRYLAND" until dryland data exists.
+
+## T0 Keras saving decision (RESOLVED)
+
+- Problem: `model.save()` / `.keras` failed with `ValueError: NoneType copy mode not allowed` with Keras 3.16.0 on TF 2.16.2/macOS.
+- Tested: downgraded keras to 3.3.3 (`keras>=3.0,<3.4`). `model.save()` + `keras.models.load_model()` round-trip works, predictions identical (max diff 0.0).
+- Decision: pin `tensorflow==2.16.2`, `keras>=3.0,<3.4` (tested 3.3.3) in requirements-optional.txt and environment.yml.
+- Code change: replaced `tf.train_Checkpoint` + sidecar workaround in TensorFlowModelBase.save/load with standard Keras `.keras` save + sidecar joblib for scaler/metadata. save() appends `.keras` extension when caller passes a bare path.
+- Full suite after change: 1345 passed, 1 skipped (Docker), 1 xfailed, 0 failed (identical x2).
+

@@ -35,7 +35,9 @@ dependencies:
   - pytest>=8.0,<9.0
   # Deep learning (installed versions)
   - tensorflow==2.16.2
-  - keras==3.16.0
+  # Keras MUST be <3.4 for model.save() to work on this platform
+  # (Keras 3.16 raises ValueError: NoneType copy mode not allowed).
+  - keras>=3.0,<3.4
   - xgboost==2.1.4
   - pip
   - pip:
