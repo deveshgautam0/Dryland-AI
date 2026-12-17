@@ -31,11 +31,11 @@ The Dryland AI project simulates sustainable water harvesting (check dams, farm 
 | AI model: Decision Tree (suitability) | Yes | No | `tests/test_ai_models.py`; trained on synthetic data only |
 | AI model: Genetic Algorithm | Yes | No | `tests/test_ai_models.py`; trained on synthetic data only |
 | AI model: Reinforcement Learning | Yes | No | `tests/test_ai_models.py`; trained on synthetic data only |
-| AI model: LSTM | No (TensorFlow not installed) | No | Framework code exists; cannot run without TensorFlow |
-| AI model: GRU | No (TensorFlow not installed) | No | Framework code exists; cannot run without TensorFlow |
-| AI model: CNN | No (TensorFlow not installed) | No | Framework code exists; cannot run without TensorFlow |
-| AI model: XGBoost (runoff) | No (XGBoost not installed) | No | Framework code exists; cannot run without XGBoost |
-| AI model: XGBoost (recharge) | No (XGBoost not installed) | No | Framework code exists; cannot run without XGBoost |
+| AI model: LSTM | Yes (framework installed) | No — synthetic only | `tests/unit/test_ai.py`; trained on synthetic data only |
+| AI model: GRU | Yes (framework installed) | No — synthetic only | `tests/unit/test_ai.py`; trained on synthetic data only |
+| AI model: CNN | Yes (framework installed) | No — synthetic only | `tests/unit/test_ai.py`; trained on synthetic data only |
+| AI model: XGBoost (runoff) | Yes (framework installed) | No — synthetic only | `tests/unit/test_ai.py`; trained on synthetic data only |
+| AI model: XGBoost (recharge) | Yes (framework installed) | No — synthetic only | `tests/unit/test_ai.py`; trained on synthetic data only |
 | Water-harvesting simulation (check dams, farm ponds, etc.) | Yes | No | `tests/test_simulation.py` (148 tests pass); synthetic data only |
 | Optimisation (Genetic Algorithm & Reinforcement Learning) | Yes | No | `tests/test_optimisation_engine.py` (37 tests pass); synthetic data only |
 | Scenario comparison | Yes | No | `tests/test_simulation.py`; synthetic data only |
@@ -76,10 +76,10 @@ The project uses traditional machine learning and optimisation algorithms, not g
 | Decision Tree (suitability) | Classifies land suitability for water harvesting | No | Synthetic test data only | No |
 | Genetic Algorithm | Finds optimal placement of water harvesting structures | No | Synthetic test data only | No |
 | Reinforcement Learning | Learns where to place structures over time | No | Synthetic test data only | No |
-| LSTM (water yield) | Predicts water yield over time | No | Cannot run (TensorFlow not installed) | No |
-| GRU (water yield) | Predicts water yield over time | No | Cannot run (TensorFlow not installed) | No |
-| CNN (suitability) | Classifies suitability from satellite imagery | No | Cannot run (TensorFlow not installed) | No |
-| XGBoost (runoff/recharge) | Predicts runoff/recharge | No | Cannot run (XGBoost not installed) | No |
+| LSTM (water yield) | Predicts water yield over time | No | Runs on synthetic data only | No |
+| GRU (water yield) | Predicts water yield over time | No | Runs on synthetic data only | No |
+| CNN (suitability) | Classifies suitability from satellite imagery | No | Runs on synthetic data only | No |
+| XGBoost (runoff/recharge) | Predicts runoff/recharge | No | Runs on synthetic data only | No |
 
 **No external AI services are used.** All models run locally on your computer. None call an LLM API or external AI service. No API keys are needed for the AI models themselves (only for data source access).
 

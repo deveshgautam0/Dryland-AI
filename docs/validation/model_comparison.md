@@ -21,11 +21,11 @@ comparison or selection.
 
 | Category | Models | Comparable? | Basis for comparison | Real-data comparison? |
 |----------|--------|-------------|----------------------|----------------------|
-| Water yield prediction | AI-001 (LSTM), AI-002 (GRU) | No | Both blocked (TensorFlow not installed); no training data | No |
-| Runoff modelling | AI-003 (RF), AI-004 (XGBoost) | Partially | AI-003 trainable (sklearn); AI-004 blocked (XGB not installed) | No |
-| Recharge modelling | AI-005 (RF), AI-005 (XGBoost) | Partially | AI-005 trainable (sklearn); AI-006 blocked (XGB not installed) | No |
+| Water yield prediction | AI-001 (LSTM), AI-002 (GRU) | Code-level only | Both trainable (TensorFlow installed); trained on synthetic data only | No |
+| Runoff modelling | AI-003 (RF), AI-004 (XGBoost) | Code-level only | Both trainable; trained on synthetic data only | No |
+| Recharge modelling | AI-005 (RF), AI-006 (XGBoost) | Code-level only | Both trainable; trained on synthetic data only | No |
 | Optimal structure siting | AI-007 (GA), AI-008 (RL) | Yes (code level) | Both trainable from scratch; different optimisation paradigms | No |
-| Suitability classification | AI-009 (CNN), AI-010 (DT) | Partially | AI-010 trainable (sklearn); AI-009 blocked (TF not installed) | No |
+| Suitability classification | AI-009 (CNN), AI-010 (DT) | Code-level only | Both trainable; trained on synthetic data only | No |
 
 ### Cross-category comparison
 
@@ -35,14 +35,19 @@ metrics (accuracy, precision, recall, F1) or optimisation metrics (best fitness)
 
 ## 3. Trainable Models Available for Code-Level Comparison
 
-Five models can be trained with installed dependencies:
+All 10 models can be trained with installed dependencies:
 
 | Model | Task | Framework | Metrics available |
 |-------|------|-----------|-------------------|
+| AI-001 | Water yield prediction | TensorFlow (keras) | — (synthetic code-correctness only) |
+| AI-002 | Water yield prediction | TensorFlow (keras) | — (synthetic code-correctness only) |
 | AI-003 | Runoff regression | scikit-learn | MSE, RMSE, MAE, R² |
+| AI-004 | Runoff regression | XGBoost | — (synthetic code-correctness only) |
 | AI-005 | Recharge regression | scikit-learn | MSE, RMSE, MAE, R² |
+| AI-006 | Recharge regression | XGBoost | — (synthetic code-correctness only) |
 | AI-007 | Structure siting optimisation | Custom (numpy) | Best fitness, convergence generations |
 | AI-008 | Structure siting optimisation | Custom (numpy) | Mean episode reward, Q-table size |
+| AI-009 | Suitability classification | TensorFlow (keras) | — (synthetic code-correctness only) |
 | AI-010 | Suitability classification | scikit-learn | Accuracy, precision, recall, F1 |
 
 These models can be compared **only on synthetic data** for code-correctness purposes.
@@ -74,30 +79,32 @@ geographic or temporal conditions cannot be assessed.
 
 | Model | Framework | Training compute | Inference compute | Notes |
 |-------|-----------|-----------------|-------------------|-------|
+| AI-001 (LSTM) | TensorFlow (keras) | Low (small synthetic data) | Low | Deterministic with fixed seed |
+| AI-002 (GRU) | TensorFlow (keras) | Low (small synthetic data) | Low | Deterministic with fixed seed |
 | AI-003 (RF) | scikit-learn | Low (n_estimators=100 trees) | Low | n_jobs=-1 uses all cores |
+| AI-004 (XGB) | XGBoost | Low (small synthetic data) | Low | Deterministic with fixed seed |
 | AI-005 (RF) | scikit-learn | Low (n_estimators=100 trees) | Low | n_jobs=-1 uses all cores |
+| AI-006 (XGB) | XGBoost | Low (small synthetic data) | Low | Deterministic with fixed seed |
 | AI-007 (GA) | Custom numpy | Low-Medium (pop=50, gen=100) | Low | 5000 fitness evaluations per run |
 | AI-008 (RL) | Custom numpy | Low-Medium (1000 episodes × 100 steps) | Low | Q-table lookup is O(1) |
+| AI-009 (CNN) | TensorFlow (keras) | Low (small synthetic data) | Low | Deterministic with fixed seed |
 | AI-010 (DT) | scikit-learn | Low (single tree) | Low | Fast inference |
-
-AI-001, AI-002, AI-004, AI-006, AI-009 computational requirements cannot be assessed
-because TensorFlow/XGBoost are not installed.
 
 ## 9. Summary of Comparative Evaluation Status
 
 | Comparison type | Possible? | Reason |
 |-----------------|-----------|--------|
-| RF vs XGBoost (runoff) | No | XGBoost not installed; no real data |
-| RF vs XGBoost (recharge) | No | XGBoost not installed; no real data |
+| RF vs XGBoost (runoff) | Code-level only | Both trainable; trained on synthetic data only; no real data |
+| RF vs XGBoost (recharge) | Code-level only | Both trainable; trained on synthetic data only; no real data |
 | GA vs RL (structure siting) | Code-level only | Both trainable from scratch; no real data; different objectives |
-| CNN vs Decision Tree (suitability) | No | TensorFlow not installed; no real data |
+| CNN vs Decision Tree (suitability) | Code-level only | Both trainable; trained on synthetic data only; no real data |
 | All models vs baselines | No | No baselines implemented; no real data |
 | Performance across conditions | No | No real data for any region or period |
 
 ## 10. What Is Required for Meaningful Comparison
 
 1. **Genuine training data** must be downloaded for at least one study area
-2. **Missing frameworks** (TensorFlow, XGBoost) must be installed
+2. **Missing frameworks** (TensorFlow, XGBoost) — **DONE** (both installed); no model is blocked by framework
 3. **Hyperparameters** must be resolved through experimentation (TD-008)
 4. **Baseline methods** must be implemented (e.g., persistence, climatology)
 5. **Spatial split** must be implemented for AI-007, AI-008, AI-009, AI-010

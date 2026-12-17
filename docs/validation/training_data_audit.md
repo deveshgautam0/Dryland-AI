@@ -113,8 +113,8 @@ None of these preprocessing steps have been applied to any data.
 | Item | Status |
 |------|--------|
 | Genuine training data available | **None** — 0 of 7 sources downloaded |
-| Models that can be trained with installed dependencies | 5 of 10 (AI-003, AI-005, AI-007, AI-008, AI-010) |
-| Models blocked by missing frameworks | 5 of 10 (AI-001, AI-002, AI-004, AI-006, AI-009) |
+| Models that can be trained with installed dependencies | **10 of 10** (all frameworks installed: tensorflow 2.16.2, keras 3.3.3, xgboost 2.1.4, scikit-learn) |
+| Models blocked by missing frameworks | **0 of 10** |
 | Models trained on real data | **0 of 10** |
 | Temporal split implemented and tested | Yes — but not applied to real data |
 | Spatial split implemented | **No** — raises DataPrepError |
@@ -126,7 +126,7 @@ None of these preprocessing steps have been applied to any data.
 1. Download genuine data from at least the sources needed for one model category
 2. Extract features into the knowledge graph or a DataFrame
 3. Compute/derive target variables from the data
-4. Install missing frameworks (TensorFlow, XGBoost) for blocked models
+4. Install missing frameworks (TensorFlow, XGBoost) for blocked models — **DONE** (tensorflow 2.16.2, keras 3.3.3, xgboost 2.1.4 installed; no model blocked by framework)
 5. Implement spatial split for AI-007, AI-008, AI-009, AI-010
 6. Resolve hyperparameters through experimentation (TD-008)
 7. Train and evaluate models on the real data

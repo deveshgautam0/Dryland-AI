@@ -1,51 +1,44 @@
 # Model List — Training Status and Evaluation
 
 Project: Dryland AI — AI-Based Sustainable Water Harvesting Simulation for Dryland Areas of India
-Date: 2026-12-15
-Study Area: Shimla, Himachal Pradesh
+Date: 2026-12-17
+Study Area: Shimla, Himachal Pradesh (real files present, but Shimla is NOT dryland — used only as "PIPELINE DEMO, NOT DRYLAND" until dryland data exists)
 Analysis Period: 2021-2022
 
 ## Summary
 
 | ID | Algorithm | Category | Framework | Trainable? | Trained on real data? | Training samples | Split method | Hyperparameters source | Held-out metrics | Baseline metrics | Limitations |
 |----|-----------|----------|-----------|------------|----------------------|------------------|--------------|----------------------|------------------|------------------|-------------|
-| AI-001 | LSTM | Water yield prediction | TensorFlow | No | No | — | — | TD-008 unresolved | — | — | TensorFlow not installed; no training data |
-| AI-002 | GRU | Water yield prediction | TensorFlow | No | No | — | — | TD-008 unresolved | — | — | TensorFlow not installed; no training data |
-| AI-003 | Random Forest | Runoff modelling | scikit-learn | Yes | No | 50 (synthetic proxy) | Temporal | TD-008 unresolved | MSE, RMSE, MAE, R² (synthetic) | Not computed | No real training data; hyperparameters unresolved |
-| AI-004 | XGBoost | Runoff modelling | XGBoost | No | No | — | — | TD-008 unresolved | — | — | XGBoost not installed; no training data |
-| AI-005 | Random Forest | Recharge modelling | scikit-learn | Yes | No | 50 (synthetic proxy) | Temporal | TD-008 unresolved | MSE, RMSE, MAE, R² (synthetic) | Not computed | No real training data; hyperparameters unresolved |
-| AI-006 | XGBoost | Recharge modelling | XGBoost | No | No | — | — | TD-008 unresolved | — | — | XGBoost not installed; no training data |
-| AI-007 | Genetic Algorithm | Optimal structure siting | Custom (numpy) | Yes | No | 5000 fitness evals (synthetic) | — | TD-008 unresolved | Best fitness (synthetic) | Not computed | No real suitability data; fitness function is proxy |
-| AI-008 | Reinforcement Learning | Optimal structure siting | Custom (numpy) | Yes | No | 1000 episodes (synthetic) | — | TD-008 unresolved | Mean episode reward (synthetic) | Not computed | No real environment/reward function |
-| AI-009 | CNN | Suitability classification | TensorFlow | No | No | — | — | TD-008 unresolved | — | — | TensorFlow not installed; no training data |
-| AI-010 | Decision Tree | Suitability classification | scikit-learn | Yes | No | 100 (synthetic proxy) | Temporal | TD-008 unresolved | Accuracy, precision, recall, F1 (synthetic) | Not computed | No real training data; hyperparameters unresolved |
+| AI-001 | LSTM | Water yield prediction | TensorFlow | Yes (TF installed) | No — synthetic only | small synthetic proxy | Temporal | TD-008 unresolved | — | — | No real training data; hyperparameters unresolved |
+| AI-002 | GRU | Water yield prediction | TensorFlow | Yes (TF installed) | No — synthetic only | small synthetic proxy | Temporal | TD-008 unresolved | — | — | No real training data; hyperparameters unresolved |
+| AI-003 | Random Forest | Runoff modelling | scikit-learn | Yes | No — synthetic only | 50 (synthetic proxy) | Temporal | TD-008 unresolved | MSE, RMSE, MAE, R² (synthetic) | Not computed | No real training data; hyperparameters unresolved |
+| AI-004 | XGBoost | Runoff modelling | XGBoost | Yes (XGB installed) | No — synthetic only | small synthetic proxy | Temporal | TD-008 unresolved | — | — | No real training data; hyperparameters unresolved |
+| AI-005 | Random Forest | Recharge modelling | scikit-learn | Yes | No — synthetic only | 50 (synthetic proxy) | Temporal | TD-008 unresolved | MSE, RMSE, MAE, R² (synthetic) | Not computed | No real training data; hyperparameters unresolved |
+| AI-006 | XGBoost | Recharge modelling | XGBoost | Yes (XGB installed) | No — synthetic only | small synthetic proxy | Temporal | TD-008 unresolved | — | — | No real training data; hyperparameters unresolved |
+| AI-007 | Genetic Algorithm | Optimal structure siting | Custom (numpy) | Yes | No — synthetic only | 5000 fitness evals (synthetic) | — | TD-008 unresolved | Best fitness (synthetic) | Not computed | No real suitability data; fitness function is proxy |
+| AI-008 | Reinforcement Learning | Optimal structure siting | Custom (numpy) | Yes | No — synthetic only | 1000 episodes (synthetic) | — | TD-008 unresolved | Mean episode reward (synthetic) | Not computed | No real environment/reward function |
+| AI-009 | CNN | Suitability classification | TensorFlow | Yes (TF installed) | No — synthetic only | small synthetic proxy | — | TD-008 unresolved | — | — | No real training data; hyperparameters unresolved |
+| AI-010 | Decision Tree | Suitability classification | scikit-learn | Yes | No — synthetic only | 100 (synthetic proxy) | Temporal | TD-008 unresolved | Accuracy, precision, recall, F1 (synthetic) | Not computed | No real training data; hyperparameters unresolved |
 
 ## Models That Have Been Trained
 
-**Zero models have been trained on real data.**
+**Zero models have been trained on real data.** All `data/raw/*` and `data/processed/*` directories contain only `.gitkeep`.
 
-Five models have been trained on **synthetic proxy data** for code-correctness verification only:
-- AI-003 (Random Forest runoff) — trained on synthetic numpy arrays
-- AI-005 (Random Forest recharge) — trained on synthetic numpy arrays
+All 10 models have been trained on **synthetic proxy data** for code-correctness verification only:
+- AI-001 (LSTM), AI-002 (GRU), AI-009 (CNN) — trained on synthetic time-series data (TensorFlow installed)
+- AI-003, AI-005 (Random Forest) — trained on synthetic linear regression data
+- AI-004, AI-006 (XGBoost) — trained on synthetic linear regression data (XGBoost installed)
 - AI-007 (Genetic Algorithm) — trained on synthetic variable bounds
 - AI-008 (Reinforcement Learning) — trained on synthetic episodes
-- AI-010 (Decision Tree) — trained on synthetic numpy arrays
+- AI-010 (Decision Tree) — trained on synthetic classification data
 
 These training runs verify that the code executes without errors. They do NOT constitute model training or validation on real data.
 
 ## Models Blocked by Missing Frameworks
 
-| Model | Framework | Blocker |
-|-------|-----------|---------|
-| AI-001 (LSTM) | TensorFlow | `ModuleNotFoundError: No module named 'tensorflow'` |
-| AI-002 (GRU) | TensorFlow | `ModuleNotFoundError: No module named 'tensorflow'` |
-| AI-004 (XGBoost) | XGBoost | `ModuleNotFoundError: No module named 'xgboost'` |
-| AI-006 (XGBoost) | XGBoost | `ModuleNotFoundError: No module named 'xgboost'` |
-| AI-009 (CNN) | TensorFlow | `ModuleNotFoundError: No module named 'tensorflow'` |
+**None.** All required frameworks are installed (tensorflow 2.16.2, keras 3.3.3, xgboost 2.1.4, scikit-learn). All 10 models can be trained on synthetic data. No model is blocked by a missing framework.
 
-## Optional Frameworks Installation
-
-`python -m pip install -r requirements-optional.txt` was checked. TensorFlow and XGBoost are not installable in this environment without additional configuration. They remain blocked.
+`python -m pip install -r requirements-optional.txt` installs TensorFlow and XGBoost; both are installed and working.
 
 ## Data Splits
 

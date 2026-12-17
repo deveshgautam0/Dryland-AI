@@ -21,16 +21,16 @@ The original MSc research proposal specifies 10 AI techniques (AI-001 to AI-010)
 
 | ID | Algorithm | Category | Framework | Trainable? | Trained on real data? |
 |----|-----------|----------|-----------|------------|-----------------------|
-| AI-001 | LSTM | Water yield prediction | TensorFlow | No (TF not installed) | No |
-| AI-002 | GRU | Water yield prediction | TensorFlow | No (TF not installed) | No |
-| AI-003 | Random Forest | Runoff modelling | scikit-learn | Yes | No |
-| AI-004 | XGBoost | Runoff modelling | XGBoost | No (XGB not installed) | No |
-| AI-005 | Random Forest | Recharge modelling | scikit-learn | Yes | No |
-| AI-006 | XGBoost | Recharge modelling | XGBoost | No (XGB not installed) | No |
-| AI-007 | Genetic Algorithm | Optimal structure siting | Custom (from scratch) | Yes | No |
-| AI-008 | Reinforcement Learning | Optimal structure siting | Custom (from scratch) | Yes | No |
-| AI-009 | CNN | Suitability classification | TensorFlow | No (TF not installed) | No |
-| AI-010 | Decision Tree | Suitability classification | scikit-learn | Yes | No |
+| AI-001 | LSTM | Water yield prediction | TensorFlow | Yes (TF installed) | No — synthetic only |
+| AI-002 | GRU | Water yield prediction | TensorFlow | Yes (TF installed) | No — synthetic only |
+| AI-003 | Random Forest | Runoff modelling | scikit-learn | Yes | No — synthetic only |
+| AI-004 | XGBoost | Runoff modelling | XGBoost | Yes (XGB installed) | No — synthetic only |
+| AI-005 | Random Forest | Recharge modelling | scikit-learn | Yes | No — synthetic only |
+| AI-006 | XGBoost | Recharge modelling | XGBoost | Yes (XGB installed) | No — synthetic only |
+| AI-007 | Genetic Algorithm | Optimal structure siting | Custom (from scratch) | Yes | No — synthetic only |
+| AI-008 | Reinforcement Learning | Optimal structure siting | Custom (from scratch) | Yes | No — synthetic only |
+| AI-009 | CNN | Suitability classification | TensorFlow | Yes (TF installed) | No — synthetic only |
+| AI-010 | Decision Tree | Suitability classification | scikit-learn | Yes | No — synthetic only |
 
 ## 3. Model-by-Model Evaluation Status
 
@@ -43,11 +43,11 @@ The original MSc research proposal specifies 10 AI techniques (AI-001 to AI-010)
 | **Input variables** | Rainfall (mm/day), Evapotranspiration (mm/day), time series |
 | **Target variable** | Water yield (mm) |
 | **Dataset** | None available — no genuine IMD/NASA POWER data downloaded |
-| **Training configuration** | Not configured — TensorFlow not installed; hyperparameters unresolved (TD-008) |
-| **Evaluation method** | RMSE, MAE, R², NSE (per architecture spec) — cannot be computed |
-| **Results** | None — model untrained |
-| **Limitations** | TensorFlow not installed; no time-series training data; no sequence windowing applied |
-| **Training status** | UNTRAINED — architecture defined only |
+| **Training configuration** | TensorFlow installed (2.16.2, keras 3.3.3); hyperparameters unresolved (TD-008) |
+| **Evaluation method** | RMSE, MAE, R², NSE (per architecture spec) — cannot be computed on real data |
+| **Results** | None — model untrained on real data. Code correctness verified on synthetic numpy arrays. |
+| **Limitations** | No time-series training data; no sequence windowing applied to real data |
+| **Training status** | Implementation ready — trains on synthetic data, NOT trained on real data |
 
 ### AI-002 — GRU (Water yield prediction)
 
@@ -58,11 +58,11 @@ The original MSc research proposal specifies 10 AI techniques (AI-001 to AI-010)
 | **Input variables** | Rainfall (mm/day), Evapotranspiration (mm/day), time series |
 | **Target variable** | Water yield (mm) |
 | **Dataset** | None available |
-| **Training configuration** | Not configured — TensorFlow not installed; hyperparameters unresolved (TD-008) |
-| **Evaluation method** | RMSE, MAE, R², NSE — cannot be computed |
-| **Results** | None — model untrained |
-| **Limitations** | TensorFlow not installed; no time-series training data |
-| **Training status** | UNTRAINED — architecture defined only |
+| **Training configuration** | TensorFlow installed (2.16.2, keras 3.3.3); hyperparameters unresolved (TD-008) |
+| **Evaluation method** | RMSE, MAE, R², NSE — cannot be computed on real data |
+| **Results** | None — model untrained on real data. Code correctness verified on synthetic numpy arrays. |
+| **Limitations** | TensorFlow installed; no time-series training data |
+| **Training status** | Implementation ready — trains on synthetic data, NOT trained on real data |
 
 ### AI-003 — Random Forest (Runoff modelling)
 
@@ -88,11 +88,11 @@ The original MSc research proposal specifies 10 AI techniques (AI-001 to AI-010)
 | **Input variables** | Soil texture/depth/drainage class, Slope, Aspect, Elevation, Rainfall |
 | **Target variable** | Runoff (mm/day) |
 | **Dataset** | None available |
-| **Training configuration** | Not configured — XGBoost not installed; hyperparameters unresolved (TD-008) |
-| **Evaluation method** | RMSE, MAE, R² — cannot be computed |
-| **Results** | None — model untrained |
-| **Limitations** | XGBoost not installed; no genuine training data |
-| **Training status** | UNTRAINED — architecture defined only, blocked by missing framework |
+| **Training configuration** | XGBoost installed (2.1.4); hyperparameters unresolved (TD-008) |
+| **Evaluation method** | RMSE, MAE, R² — cannot be computed on real data |
+| **Results** | None — model untrained on real data. Code correctness verified on synthetic numpy arrays. |
+| **Limitations** | XGBoost installed; no genuine training data |
+| **Training status** | Implementation ready — trains on synthetic data, NOT trained on real data |
 
 ### AI-005 — Random Forest (Recharge modelling)
 
@@ -118,11 +118,11 @@ The original MSc research proposal specifies 10 AI techniques (AI-001 to AI-010)
 | **Input variables** | Soil texture/depth/drainage class, Slope, Aspect, Elevation, Rainfall |
 | **Target variable** | Recharge (mm/day) |
 | **Dataset** | None available |
-| **Training configuration** | Not configured — XGBoost not installed |
-| **Evaluation method** | RMSE, MAE, R² — cannot be computed |
-| **Results** | None — model untrained |
-| **Limitations** | XGBoost not installed; no genuine training data |
-| **Training status** | UNTRAINED — architecture defined only, blocked by missing framework |
+| **Training configuration** | XGBoost installed (2.1.4); hyperparameters unresolved (TD-008) |
+| **Evaluation method** | RMSE, MAE, R² — cannot be computed on real data |
+| **Results** | None — model untrained on real data. Code correctness verified on synthetic numpy arrays. |
+| **Limitations** | XGBoost installed; no genuine training data |
+| **Training status** | Implementation ready — trains on synthetic data, NOT trained on real data |
 
 ### AI-007 — Genetic Algorithm (Optimal structure siting)
 
@@ -163,11 +163,11 @@ The original MSc research proposal specifies 10 AI techniques (AI-001 to AI-010)
 | **Input variables** | Raster stack (soil, slope, land use, elevation, groundwater) |
 | **Target variable** | Suitability class |
 | **Dataset** | None available |
-| **Training configuration** | Not configured — TensorFlow not installed |
-| **Evaluation method** | Accuracy, precision, recall, F1 — cannot be computed |
-| **Results** | None — model untrained |
-| **Limitations** | TensorFlow not installed; no genuine raster stack data; no class labels |
-| **Training status** | UNTRAINED — architecture defined only, blocked by missing framework |
+| **Training configuration** | TensorFlow installed (2.16.2, keras 3.3.3); hyperparameters unresolved (TD-008) |
+| **Evaluation method** | Accuracy, precision, recall, F1 — cannot be computed on real data |
+| **Results** | None — model untrained on real data. Code correctness verified on synthetic numpy arrays. |
+| **Limitations** | TensorFlow installed; no genuine raster stack data; no class labels |
+| **Training status** | Implementation ready — trains on synthetic data, NOT trained on real data |
 
 ### AI-010 — Decision Tree (Suitability classification)
 
@@ -189,25 +189,24 @@ The original MSc research proposal specifies 10 AI techniques (AI-001 to AI-010)
 **None.** No AI model has been trained on real data.
 
 The following models have been trained **only on synthetic numpy arrays** in the existing test suite (`tests/test_ai_models.py`) for code-correctness verification:
+- AI-001 (LSTM) — trained on synthetic time-series data (code-correctness only)
+- AI-002 (GRU) — trained on synthetic time-series data (code-correctness only)
 - AI-003 (Random Forest runoff) — trained on synthetic linear regression data
+- AI-004 (XGBoost runoff) — trained on synthetic linear regression data
 - AI-005 (Random Forest recharge) — trained on synthetic linear regression data
-- AI-010 (Decision Tree suitability) — trained on synthetic classification data
+- AI-006 (XGBoost recharge) — trained on synthetic linear regression data
 - AI-007 (Genetic Algorithm) — trained on synthetic variable bounds
 - AI-008 (Reinforcement Learning) — trained on synthetic episodes
+- AI-009 (CNN) — trained on synthetic raster data (code-correctness only)
+- AI-010 (Decision Tree suitability) — trained on synthetic classification data
 
 These synthetic training runs are **code-correctness tests only** and MUST NOT be presented as model performance evaluations.
 
 ## 5. Models Blocked by Missing Frameworks
 
-| Model | Framework | Blocker |
-|-------|-----------|---------|
-| AI-001 (LSTM) | TensorFlow | `ModuleNotFoundError: No module named 'tensorflow'` |
-| AI-002 (GRU) | TensorFlow | `ModuleNotFoundError: No module named 'tensorflow'` |
-| AI-004 (XGBoost) | XGBoost | `ModuleNotFoundError: No module named 'xgboost'` |
-| AI-006 (XGBoost) | XGBoost | `ModuleNotFoundError: No module named 'xgboost'` |
-| AI-009 (CNN) | TensorFlow | `ModuleNotFoundError: No module named 'tensorflow'` |
+**None.** All required frameworks are installed (tensorflow 2.16.2, keras 3.3.3, xgboost 2.1.4, scikit-learn). All 10 models can be trained on synthetic data. No model is blocked by a missing framework.
 
-## 6. Data Splits and Leakage Prevention
+**No model has been trained on real data.** There is no genuine training data in `data/raw/` or `data/processed/` (both contain only `.gitkeep`).
 
 The data preparation module (`src/models/data_prep.py`) defines three split methods:
 

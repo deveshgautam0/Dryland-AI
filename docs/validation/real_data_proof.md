@@ -103,8 +103,8 @@ For the same point (31.0896°N, 77.1806°E) and dates (2021-06-01 to 2021-06-30)
 |-------|-------------|-----------------|-------------------|
 | AI-003 (RF runoff) | Rainfall × 2 | Runoff increases | Yes |
 | AI-003 (RF runoff) | Rainfall = 0 | Runoff = 0 | Yes |
-| AI-001 (LSTM) | — | N/A (TensorFlow not installed) | — |
-| AI-004 (XGBoost runoff) | — | N/A (XGBoost not installed) | — |
+| AI-001 (LSTM) | — | N/A (not trained on real data — synthetic only) | — |
+| AI-004 (XGBoost runoff) | — | N/A (not trained on real data — synthetic only) | — |
 
 **Baseline comparison:** Not performed — no baseline methods implemented, no real training data.
 
