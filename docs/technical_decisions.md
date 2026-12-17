@@ -17,7 +17,31 @@ This document records unresolved technical questions that must be resolved befor
 
 **Decision criteria:** Select a watershed where the maximum number of original sources have concurrent, overlapping data.
 
-**Status:** UNRESOLVED
+**Status:** PENDING USER DECISION
+
+**Options:**
+
+**Option A — Use India Water Portal village boundaries as proxy**
+- India Water Portal file `hp_village_boundary_geojson.zip` contains village boundary data (administrative, NOT watershed boundaries)
+- Already downloaded and verified
+- Pro: No additional download required; immediate availability
+- Con: Village boundaries do not follow hydrological divides
+- Use only for initial code testing and demonstration; NOT suitable for scientific results
+
+**Option B — Delineate watershed from SRTM DEM**
+- Download SRTM DEM from NASA Earthdata
+- Delineate watershed using GIS tools (QGIS or Python: rasterio, scipy, scikit-image)
+- Pro: Hydrologically correct boundaries; suitable for scientific results
+- Con: Requires SRTM download; requires GIS software; requires pour point selection
+
+**Option C — Use published watershed boundaries**
+- Search India Water Portal, India-WRIS, or other government sources
+- Pro: Hydrologically correct if available; no delineation work required
+- Con: May not be available for the study area; may require additional download
+
+**Recommended approach:** Use Option A for code testing only; use Option B for any scientific analysis once SRTM DEM is downloaded.
+
+**User action required:** Select study area and watershed delineation approach. See docs/training/watershed_plan.md for SRTM download instructions.
 
 ---
 

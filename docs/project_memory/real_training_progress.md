@@ -35,7 +35,8 @@ Branch: `real-training` | Base commit: `52303da` | Tag: `real-training-start`
 - [x] Phase D1: Truthful data status (generated, not typed) — src/utils/data_status.py, banner generation, replace hard-coded warnings in overview/environmental_data/structures/reporting/export/ai_predictions/study_area, app.py sidebar banner, integration tests (6 pass), mutations (M16-M18) + audit (0 findings) — COMPLETE
 - [x] Phase D2: A real-data demo mode — data-mode selector, real-mode availability guard, run records, NOT AVAILABLE messages, tests — COMPLETE
 - [x] Phase D3: Parameter registry and verified sources — configs/parameters.yaml, status badges, sensitivity table, dashboard panel, tests, docs — IN PROGRESS
-- [ ] Phase D4: TD-001 watershed selection (options only) — decision entry, user action list, watershed_plan.md
+- [x] Phase D3: Parameter registry and verified sources — configs/parameters.yaml, docs/validation/parameter_sources.md, docs/validation/parameter_sensitivity.md, tests/integration/test_parameter_registry.py, tests/test_optimisation_engine.py, scripts/mutations.json (M19-M21) — COMPLETE
+- [x] Phase D4: TD-001 watershed selection (options only) — docs/training/watershed_plan.md created, docs/technical_decisions.md TD-001 updated with options — COMPLETE
 - [ ] Phase D5: Verify and record — full suite x2 + audit + mutation, STATUS_FOR_USER update, requirements matrix correction, exact user steps, commit on dashboard-real-data
 
 ## After F7
