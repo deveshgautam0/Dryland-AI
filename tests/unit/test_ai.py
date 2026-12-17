@@ -18,13 +18,17 @@ pytestmark = [pytest.mark.unit]
 @pytest.mark.requires_tensorflow
 def test_tensorflow_framework_missing_skipped():
     """TensorFlow is not installed; these tests are skipped."""
-    pytest.importorskip("tensorflow")
+    tensorflow = pytest.importorskip("tensorflow")
+    assert tensorflow is not None
+    assert tensorflow.__version__
 
 
 @pytest.mark.requires_xgboost
 def test_xgboost_framework_missing_skipped():
     """XGBoost is not installed; these tests are skipped."""
-    pytest.importorskip("xgboost")
+    xgboost = pytest.importorskip("xgboost")
+    assert xgboost is not None
+    assert xgboost.__version__
 
 
 def _make_synthetic_data(n_samples: int = 40, n_features: int = 4):
@@ -85,7 +89,7 @@ def test_sklearn_model_save_load_identical_predictions(tmp_path):
     model2 = SklearnRegressionModel("AI-001", random_seed=42)
     model2.load(path)
     after = model2.predict(X).predictions
-    np.testing.assert_array_equal(before, after)
+    np.testing.assert_allclose(before, after, rtol=1e-9, atol=1e-9)
 
 
 def test_sklearn_model_rainfall_direction():

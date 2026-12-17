@@ -1,0 +1,58 @@
+name: Tests
+
+on:
+  push:
+    branches: [ main, testing-suite ]
+  pull_request:
+    branches: [ main, testing-suite ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./Dryland AI
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Create and activate virtual environment
+        run: |
+          python -m venv .venv
+          source .venv/bin/activate
+          python --version
+
+      - name: Install runtime dependencies
+        run: |
+          source .venv/bin/activate
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then python -m pip install -r requirements.txt; fi
+
+      - name: Install test dependencies
+        run: |
+          source .venv/bin/activate
+          python -m pip install pytest pytest-cov pytest-randomly pytest-timeout
+          if [ -f requirements-dev.txt ]; then python -m pip install -r requirements-dev.txt; fi
+
+      - name: Run full test suite
+        run: |
+          source .venv/bin/activate
+          python -m pytest tests/ -q -rsxX
+
+      - name: Publish coverage
+        run: |
+          source .venv/bin/activate
+          python -m pytest tests/ -q --cov=src --cov-report=xml
+        if: always()
+
+      - name: Upload test results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pytest-results
+          path: reports/test_results.xml

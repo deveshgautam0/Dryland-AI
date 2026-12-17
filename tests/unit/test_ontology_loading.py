@@ -65,5 +65,7 @@ def test_hermit_reasoner_available():
 
         onto = get_ontology(f"file://{os.path.abspath(ONTOLOGY_PATH)}").load()
         sync_reasoner_hermit(onto, debug=False)
+        reasoned = onto.world.as_rdflib_graph()
+        assert len(reasoned) > 0, "HermiT reasoning produced an empty graph"
     except Exception as exc:  # Java not present or HermiT failed to start
         pytest.skip(f"HermiT reasoner failed to start: {exc!r}")

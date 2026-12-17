@@ -104,3 +104,4 @@ def test_soil_centroid_computed_in_projected_crs():
     # Must not raise on a geographic-CRS input; centroids are computed in UTM.
     ds = processor.to_xarray(gdf, attribute="Stex_D_T")
     assert ds is not None
+    assert "Stex_D_T" in ds.data_vars

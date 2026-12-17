@@ -26,7 +26,7 @@ Test counts below come from `python -m pytest tests/ --collect-only -q` (1249 co
 | 14 | Report generation | test_reporting(31), e2e/test_10_reports(3), reliability/test_reports(8), unit/test_reports_area14(4) | 46 | Unit, integration | Report numbers match saved results; read-only-folder failure tested |
 | 15 | Deployment and configuration | test_deployment(27), unit/test_deployment_area15(3) | 30 | Unit, integration, error_handling | .env.example completeness + start.sh tested; Docker skipped (not installed) |
 
-**Total tests in repository: 1276 collected.**
+**Total tests in repository: 1340 collected.**
 **Total per-area sum (approximate due to shared files across areas): ~1045** — the difference is shared files (test_simulation, test_geospatial_visualization) counted in multiple areas plus test_integration(35), test_project_setup(25), test_simple(1) not assigned to a single area.
 
 ## 2. Coverage Summary
