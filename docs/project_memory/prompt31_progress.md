@@ -29,6 +29,10 @@ Branch: `testing-suite` | Baseline commit: `87937cd` | Tag: `prompt31-start`
 - Recorded defect fixes in test_results.md; updated skipped table (only Docker skipped now), STATUS_FOR_USER.md, requirements matrix (all AI-001..010 PARTIAL "runs on synthetic data"), requirements-optional.txt, environment.yml.
 - Final suite: **1345 passed, 1 skipped (Docker), 1 xfailed, 0 failed, 0 error** — identical across two runs. Audit: 0 findings. Mutation: 15/15 CAUGHT, 0 survived.
 
+## Committed (awaiting approval before Prompt 32)
+
+- Commit `d09e614` on branch `testing-suite` (do not merge).
+
 ## Notes
 
 - 40MB of runtime log noise (logs/dryland.log.1..3) left uncommitted.
