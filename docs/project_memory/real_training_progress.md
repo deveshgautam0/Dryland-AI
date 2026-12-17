@@ -1,10 +1,10 @@
 # Real Training Progress — Prompt "Real-data training and validation" (Phases T0 to T9)
 
-Branch: `real-training` | Base commit: `4ae1253` | Tag: `real-training-start`
+Branch: `real-training` | Base commit: `52303da` | Tag: `real-training-start`
 
 ## Checklist (Phases T0 to T9)
 
-- [x] Phase T0: Safety, environment and clean-up of earlier claims (branch/tag, progress file, Keras saving decision, earlier-claim corrections, full suite x2)
+- [x] Phase T0: Safety, environment and clean-up of earlier claims (branch real-training at 52303da, tag real-training-start at 4ae1253, progress file, Keras saving decision, earlier-claim corrections across docs, full suite x2 identical: 1345 passed/1 skipped/1 xfailed/0 failed)
 - [ ] Phase T1: Define the learning tasks honestly (docs/training/task_definitions.md)
 - [ ] Phase T2: Assemble real input data for the training period (docs/data/data_verification.md)
 - [ ] Phase T3: Build the training dataset (src/training/dataset_builder.py, configs/experiments/train_task_a.yaml, docs/training/split_design.md, data/processed/training/, tests/training/test_leakage.py)
