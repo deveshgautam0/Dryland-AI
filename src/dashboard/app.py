@@ -32,6 +32,12 @@ import streamlit as st
 from src.utils.data_status import build_data_status, generate_banner
 from src.utils.logging_config import get_logger
 from src.utils.path_manager import OUTPUTS_DIR
+from src.utils.provenance import DataMode, set_data_mode
+from src.dashboard.real_data_demo import (
+    get_available_stations,
+    get_data_mode_label,
+    is_real_mode_available,
+)
 
 logger = get_logger(__name__)
 
@@ -72,6 +78,7 @@ def _init_session_state() -> None:
         "optimisation_error": None,
         "comparison_results": None,
         "export_ready": False,
+        "data_mode": DataMode.TEST.value,
     }
     for key, value in defaults.items():
         if key not in st.session_state:
@@ -98,6 +105,8 @@ def _render_data_status() -> None:
     The banner text is generated from `src.utils.data_status.build_data_status`,
     which inspects files on disk and their provenance sidecars. It is never
     hard-coded in any page module.
+
+    Includes a data-mode selector (synthetic test data vs real data demo).
     """
     st.sidebar.divider()
     st.sidebar.subheader("Data Status")
@@ -110,6 +119,38 @@ def _render_data_status() -> None:
         st.sidebar.success(banner)
     else:
         st.sidebar.info(banner)
+
+    # Data-mode selector
+    st.sidebar.divider()
+    st.sidebar.subheader("Data Mode")
+
+    real_available = is_real_mode_available()
+    current_mode = st.session_state.get("data_mode", DataMode.TEST.value)
+
+    # Determine if real mode is disabled
+    real_disabled = not real_available
+
+    selected_mode = st.sidebar.radio(
+        "Data source:",
+        options=["Synthetic test data", "Real data (demo)"],
+        index=0 if current_mode == DataMode.TEST.value else 1,
+        disabled=not real_available,
+        help="Synthetic test data uses fixtures. Real data (demo) uses verified "
+        "observations from data/raw/ (PIPELINE DEMO, NOT DRYLAND).",
+    )
+
+    # Update mode and provenance module if changed
+    new_mode = DataMode.REAL.value if selected_mode == "Real data (demo)" else DataMode.TEST.value
+    if new_mode != current_mode:
+        set_data_mode(new_mode)
+        st.session_state["data_mode"] = new_mode
+
+    if real_disabled:
+        st.sidebar.caption(
+            "Real data disabled: no verified data sources found in data/raw/. "
+            "Download IMD, NASA POWER, CGWB, Bhuvan NRSC, or India Water Portal "
+            "data first."
+        )
 
     # Checksums and run ID
     st.sidebar.caption(f"Run ID: {status.run_id}")

@@ -199,7 +199,8 @@ def _build_source_status(name: str, info: dict[str, str]) -> SourceStatus:
             real_and_verified=False,
             files=[str(p)],
             reason=f"No valid provenance sidecar: {exc}",
-            checksum=sha256_file(p),
+            checksum=None,
+            study_area_label=None,
         )
 
     # Check checksum matches.
