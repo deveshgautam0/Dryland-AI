@@ -20,6 +20,7 @@ Branch: `testing-suite` | Baseline commit: `87937cd` | Tag: `prompt31-start`
 - [x] Phase 9: Fix genuine defects found (SOSA terms — unit decision PENDING user; flow accumulation overflow; centroids — done; dims→sizes; pydantic validator; map_export Description) — suite 1335 passed/3 skipped/1 xfailed/0 failed/0 error
 - [x] Phase 10: Regression baselines (tests/regression/baselines/water_balance_scs_cn.json ANALYTICAL CN=75→Q=9.29; scripts/update_baselines.py; docs/validation/regression_test_report.md; new regression test test_regression_scs_cn_cn75) — suite 1336 passed/3 skipped/1 xfailed/0 failed/0 error
 - [x] Phase 11: Full run and records (run_all_tests.sh; docs/validation/test_results.md with real counts 1336 passed/3 skipped/1 xfailed/0 error; docs/validation/test_strategy.md updated; docs/requirements_matrix.md test mappings added; docs/STATUS_FOR_USER.md Testing section added; .github/workflows/tests.yml created; audit 0 findings; mutation 15/15 CAUGHT)
+- [x] Phase 12: Finish (final status report below; commit on testing-suite; do not merge; waiting for approval before Prompt 32)
 - [ ] Phase 11: Full run and records (run_all_tests.sh, test_results.md, requirements_matrix, STATUS_FOR_USER, CI workflow)
 - [ ] Phase 12: Finish (final status report, commit, stop for approval before Prompt 32)
 
