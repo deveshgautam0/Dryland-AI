@@ -15,6 +15,7 @@ import tempfile
 import streamlit as st
 
 from src.visualization.map_export import MapExporter
+from src.utils.data_status import build_data_status, generate_banner
 from src.utils.logging_config import get_logger
 
 logger = get_logger(__name__)
@@ -203,13 +204,17 @@ def render() -> None:
 
     st.divider()
 
-    # Metadata provenance notice
-    st.subheader("Data Provenance Notice")
-    st.info(
-        "All exported data is **synthetic test fixture data**. "
-        "All outputs are marked as **simulated** — not field-validated "
-        "observations. Do not present exported results as real-world measurements."
-    )
+    # Data-origin banner (generated from data_status, never hard-coded)
+    st.subheader("Data Origin")
+    status = build_data_status()
+    banner = generate_banner(status)
+    if status.data_mode == "real":
+        st.success(banner)
+    else:
+        st.info(banner)
+
+    # Full pipeline export
+    st.divider()
 
     # Full pipeline export
     st.divider()

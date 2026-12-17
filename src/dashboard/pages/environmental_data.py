@@ -1,8 +1,8 @@
 """Environmental Data page for the Dryland Water Harvesting dashboard.
 
 Displays rainfall, evapotranspiration, soil, land use, terrain, and
-groundwater data layers. All data is synthetic test fixtures — clearly
-labeled and never presented as real observations.
+groundwater data layers. The data-origin banner is generated from
+`src.utils.data_status` and is never hard-coded in this module.
 """
 
 from __future__ import annotations
@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
+from src.utils.data_status import build_data_status, generate_banner
 from src.utils.logging_config import get_logger
 
 logger = get_logger(__name__)
@@ -150,14 +151,14 @@ def render() -> None:
 
     st.divider()
 
-    # Data provenance notice
-    st.subheader("Data Provenance Notice")
-    st.info(
-        "All environmental data is **synthetic test fixture data**. "
-        "No genuine data has been downloaded for any data source. "
-        "Values are generated for demonstration purposes only and "
-        "should not be used for decision-making without real data."
-    )
+    # Data-origin banner (generated from data_status, never hard-coded)
+    st.subheader("Data Origin")
+    status = build_data_status()
+    banner = generate_banner(status)
+    if status.data_mode == "real":
+        st.success(banner)
+    else:
+        st.info(banner)
 
 
 # Allow running this page directly for testing

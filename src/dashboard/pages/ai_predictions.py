@@ -17,6 +17,7 @@ from src.models.model_implementations import (
     create_model,
     get_available_models,
 )
+from src.utils.data_status import build_data_status, generate_banner
 from src.utils.logging_config import get_logger
 
 logger = get_logger(__name__)
@@ -78,7 +79,13 @@ def render() -> None:
 
     # Input data section
     st.subheader("Input Data")
-    st.caption("Provide input features for prediction. All values are synthetic test fixtures.")
+    status = build_data_status()
+    banner = generate_banner(status)
+    if status.data_mode == "real":
+        st.success(banner)
+    else:
+        st.info(banner)
+    st.caption("Provide input features for prediction.")
 
     # Get model data spec to understand required features
     from src.models.data_prep import get_model_data_spec
