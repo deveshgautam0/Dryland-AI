@@ -5,12 +5,14 @@ IMD data access is unverified (see docs/data_sources.md); no actual download
 is attempted in these tests.
 """
 
+
 from __future__ import annotations
 
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
+pytestmark = [pytest.mark.unit]
 
 from src.data_acquisition.imd_client import (
     IMDClient,

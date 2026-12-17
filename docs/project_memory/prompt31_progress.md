@@ -7,7 +7,7 @@ Branch: `testing-suite` | Baseline commit: `87937cd` | Tag: `prompt31-start`
 - [x] Phase 0: Safety and progress file (baseline commit, tag, progress file, starting test results)
 - [x] Phase 1: Repair the regressions (imd_client.py ensure_directory restored; report_generator.py syntax fixed; common_pipeline.py missing-column check reordered; report_generator.py report_id validation added; tests/reliability/conftest.py added for no_network fixture; regression test rewritten with hand-worked analytical baselines; 4 test verdicts given; test_04_queries unchanged 33/33)
 - [x] Phase 2: Pytest configuration (pytest.ini timeout=300 added; all markers registered; tests/conftest.py network guard + real_data skip created; requirements-dev.txt pinned; 1248 passed/1 xfailed/0 failed/0 error identical twice, random order seed 3926816359)
-- [ ] Phase 3: Inventory, coverage and traceability (test_strategy.md, requirements traceability)
+- [x] Phase 3: Inventory, coverage and traceability (test_strategy.md rewritten with real numbers: 1249 collected, 76% coverage, 51 requirements traced, markers added to all 27 test files lacking them; suite unchanged 1248 passed/1 xfailed/0 failed/0 error)
 - [ ] Phase 4: Test quality audit and mutation check (scripts/audit_tests.py, scripts/mutation_check.py)
 - [ ] Phase 5: Tests for areas 1 to 5 (connectors, preprocessing, raster/vector, soil/environment, ontology loading)
 - [ ] Phase 6: Tests for areas 6 to 10 (knowledge-graph queries, AI training/inference, hydrology, structures, optimisation)

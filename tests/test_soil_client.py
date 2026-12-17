@@ -5,6 +5,7 @@ NBSS&LUP data access is partially verified (see docs/data_sources.md); no actual
 download is attempted in these tests.
 """
 
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -13,6 +14,7 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 import pytest
+pytestmark = [pytest.mark.unit]
 from shapely.geometry import Polygon
 
 from src.data_acquisition.soil_client import (

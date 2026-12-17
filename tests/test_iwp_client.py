@@ -4,12 +4,14 @@ All tests use synthetic GeoJSON/GeoPackage files - no actual API calls are made.
 India Water Portal access is unverified (see docs/data_sources.md).
 """
 
+
 from __future__ import annotations
 
 from pathlib import Path
 
 import geopandas as gpd
 import pytest
+pytestmark = [pytest.mark.unit]
 from shapely.geometry import Polygon
 
 from src.data_acquisition.india_water_portal_client import (

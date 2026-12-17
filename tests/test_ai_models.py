@@ -13,9 +13,11 @@ Covers:
 - Blocker documentation for unavailable frameworks
 """
 
+
 import os
 import tempfile
 import pytest
+pytestmark = [pytest.mark.unit]
 import numpy as np
 import pandas as pd
 

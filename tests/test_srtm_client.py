@@ -4,12 +4,14 @@ All tests use synthetic GeoTIFF files - no actual USGS API calls are made.
 SRTM data access is partially verified (see docs/data_sources.md).
 """
 
+
 from __future__ import annotations
 
 from pathlib import Path
 
 import numpy as np
 import pytest
+pytestmark = [pytest.mark.unit]
 import rasterio
 from rasterio.transform import from_bounds
 

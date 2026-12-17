@@ -8,6 +8,7 @@ Verifies:
 - Path handling
 """
 
+
 from __future__ import annotations
 
 import json
@@ -16,6 +17,7 @@ import tempfile
 from pathlib import Path
 
 import pytest
+pytestmark = [pytest.mark.unit]
 import yaml
 
 from src.utils.config_loader import (

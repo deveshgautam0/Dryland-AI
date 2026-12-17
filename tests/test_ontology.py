@@ -18,6 +18,8 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+pytestmark = [pytest.mark.unit]
+
 from rdflib import Graph, Namespace, RDF, RDFS, OWL, XSD, URIRef
 
 # Ontology namespace

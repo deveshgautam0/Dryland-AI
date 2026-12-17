@@ -17,6 +17,7 @@ All tests use synthetic test fixtures — clearly labeled as such.
 No performance results are presented as real-world model performance.
 """
 
+
 import json
 import os
 import tempfile
@@ -24,6 +25,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 import pytest
+pytestmark = [pytest.mark.integration]
 import yaml
 
 from src.experiments import (
