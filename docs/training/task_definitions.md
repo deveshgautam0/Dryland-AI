@@ -128,6 +128,8 @@ Decision from user input: **undecided**. No option selected yet.
 
 **Specific yield: UNRESOLVED** — none provided by the user. Task B cannot produce a physically-grounded recharge estimate until a specific yield value/source is supplied.
 
+**Monsoon seasons (≥80% of days present, Jun–Sep) across all 101 stations:** 28 stations have ≥1 such season, 3 have ≥2, **0 have ≥3**. No station has three well-covered monsoon seasons, so no station can support a train/validation/test split with a monsoon in the test period. Deep models (LSTM/GRU/CNN) requiring multiple monsoon seasons are therefore not supportable on this Himachal data.
+
 ---
 
 ## 5. Phase T1b findings (using all 101 Himachal Pradesh stations as PIPELINE DEMO, NOT DRYLAND)
@@ -258,14 +260,62 @@ The provenance file is left untouched; corrections are recorded here and in `doc
 
 **Specific yield: UNRESOLVED** — none provided by the user. Task B cannot produce a physically-grounded recharge estimate until a specific yield value/source is supplied.
 
+**Monsoon seasons (≥80% of days present, Jun–Sep) across all 101 stations:** 28 stations have ≥1 such season, 3 have ≥2, **0 have ≥3**. No station has three well-covered monsoon seasons, so no station can support a train/validation/test split with a monsoon in the test period. Deep models (LSTM/GRU/CNN) requiring multiple monsoon seasons are therefore not supportable on this Himachal data.
+
 ---
 
-## 6. Decisions needed from the user
+## 6. Phase T1c dryland-candidate states from NWIC CKAN listing (step 6 — not downloaded)
+
+Queried `https://nwdp.nwic.gov.in/api/3/action/package_search?q=groundwater%20telemetry&rows=100` (135 packages returned). Ground Water Level (Telemetry) datasets exist for many states, most with a 1991–2020 historical resource and/or a 2021–2025 (sometimes 2026–2030) resource. None downloaded.
+
+States whose GW telemetry dataset includes a **dryland region** (per the task examples: Rajasthan, Gujarat, Maharashtra, Karnataka, Andhra Pradesh, Telangana — plus Haryana, Punjab, Madhya Pradesh, Tamil Nadu which are also semi-arid/dryland-prone):
+
+| State | GW telemetry time ranges available (from CKAN listing) | Dryland region? |
+|-------|-------------------------------------------------------|-----------------|
+| Rajasthan | 1991–2020, 2021–2025 | Yes |
+| Gujarat | 1991–2020, 2021–2025 | Yes |
+| Maharashtra | 1991–2020, 2021–2025, 2026–2030 | Yes |
+| Karnataka | 1991–2020, 2018–2020, 2021–2022, 2021–2025 | Yes |
+| Andhra Pradesh | 1991–2020, 2021–2025 | Yes |
+| Telangana | 1991–2020, 2021–2025, 2026–2030 | Yes |
+| Haryana | 1991–2020, 2021–2025, 2026–2030 | Yes (semi-arid) |
+| Punjab | 1991–2020, 2021–2025 | Yes (semi-arid) |
+| Madhya Pradesh | 1991–2020, 2021–2025, 2026–2030 | Yes (parts) |
+| Tamil Nadu | 1991–2020, 2021–2025, 2026–2030 (monthly 1992–2026) | Yes (parts) |
+
+Other states with GW telemetry (not dryland examples): Himachal Pradesh (2021–2025 — current demo), Odisha, Uttarakhand, Meghalaya, Goa, Puducherry, Mizoram, Manipur, Tripura, Nagaland, Assam, Bihar, Kerala, Jharkhand, Chhattisgarh, West Bengal, Delhi, Uttar Pradesh.
+
+**None downloaded yet.** Downloading any of these is a future (Phase T2+) decision requiring user approval of the study area.
+
+---
+
+## 7. What the Himachal demo data CAN and CANNOT support (step 7)
+
+Plain table based on all profiling above (101 stations, PIPELINE DEMO, NOT DRYLAND).
+
+| Question | Supported? | Evidence |
+|----------|-----------|----------|
+| Station-level groundwater labels for Shimla district | **No** | 0 CGWB stations in Shimla district (T1) |
+| Station-level labels for Himachal Pradesh state-wide | **Yes, weak** | 101 stations, but max completeness 80.6%, 38% below 50%, coordinates unreliable (51 swapped lat/lon) |
+| ≥3 monsoon seasons (≥80% days) for train/val/test split | **No** | 0 stations have 3 such seasons; max 2 (reports/training/cgwb_station_completeness.csv) |
+| Forcing × groundwater overlap beyond ~10.5 months | **No** | Forcing (IMD/NASA POWER) only 2021–2022 locally; groundwater runs to 2025-11 |
+| NASA POWER numeric values available locally | **No** | Local JSON has metadata only; values live under `properties.parameter` but only for 2021–2022 (730 daily × 7 params) |
+| IMD rainfall beyond 2022 locally | **No** | Local NetCDF covers 2021–2022 only |
+| Level sign convention (depth-below-ground vs elevation) | **UNRESOLVED** | CKAN metadata ambiguous ("Aquifer Level" + "Groundwater Depth Measurements"); all-station sign test nearly split (41 rise / 45 fall / 1 flat of 87 qualifying stations) — reports/training/cgwb_station_sign_test.csv |
+| QC-flagged extreme levels (|level|>100 m) identified | **Yes** | 4,688 records (2.46%), 5 stations — flags only, nothing removed — reports/training/cgwb_qc_outliers_per_station.csv |
+| Corrected station coordinates (swap/flagged) | **Yes** | 45 original, 48 swapped, 8 unexplained — reports/training/cgwb_station_coordinates_corrected.csv |
+| RL_MSL usable to convert depth↔elevation | **No** | 100% NaN |
+
+**Bottom line for the Himachal demo:** No station has three well-covered monsoon seasons, forcing overlaps groundwater only ~10.5 months (2022), coordinates are unreliable for half the stations, and the level sign convention is unresolved. The Himachal data can support a **code-correctness pipeline demonstration only** — not a train/validation/test evaluation with a monsoon in the test period, and not a dryland result. Any dryland evaluation requires a real dryland study area + bounding box + downloaded dryland-state GW telemetry (e.g., Rajasthan, Gujarat, Maharashtra, Karnataka, Andhra Pradesh, Telangana) plus corresponding forcing data.
+
+---
+
+## 8. Decisions needed from the user
 
 1. **Study area:** not decided. Currently using Himachal Pradesh files as **PIPELINE DEMO, NOT DRYLAND**. Confirm whether to continue with HP as a demo or wait for a real dryland study area + bounding box.
 2. **Task C (site suitability):** undecided. Choose A (real structure locations), B (documented guideline rules — needs citable source), or C (skip suitability).
 3. **Specific yield:** none provided → **UNRESOLVED**; Task B target remains an unverified derived estimate until supplied.
-4. **Level sign convention:** UNRESOLVED (step 5.2 tentative support only). User to confirm whether the level value rises or falls when the water table rises.
-5. **Coordinate reliability:** 51 stations have swapped lat/lon. User to confirm whether coordinates can be trusted or need re-sourcing.
+4. **Level sign convention:** UNRESOLVED (step 5.2/7 tentative support only — nearly split 41/45). User to confirm whether the level value rises or falls when the water table rises.
+5. **Coordinate reliability:** 51 stations have swapped lat/lon; 8 stations remain unexplained after swap. User to confirm whether coordinates can be trusted or need re-sourcing.
 
 All outputs in this phase are labelled **PIPELINE DEMO, NOT DRYLAND**. I do not claim the system is validated.
