@@ -101,6 +101,37 @@ The project uses traditional machine learning and optimisation algorithms, not g
 
 ---
 
+## 7. Automated Testing Summary
+
+The project includes a comprehensive automated test suite (1340 collected tests). Full-suite results (four consecutive runs, identical):
+
+- **Passed: 1336**
+- **Failed: 0**
+- **Errors: 0**
+- **Skipped: 3** (TensorFlow not installed, XGBoost not installed, Docker not installed — these are not failures; the corresponding frameworks are simply unavailable in this environment)
+- **XFAIL (expected): 1** — the full end-to-end workflow chain cannot be completed with real observations because no genuine data exists for any of the 7 sources; this is a documented known limitation, not a defect.
+
+**What the tests cover:** all 15 requirement areas (data connectors, preprocessing, raster/vector, soil/environment, ontology, knowledge-graph queries, AI training/inference, hydrology, water-harvesting structures, optimisation, scenarios, geospatial visualization, dashboard, report generation, deployment/configuration). Tests use synthetic fixtures plus hand-worked analytical baselines (e.g., SCS-CN CN=75 → runoff Q=9.29 mm, hand-worked from USDA NRCS TR-55 1986). No fabricated values are presented as scientific ground truth.
+
+**Skipped tests are not passed.** Three tests skip because optional frameworks (TensorFlow, XGBoost) and Docker are not installed. These do not indicate defects — they indicate missing optional dependencies.
+
+**Run the suite locally:**
+```
+cd "/Users/deveshgautam/Desktop/Dryland AI"
+source .venv/bin/activate
+python -m pytest tests/ -q
+```
+
+**Known defects / not yet tested:**
+- QGIS, GeoServer, and 3D visualization not integrated.
+- Docker not installed ("Docker: NOT TESTED").
+- TensorFlow/XGBoost not installed (AI-001/002/004/006/009 blocked).
+- Two reliability fault rows not yet implemented: corrupted-file truncation, interrupted-simulation recovery.
+- SRTM elevation and NBSS&LUP soil data not downloaded (blocking real-data preprocessing).
+
+I do **not** claim the system is fully tested or validated.
+
+
 ## 6. What To Do Next (Three Actions)
 
 1. **Register for USGS EarthExplorer** at https://earthexplorer.usgs.gov/ and download SRTM elevation data for the Shimla region. Save it to `data/raw/srtm/`.

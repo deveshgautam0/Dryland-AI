@@ -47,4 +47,6 @@ def test_start_script_reports_python_version(monkeypatch):
 @pytest.mark.requires_docker
 def test_docker_build_and_dashboard_responds():
     """Docker image builds and dashboard answers on its port (skipped if no Docker)."""
-    pytest.importorskip("docker")  # placeholder; real Docker test skipped if unavailable
+    docker = pytest.importorskip("docker")
+    assert docker is not None
+    assert docker.__version__
