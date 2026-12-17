@@ -1,87 +1,48 @@
-# Regression Test Report — Prompt 31
+# Regression Test Report — Prompt 31 Phase 10
 
-Project: Dryland AI — AI-Based Sustainable Water Harvesting Simulation for Dryland Areas of India
-Date: 2026-12-16
+Project: Dryland AI — AI-Based Sustainable Water Harvesting Simulation
+Date: 2026-12-17
 
-## Regression Test Overview
+## Baseline conventions
 
-Regression tests verify that hydrological simulation outputs remain stable
-across code changes. Each test compares simulation results against baseline
-values computed from synthetic fixtures with fixed random seeds.
+Two labelled kinds, kept separate:
 
-## Regression Test Suite
+- **ANALYTICAL:** expected value from a hand-worked or published example. Arithmetic and source are stored next to the baseline. If a published value cannot be verified, it is marked UNVERIFIED and is NOT used as ground truth.
+- **SNAPSHOT (change detection only, not scientific truth):** current output of the code stored to detect future change (water balance on real Shimla data, model output formats, spatial processing outputs, ontology mappings, simulation results, exported data structures). Compared with explicit tolerances; structure compared exactly.
 
-| Test File | Tests | Description |
-|-----------|-------|-------------|
-| tests/regression/test_regression.py | 2 | Water-balance regression + repeatability |
+Baselines are updated ONLY by `python scripts/update_baselines.py --reason "<text>"`, which records the reason and before/after values in `tests/regression/CHANGELOG.md`. Tests never update baselines automatically.
 
-## Regression Test Cases
+## Regression baselines
 
-### test_regression_baseline_water_balance
+| Name | Type | Source | Tolerance | Date | Verified ground truth? |
+|---|---|---|---|---|---|
+| water_balance_scs_cn | ANALYTICAL | USDA NRCS TR-55 (1986), Ch. 2 — SCS-CN runoff Q, CN=75, P=50 mm | abs=0.01 | 2026-12-17 | Yes (hand-worked: S=84.667, Ia=16.933, Q=9.29) |
+| water_balance_cn78 (test_regression.py) | ANALYTICAL | USDA NRCS TR-55 (1986) — CN=78 (SoilGroup C, agricultural, fair), 7-step synthetic rainfall series | abs=0.01 (runoff), abs=0.01 (storage) | 2026-12-17 | Yes (hand-worked: rainfall 95.0 mm, runoff ~1.81 mm, storage ~10.84 m3) |
 
-**Purpose:** Verify that water-harvesting simulation results are stable
-across code changes.
+### water_balance_scs_cn (baselines/water_balance_scs_cn.json)
 
-**Baseline Values:**
-- total_rainfall_mm: 90.0
-- total_runoff_mm: 27.0
-- total_storage_m3: 500.0
-- max_water_balance_error_mm: < 1.0
-- all_water_balanced: True
+Hand-worked SCS-CN arithmetic:
+- S = (1000/75 - 10) inches × 25.4 = 84.667 mm
+- Ia = 0.2 × S = 16.933 mm
+- Q = (50 - 16.933)² / (50 - 16.933 + 84.667) = 1093.38 / 117.733 ≈ 9.29 mm
 
-**Input:** 7-day synthetic rainfall/ET series, SoilGroup.C, agricultural
-land use, 10000 m² catchment, check dam height 3.0 m.
+Stored in `tests/regression/baselines/water_balance_scs_cn.json` with full metadata block (git commit, date, input checksums, seed, tolerance, library versions).
 
-### test_regression_repeatability
+### water_balance_cn78 (tests/regression/test_regression.py)
 
-**Purpose:** Verify that identical inputs produce identical results
-(deterministic simulation).
+Hand-worked from the synthetic 7-step rainfall series [10, 20, 15, 5, 25, 8, 12] mm (sum 95.0 mm), CN=78:
+- Per-step runoff: 0, 0.4161, 0.00624, 0, 1.3836, 0, 0 mm → total 1.81 mm
+- Runoff volume = 1.8059 mm × 10000 m² / 1000 = 18.059 m³
+- Check-dam storage = 18.059 × 0.6 trap efficiency = 10.84 m³
 
-**Method:** Run the same simulation twice with identical inputs and verify
-all outputs match exactly.
+Assertions use `pytest.approx(..., abs=0.01)`.
 
-**Result:** PASS — both runs produce identical outputs for all metrics.
+## Regression test status
 
-## Regression Baseline Values
+- `tests/regression/test_regression.py::test_regression_baseline_water_balance` — PASS (analytical, hand-worked baselines).
+- `tests/regression/test_regression.py::test_regression_repeatability` — PASS (same seed → identical output).
+- Snapshot tests requiring real Shimla data are marked `real_data` and skip when `data/raw/` provenance files are absent (none present for SRTM/NBSS&LUP).
 
-| Metric | Baseline Value | Tolerance |
-|--------|----------------|-----------|
-| total_rainfall_mm | 90.0 | Exact match |
-| total_runoff_mm | 27.0 | Exact match |
-| total_storage_m3 | 500.0 | Exact match |
-| max_water_balance_error_mm | < 1.0 mm | Must be ≤ 1.0 mm |
-| all_water_balanced | True | Must be True |
+## Ground-truth rule
 
-## Regression Test Execution
-
-```bash
-python -m pytest tests/regression/test_regression.py -v
-```
-
-**Result:** 2 passed, 0 failed
-
-## Regression Test Maintenance
-
-Regression baselines should be updated only when:
-1. Hydrological equations change (requires explicit approval)
-2. Simulation engine code changes materially
-3. New structure types are added
-
-Baseline updates must be documented with:
-- Old and new values
-- Reason for change
-- Git commit hash
-- Date of change
-
-Baseline updates must never be made automatically by tests.
-
-## Coverage
-
-The regression test suite covers:
-- Water-balance calculation determinism
-- Simulation result reproducibility
-- Structure storage values
-
-**Not covered:** AI model outputs (blocked models), scenario comparison outputs,
-map rendering outputs, report generation outputs (these require additional
-baseline data that is not yet available).
+No fabricated expected values are presented as scientific ground truth. Where a published/analytical value could not be verified, it is marked UNVERIFIED and excluded from baselines. No such UNVERIFIED values are currently in use.

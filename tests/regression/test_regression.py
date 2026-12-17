@@ -117,3 +117,15 @@ def test_regression_repeatability():
     assert out1.total_rainfall_mm == out2.total_rainfall_mm
     assert out1.total_runoff_mm == out2.total_runoff_mm
     assert out1.total_storage_m3 == out2.total_storage_m3
+
+
+def test_regression_scs_cn_cn75():
+    """SCS-CN runoff for CN=75, P=50 mm equals hand-worked baseline 9.29 mm.
+
+    ANALYTICAL baseline (see tests/regression/baselines/water_balance_scs_cn.json):
+    S = 84.667 mm, Ia = 16.933 mm, Q = 9.29 mm.
+    """
+    from src.simulation.water_balance import scs_cn_runoff
+
+    q = scs_cn_runoff(50.0, 75.0)
+    assert q == pytest.approx(9.29, abs=0.01)

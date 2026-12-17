@@ -17,8 +17,8 @@ Branch: `testing-suite` | Baseline commit: `87937cd` | Tag: `prompt31-start`
 - [x] Phase 7: Tests for areas 11 to 15 (unit/test_scenarios, test_reports_area14, test_deployment_area15, test_dashboard_apptest added; empty-data viz test added; suite 1335 passed/3 skipped/1 xfailed/0 failed/0 error)
 - [x] Phase 8: Reliability and error-handling tests (tests/reliability/ existing coverage 72 tests; docs/validation/reliability_report.md documents fault-table coverage, gaps, and direct-write-to-final-file locations; suite 1335 passed/3 skipped/1 xfailed/0 failed/0 error)
 - [x] Phase 8: Reliability and error-handling tests (tests/reliability/ existing coverage 72 tests; docs/validation/reliability_report.md documents fault-table coverage, gaps, and direct-write-to-final-file locations; suite 1335 passed/3 skipped/1 xfailed/0 failed/0 error)
-- [x] Phase 9: Fix genuine defects found (SOSA terms — unit decision PENDING user; flow accumulation overflow; centroids — done; dims→sizes; pydantic validator; map_export Description)
-- [ ] Phase 10: Regression baselines (baselines/, regression_test_report.md, update_baselines.py)
+- [x] Phase 9: Fix genuine defects found (SOSA terms — unit decision PENDING user; flow accumulation overflow; centroids — done; dims→sizes; pydantic validator; map_export Description) — suite 1335 passed/3 skipped/1 xfailed/0 failed/0 error
+- [x] Phase 10: Regression baselines (tests/regression/baselines/water_balance_scs_cn.json ANALYTICAL CN=75→Q=9.29; scripts/update_baselines.py; docs/validation/regression_test_report.md; new regression test test_regression_scs_cn_cn75) — suite 1336 passed/3 skipped/1 xfailed/0 failed/0 error
 - [ ] Phase 11: Full run and records (run_all_tests.sh, test_results.md, requirements_matrix, STATUS_FOR_USER, CI workflow)
 - [ ] Phase 12: Finish (final status report, commit, stop for approval before Prompt 32)
 

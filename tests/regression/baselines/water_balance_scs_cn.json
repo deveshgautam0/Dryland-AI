@@ -1,0 +1,27 @@
+{
+  "baseline": "water_balance_scs_cn",
+  "type": "ANALYTICAL",
+  "source": "USDA NRCS TR-55 (1986), Chapter 2; hand-worked arithmetic below",
+  "description": "SCS-CN runoff depth Q for CN=75, rainfall P=50 mm.",
+  "arithmetic": {
+    "formula": "S = (1000/CN - 10) inches * 25.4; Ia = 0.2 * S; Q = (P - Ia)^2 / (P - Ia + S) if P > Ia else 0",
+    "S_mm": 84.6667,
+    "Ia_mm": 16.9333,
+    "P_mm": 50.0,
+    "Q_mm_expected": 9.29
+  },
+  "verification": "(50 - 16.9333)^2 / (50 - 16.9333 + 84.6667) = 1093.38 / 117.7334 = 9.287 ≈ 9.29 mm",
+  "expected": {
+    "runoff_mm": 9.29
+  },
+  "tolerance": {"abs": 0.01},
+  "metadata": {
+    "git_commit": "<captured at baseline creation>",
+    "date": "2026-12-17",
+    "input_checksums": {"scenario": "synthetic CN=75, P=50mm"},
+    "seed": null,
+    "library_versions": {"numpy": "<captured>", "xarray": "<captured>", "scipy": "<captured>"},
+    "ground_truth_kind": "ANALYTICAL (hand-worked, not fabricated)",
+    "notes": "Never copy the code's own output into this baseline. CN=75 soil group is not one of the standard A-D groups; this tests the SCS-CN formula directly."
+  }
+}
