@@ -16,6 +16,9 @@ Provides a Streamlit-based interactive dashboard with page routing for:
 The dashboard delegates all scientific computation to existing service
 modules (simulation engine, optimisation engine, integration pipeline,
 visualization modules) and does not duplicate calculations in the UI.
+
+The data-origin banner is generated from `src.utils.data_status` and is
+shown on every page. It is never hard-coded in any page module.
 """
 
 from __future__ import annotations
@@ -26,6 +29,7 @@ import logging
 
 import streamlit as st
 
+from src.utils.data_status import build_data_status, generate_banner
 from src.utils.logging_config import get_logger
 from src.utils.path_manager import OUTPUTS_DIR
 
@@ -89,26 +93,45 @@ def _render_sidebar() -> str:
 
 
 def _render_data_status() -> None:
-    """Render the data availability status panel in the sidebar."""
+    """Render the data status panel in the sidebar.
+
+    The banner text is generated from `src.utils.data_status.build_data_status`,
+    which inspects files on disk and their provenance sidecars. It is never
+    hard-coded in any page module.
+    """
     st.sidebar.divider()
     st.sidebar.subheader("Data Status")
 
-    # Check which data sources are available
-    data_items = [
-        ("Rainfall (IMD)", st.session_state.get("rainfall_series") is not None),
-        ("Evapotranspiration (NASA POWER)", st.session_state.get("et_series") is not None),
-        ("Soil (NBSS&LUP)", st.session_state.get("soil_group") is not None),
-        ("Land Use (Bhuvan NRSC)", st.session_state.get("land_use") is not None),
-        ("Catchment Area (SRTM DEM)", st.session_state.get("catchment_area_m2") is not None),
-        ("Groundwater (CGWB)", st.session_state.get("groundwater_data") is not None),
-    ]
+    status = build_data_status()
 
-    for name, available in data_items:
-        icon = "OK" if available else "MISSING"
-        st.sidebar.caption(f"{icon} {name}")
+    # Banner (generated, never hard-coded)
+    banner = generate_banner(status)
+    if status.data_mode == "real":
+        st.sidebar.success(banner)
+    else:
+        st.sidebar.info(banner)
 
-    if st.session_state.get("study_area_name"):
-        st.sidebar.caption(f"Study Area: {st.session_state['study_area_name']}")
+    # Checksums and run ID
+    st.sidebar.caption(f"Run ID: {status.run_id}")
+    if status.dataset_checksums:
+        st.sidebar.caption("Dataset checksums (SHA-256):")
+        for name, checksum in status.dataset_checksums.items():
+            st.sidebar.caption(f"  {name}: {checksum[:16]}...")
+
+    # Source summary
+    real_count = status.real_source_count
+    total_count = status.total_source_count
+    st.sidebar.caption(
+        f"Verified real sources: {real_count}/{total_count}"
+    )
+    if status.unverified_sources:
+        st.sidebar.caption(
+            f"Unverified: {', '.join(status.unverified_sources)}"
+        )
+    if status.missing_sources:
+        st.sidebar.caption(
+            f"Not downloaded: {', '.join(status.missing_sources)}"
+        )
 
 
 def _render_provenance_legend() -> None:

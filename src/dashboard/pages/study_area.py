@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import Any
 import streamlit as st
 
+from src.utils.data_status import build_data_status, generate_banner
 from src.utils.logging_config import get_logger
 
 logger = get_logger(__name__)
@@ -22,12 +23,15 @@ def render() -> None:
 
     st.divider()
 
-    # Unresolved decision notice
-    st.warning(
-        "TD-001 (Watershed Selection) is UNRESOLVED: no specific watershed "
-        "has been selected. Only synthetic test fixtures are available. "
-        "Results are illustrative and not field-validated."
-    )
+    # Data-origin banner (generated from data_status, never hard-coded)
+    status = build_data_status()
+    banner = generate_banner(status)
+    if status.data_mode == "real":
+        st.success(banner)
+    else:
+        st.info(banner)
+
+    st.divider()
 
     # Pre-defined synthetic study areas
     st.subheader("Available Study Areas (Synthetic Test Fixtures)")

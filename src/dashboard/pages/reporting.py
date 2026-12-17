@@ -3,8 +3,8 @@
 Provides report generation, chart creation, and multi-format export
 capabilities (CSV, GeoJSON, GeoTIFF, RDF, PDF).
 
-All outputs are clearly marked as simulated outputs derived from synthetic
-test fixtures — never presented as real observations.
+Reports include a data-origin banner generated from `src.utils.data_status`,
+which reflects the actual state of data on disk (real vs synthetic).
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ from src.reporting.chart_generator import (
     create_scenario_comparison_chart,
     create_water_balance_chart,
 )
-from src.simulation.simulation_engine import SimulationOutput
+from src.utils.data_status import build_data_status, generate_banner
 from src.utils.logging_config import get_logger
 
 logger = get_logger(__name__)
@@ -180,9 +180,8 @@ def render() -> None:
                 structure_details=None,
                 ai_model_outputs=None,
                 limitations=[
-                    "All data is synthetic test fixture data.",
-                    "No genuine data downloaded for any data source.",
-                    "All outputs are simulated — not field-validated.",
+                    build_data_status().run_id,
+                    generate_banner(build_data_status()),
                 ],
             )
 

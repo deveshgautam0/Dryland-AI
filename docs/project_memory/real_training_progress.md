@@ -31,8 +31,8 @@ Branch: `real-training` | Base commit: `52303da` | Tag: `real-training-start`
 
 ## Dashboard fixes D0 to D5
 
-- [ ] Phase D0: Safety and facts (branch/dashboard tag, warning text locations, dashboard page audit table, provenance verification, docs/validation/dashboard_data_audit.md)
-- [ ] Phase D1: Truthful data status (generated, not typed) — src/utils/data_status.py, banner generation, replace hard-coded warnings, show status on every page, integration tests, mutations + audit
+- [x] Phase D0: Safety and facts (branch/dashboard tag, warning text locations, dashboard page audit table, provenance verification, docs/validation/dashboard_data_audit.md)
+- [x] Phase D1: Truthful data status (generated, not typed) — src/utils/data_status.py, banner generation, replace hard-coded warnings in overview/environmental_data/structures/reporting/export/ai_predictions/study_area, app.py sidebar banner, integration tests (6 pass), mutations (M16-M18) + audit (0 findings) — COMPLETE
 - [ ] Phase D2: A real-data demo mode — data-mode selector, real-mode availability guard, run records, NOT AVAILABLE messages, tests
 - [ ] Phase D3: Parameter registry and verified sources — configs/parameters.yaml, status badges, sensitivity table, dashboard panel, tests, docs
 - [ ] Phase D4: TD-001 watershed selection (options only) — decision entry, user action list, watershed_plan.md

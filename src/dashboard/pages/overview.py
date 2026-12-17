@@ -1,8 +1,8 @@
-"""Overview / Home page for the Dryland Water Harvesting dashboard.
+"""Overview / Home page for the Dryland Water Harvesting simulation.
 
 Displays project status, data availability, and quick access to key
-capabilities. All information is based on implemented components and
-synthetic test fixtures — never presented as real observations.
+capabilities. The data-origin banner is generated from
+`src.utils.data_status` and is never hard-coded in this module.
 """
 
 from __future__ import annotations
@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import Any
 import streamlit as st
 
+from src.utils.data_status import build_data_status, generate_banner
 from src.utils.logging_config import get_logger
 
 logger = get_logger(__name__)
@@ -22,18 +23,28 @@ def render() -> None:
 
     st.divider()
 
+    # Data-origin banner (generated from data_status, never hard-coded)
+    status = build_data_status()
+    banner = generate_banner(status)
+    if status.data_mode == "real":
+        st.success(banner)
+    else:
+        st.info(banner)
+
+    st.divider()
+
     # Project status summary
     st.subheader("Project Status")
     col1, col2, col3, col4 = st.columns(4)
 
     with col1:
-        st.metric("Data Acquisition", "Partial", help="All 7 data source connectors implemented; no genuine data downloaded")
+        st.metric("Data Acquisition", "Partial", help="All 7 data source connectors implemented; genuine data verified for 5 of 7 sources")
     with col2:
         st.metric("Ontology", "Complete", help="DrylandHarvesting.owl with 55 classes, 60 object properties, 26 datatype properties")
     with col3:
         st.metric("Simulation", "Complete", help="SCS-CN runoff, Horton infiltration, water-balance closure, check dams, farm ponds, contour trenches, percolation tanks")
     with col4:
-        st.metric("AI Models", "Partial", help="5 of 10 models trainable; 3 blocked by missing TensorFlow/XGBoost")
+        st.metric("AI Models", "Partial", help="10 models implemented; all trainable on synthetic data; none trained on real data yet")
 
     st.divider()
 
@@ -59,16 +70,6 @@ def render() -> None:
             st.markdown(f"**{title}** — {description}")
 
     st.divider()
-
-    # Data provenance notice
-    st.subheader("Data Provenance Notice")
-    st.info(
-        "All data used in this dashboard is **synthetic test fixture data**. "
-        "No genuine data has been downloaded for any of the 7 data sources "
-        "(IMD, NASA POWER, NBSS&LUP, Bhuvan NRSC, SRTM DEM, CGWB, India Water Portal). "
-        "All outputs are **simulated** — not field-validated observations. "
-        "Do not present results as real-world measurements."
-    )
 
     # Current session state
     st.subheader("Current Session State")

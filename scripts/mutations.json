@@ -13,5 +13,8 @@
   {"id": "M12", "file": "src/simulation/water_balance.py", "find": "SCS_INITIAL_ABSTRACTION_RATIO: float = 0.2", "replace": "SCS_INITIAL_ABSTRACTION_RATIO: float = 0.3", "tests": ["tests/validation/test_water_balance.py", "tests/test_simulation.py", "tests/e2e/test_06_simulation.py"]},
   {"id": "M13", "file": "src/simulation/simulation_engine.py", "find": "rainfall = rainfall * variation", "replace": "rainfall = rainfall / variation", "tests": ["tests/e2e/test_06_simulation.py", "tests/test_simulation.py", "tests/reliability/test_simulation.py"]},
   {"id": "M14", "file": "src/data_acquisition/srtm_processor.py", "find": "def derive_flow_accumulation(", "replace": "def derive_flow_accumulation_broken (", "tests": ["tests/test_srtm_processor.py", "tests/test_srtm_client.py"]},
-  {"id": "M15", "file": "src/simulation/water_balance.py", "find": "def check_dam_storage_m3(", "replace": "def check_dam_storage_broken(", "tests": ["tests/test_simulation.py", "tests/e2e/test_06_simulation.py"]}
+  {"id": "M15", "file": "src/simulation/water_balance.py", "find": "def check_dam_storage_m3(", "replace": "def check_dam_storage_broken(", "tests": ["tests/test_simulation.py", "tests/e2e/test_06_simulation.py"]},
+  {"id": "M16", "file": "src/utils/data_status.py", "find": "verified_real = bool(record.verified_real) and checksum_ok", "replace": "verified_real = bool(record.verified_real) or checksum_ok", "tests": ["tests/unit/test_data_status.py"]},
+  {"id": "M17", "file": "src/utils/data_status.py", "find": "if status.data_mode == DataMode.REAL.value and status.verified_sources:", "replace": "if status.data_mode == DataMode.TEST.value and status.verified_sources:", "tests": ["tests/unit/test_data_status.py"]},
+  {"id": "M18", "file": "src/utils/data_status.py", "find": "return [s.name for s in self.sources if s.real_and_verified]", "replace": "return [s.name for s in self.sources if s.found]", "tests": ["tests/unit/test_data_status.py"]}
 ]
