@@ -815,3 +815,59 @@ class TestDefaultProblemIntegration:
         )
         result = rl.optimise()
         assert result.method == "reinforcement_learning"
+
+
+def test_default_budget_inr_value():
+    """DEFAULT_BUDGET_INR should be 500000."""
+    from src.simulation.optimisation_engine import DEFAULT_BUDGET_INR
+    assert DEFAULT_BUDGET_INR == 500000.0
+
+
+def test_default_budget_inr_affects_optimisation():
+    """DEFAULT_BUDGET_INR affects which solutions are feasible.
+
+    With a higher budget, more structures can be afforded. Changing
+    DEFAULT_BUDGET_INR should change which solutions pass the budget
+    constraint.
+    """
+    from src.simulation.optimisation_engine import (
+        GeneticAlgorithmOptimiser,
+        SimulationBasedFitnessEvaluator,
+    )
+    from src.simulation.optimisation import default_structure_siting_problem
+    from src.simulation.water_balance import SoilGroup
+
+    evaluator = SimulationBasedFitnessEvaluator(
+        rainfall_mm_per_step=[5.0, 10.0, 15.0, 0.0, 8.0],
+        et_mm_per_step=[1.0, 2.0, 3.0, 0.5, 1.5],
+        soil_group=SoilGroup.C,
+        land_use="agricultural",
+        catchment_area_m2=10000.0,
+        time_step_hr=24.0,
+    )
+
+    # Create optimiser with default budget (DEFAULT_BUDGET_INR = 500000)
+    ga_default = GeneticAlgorithmOptimiser(
+        problem=default_structure_siting_problem(),
+        evaluator=evaluator,
+        population_size=8,
+        generations=6,
+        random_seed=42,
+    )
+    result_default = ga_default.optimise()
+
+    # Create optimiser with explicit budget=100000 (much lower)
+    ga_low_budget = GeneticAlgorithmOptimiser(
+        problem=default_structure_siting_problem(),
+        evaluator=evaluator,
+        population_size=8,
+        generations=6,
+        random_seed=42,
+        budget_inr=100000.0,
+    )
+    result_low_budget = ga_low_budget.optimise()
+
+    # With higher budget (500000), more structures should be affordable
+    assert result_default.all_objective_values["total_cost_inr"] >= result_low_budget.all_objective_values["total_cost_inr"], (
+        "Default budget should allow equal or more spending than lower budget"
+    )

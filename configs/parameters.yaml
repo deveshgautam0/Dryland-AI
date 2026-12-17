@@ -1,0 +1,743 @@
+# Parameter Registry — Dryland Water Harvesting Simulation
+#
+# Status values:
+#   VERIFIED_FROM_SOURCE — value read from a cited source (page/table recorded)
+#   ASSUMED — reasonable choice, no source (must be replaced before production)
+#   PLACEHOLDER — unresolved, TD-008 items, no value assigned yet
+#   UNVERIFIED_CITATION — source named but could not be read/verified
+#
+# No fabricated calibrated parameters. Assumed parameters are clearly marked
+# and must be replaced before production use.
+
+# ============================================================================
+# 1. SCS-CN Hydrological Parameters (water_balance.py)
+# Source: USDA NRCS TR-55 (1986), Chapter 2
+# ============================================================================
+SCS_INITIAL_ABSTRACTION_RATIO:
+  value: 0.2
+  unit: "dimensionless (ratio)"
+  valid_range: [0.0, 1.0]
+  used_in: ["src/simulation/water_balance.py:scs_cn_initial_abstraction"]
+  claimed_source: "USDA NRCS TR-55 (1986), Chapter 2"
+  status: VERIFIED_FROM_SOURCE
+  source_detail: "Standard initial abstraction ratio Ia = 0.2 × S"
+  notes: "Well-established SCS-CN parameter"
+
+SCS_CURVE_NUMBER_RANGE:
+  value: [1, 99]
+  unit: "dimensionless"
+  valid_range: [1, 99]
+  used_in: ["src/simulation/water_balance.py:scs_cn_potential_retention", "src/simulation/water_balance.py:scs_cn_runoff", "src/simulation/water_balance.py:scs_cn_initial_abstraction"]
+  claimed_source: "USDA NRCS TR-55 (1986)"
+  status: VERIFIED_FROM_SOURCE
+  source_detail: "Valid CN range for SCS-CN method"
+  notes: ""
+
+# Soil-group specific CN values (TR-55 Table 2-2, assumed typical dryland values)
+SCS_CN_SOIL_GROUP_A_AGRICULTURAL_FAIR:
+  value: 62
+  unit: "dimensionless"
+  valid_range: [1, 99]
+  used_in: ["src/simulation/water_balance.py:SCS_CN_TABLE (if used)"]
+  claimed_source: "USDA NRCS TR-55 (1986), Table 2-2"
+  status: ASSUMED
+  source_detail: "Typical value for Soil Group A, agricultural, fair condition — NOT verified against local measurements"
+  notes: "Must be replaced with locally measured values"
+
+SCS_CN_SOIL_GROUP_B_AGRICULTURAL_FAIR:
+  value: 71
+  unit: "dimensionless"
+  valid_range: [1, 99]
+  used_in: ["src/simulation/water_balance.py:SCS_CN_TABLE (if used)"]
+  claimed_source: "USDA NRCS TR-55 (1986), Table 2-2"
+  status: ASSUMED
+  source_detail: "Typical value for Soil Group B, agricultural, fair condition — NOT verified against local measurements"
+  notes: "Must be replaced with locally measured values"
+
+SCS_CN_SOIL_GROUP_C_AGRICULTURAL_FAIR:
+  value: 78
+  unit: "dimensionless"
+  valid_range: [1, 99]
+  used_in: ["src/simulation/water_balance.py:SCS_CN_TABLE (if used)"]
+  claimed_source: "USDA NRCS TR-55 (1986), Table 2-2"
+  status: ASSUMED
+  source_detail: "Typical value for Soil Group C, agricultural, fair condition — NOT verified against local measurements"
+  notes: "Must be replaced with locally measured values"
+
+SCS_CN_SOIL_GROUP_D_AGRICULTURAL_FAIR:
+  value: 81
+  unit: "dimensionless"
+  valid_range: [1, 99]
+  used_in: ["src/simulation/water_balance.py:SCS_CN_TABLE (if used)"]
+  claimed_source: "USDA NRCS TR-55 (1986), Table 2-2"
+  status: ASSUMED
+  source_detail: "Typical value for Soil Group D, agricultural, fair condition — NOT verified against local measurements"
+  notes: "Must be replaced with locally measured values"
+
+# ============================================================================
+# 2. Water-Harvesting Structure Parameters (structures.py)
+# ============================================================================
+
+CHECK_DAM_STORAGE_CAPACITY_M3:
+  value: 1000.0
+  unit: "m³"
+  valid_range: [0.0, None]
+  used_in: ["src/simulation/structures.py:StructureParameters", "src/simulation/simulation_engine.py:_resolve_cn"]
+  claimed_source: "ASSUMED — placeholder default"
+  status: ASSUMED
+  source_detail: "Default capacity for check dam; must be replaced with site-specific design value"
+  notes: "No field data available"
+
+CHECK_DAM_TRAP_EFFICIENCY:
+  value: 0.6
+  unit: "dimensionless (ratio)"
+  valid_range: [0.0, 1.0]
+  used_in: ["src/simulation/structures.py:StructureParameters", "src/simulation/structures.py:CheckDam.simulate_time_step"]
+  claimed_source: "ASSUMED — typical value"
+  status: ASSUMED
+  source_detail: "Typical trap efficiency for check dams; not verified against local measurements"
+  notes: "Must be replaced with site-specific calibration data"
+
+CHECK_DAM_EVAPORATION_LOSS_MM_DAY:
+  value: 5.0
+  unit: "mm/day"
+  valid_range: [0.0, None]
+  used_in: ["src/simulation/structures.py:StructureParameters", "src/simulation/structures.py:CheckDam.simulate_time_step"]
+  claimed_source: "ASSUMED — typical value for dryland climate"
+  status: ASSUMED
+  source_detail: "Typical evaporation loss rate; not measured at study site"
+  notes: "Must be replaced with local meteorological data"
+
+CHECK_DAM_SEEPAGE_LOSS_MM_DAY:
+  value: 2.0
+  unit: "mm/day"
+  valid_range: [0.0, None]
+  used_in: ["src/simulation/structures.py:StructureParameters", "src/simulation/structures.py:CheckDam.simulate_time_step"]
+  claimed_source: "ASSUMED — typical value"
+  status: ASSUMED
+  source_detail: "Typical seepage loss rate; not measured at study site"
+  notes: "Must be replaced with site-specific soil permeability data"
+
+FARM_POND_STORAGE_CAPACITY_M3:
+  value: 5000.0
+  unit: "m³"
+  valid_range: [0.0, None]
+  used_in: ["src/simulation/structures.py:StructureParameters"]
+  claimed_source: "ASSUMED — placeholder default"
+  status: ASSUMED
+  source_detail: "Default capacity for farm pond; must be replaced with site-specific design value"
+  notes: "No field data available"
+
+CONTOUR_TRENCH_STORAGE_CAPACITY_M3:
+  value: 100.0
+  unit: "m³"
+  valid_range: [0.0, None]
+  used_in: ["src/simulation/structures.py:StructureParameters"]
+  claimed_source: "ASSUMED — placeholder default"
+  status: ASSUMED
+  source_detail: "Default capacity for contour trench; must be replaced with site-specific design value"
+  notes: "No field data available"
+
+PERCOLATION_TANK_STORAGE_CAPACITY_M3:
+  value: 10000.0
+  unit: "m³"
+  valid_range: [0.0, None]
+  used_in: ["src/simulation/structures.py:StructureParameters"]
+  claimed_source: "ASSUMED — placeholder default"
+  status: ASSUMED
+  source_detail: "Default capacity for percolation tank; must be replaced with site-specific design value"
+  notes: "No field data available"
+
+# ============================================================================
+# 3. Simulation Parameters (simulation_engine.py)
+# ============================================================================
+
+SIMULATION_TIME_STEP_HR:
+  value: 24.0
+  unit: "hours"
+  valid_range: [0.1, None]
+  used_in: ["src/simulation/simulation_engine.py:SimulationInputs.__init__", "src/simulation/scenario:ScenarioConfig.time_step_hr"]
+  claimed_source: "ASSUMED — daily time step"
+  status: ASSUMED
+  source_detail: "Daily time step is typical for seasonal simulation; may need refinement"
+  notes: ""
+
+# ============================================================================
+# 4. Optimisation Parameters (optimisation_engine.py)
+# ============================================================================
+
+OPTIMISATION_POPULATION_SIZE:
+  value: 30
+  unit: "dimensionless (count)"
+  valid_range: [1, None]
+  used_in: ["src/simulation/optimisation_engine.py:GeneticAlgorithmOptimiser.__init__"]
+  claimed_source: "ASSUMED — typical GA population size"
+  status: ASSUMED
+  source_detail: "Default population size for GA; not tuned for this problem"
+  notes: "Should be tuned based on problem complexity"
+
+OPTIMISATION_GENERATIONS:
+  value: 50
+  unit: "dimensionless (count)"
+  valid_range: [1, None]
+  used_in: ["src/simulation/optimisation_engine.py:GeneticAlgorithmOptimiser.__init__"]
+  claimed_source: "ASSUMED — typical GA generations"
+  status: ASSUMED
+  source_detail: "Default number of generations for GA; not tuned for this problem"
+  notes: "Should be tuned based on convergence behavior"
+
+OPTIMISATION_CROSSOVER_RATE:
+  value: 0.7
+  unit: "dimensionless (probability)"
+  valid_range: [0.0, 1.0]
+  used_in: ["src/simulation/optimisation_engine.py:GeneticAlgorithmOptimiser.__init__"]
+  claimed_source: "ASSUMED — typical GA crossover rate"
+  status: ASSUMED
+  source_detail: "Typical crossover probability; not tuned for this problem"
+  notes: "Should be tuned based on problem characteristics"
+
+OPTIMISATION_MUTATION_RATE:
+  value: 0.1
+  unit: "dimensionless (probability)"
+  valid_range: [0.0, 1.0]
+  used_in: ["src/simulation/optimisation_engine.py:GeneticAlgorithmOptimiser.__init__"]
+  claimed_source: "ASSUMED — typical GA mutation rate"
+  status: ASSUMED
+  source_detail: "Typical mutation probability; not tuned for this problem"
+  notes: "Should be tuned based on problem characteristics"
+
+OPTIMISATION_ELITISM_COUNT:
+  value: 2
+  unit: "dimensionless (count)"
+  valid_range: [0, None]
+  used_in: ["src/simulation/optimisation_engine.py:GeneticAlgorithmOptimiser.__init__"]
+  claimed_source: "ASSUMED — typical elitism count"
+  status: ASSUMED
+  source_detail: "Typical number of elite individuals carried over; not tuned"
+  notes: "Should be tuned based on problem characteristics"
+
+OPTIMISATION_RANDOM_SEED:
+  value: 42
+  unit: "dimensionless (seed)"
+  valid_range: [0, None]
+  used_in: ["src/simulation/optimisation_engine.py:GeneticAlgorithmOptimiser.__init__"]
+  claimed_source: "ASSUMED — reproducibility seed"
+  status: ASSUMED
+  source_detail: "Fixed seed for reproducibility; any value works for reproducibility"
+  notes: "Change only if different random behavior is desired"
+
+OPTIMISATION_BUDGET_INR:
+  value: 500000.0
+  unit: "INR (Indian Rupees)"
+  valid_range: [0.0, None]
+  used_in: ["src/simulation/optimisation_engine.py:GeneticAlgorithmOptimiser.__init__", "src/simulation/optimisation_engine.py:DEFAULT_BUDGET_INR"]
+  claimed_source: "ASSUMED — placeholder budget"
+  status: ASSUMED
+  source_detail: "Default budget for structure siting optimisation; NOT based on actual available funds"
+  notes: "CRITICAL: Must be replaced with actual available budget before any real-world use"
+
+# ============================================================================
+# 5. Scenario Parameters (scenario.py)
+# ============================================================================
+
+SCENARIO_TIME_STEP_HR:
+  value: 24.0
+  unit: "hours"
+  valid_range: [0.1, None]
+  used_in: ["src/simulation/scenario:ScenarioConfig.time_step_hr", "src/simulation/scenario:create_seasonal_scenario", "src/simulation/scenario:create_annual_scenario", "src/simulation/scenario:create_rainfall_variation_scenario"]
+  claimed_source: "ASSUMED — daily time step"
+  status: ASSUMED
+  source_detail: "Daily time step for scenario simulations"
+  notes: ""
+
+SCENARIO_RAINFALL_VARIATION_FACTOR:
+  value: 1.0
+  unit: "dimensionless (multiplier)"
+  valid_range: [0.0, None]
+  used_in: ["src/simulation/scenario:ScenarioConfig.rainfall_variation_factor", "src/simulation/scenario:create_seasonal_scenario", "src/simulation/scenario:create_annual_scenario", "src/simulation/scenario:create_rainfall_variation_scenario"]
+  claimed_source: "ASSUMED — baseline (no variation)"
+  status: ASSUMED
+  source_detail: "Factor of 1.0 means no rainfall variation applied"
+  notes: "Change for sensitivity analysis of rainfall variability"
+
+# ============================================================================
+# 6. AI Model Hyperparameters (model_config.yaml references)
+# All AI model hyperparameters are UNRESOLVED (TD-008).
+# Values below are placeholders only — none have been trained or validated.
+# ============================================================================
+
+AI_001_LSTM_LAYERS:
+  value: null
+  unit: "dimensionless (count)"
+  valid_range: [1, None]
+  used_in: ["configs/model_config.yaml:AI-001.parameters.layers", "src/models/model_implementations.py:TensorFlowModelBase._build_model"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: "No value assigned; must be determined through experimentation"
+  notes: ""
+
+AI_001_LSTM_HIDDEN_UNITS:
+  value: null
+  unit: "dimensionless (count)"
+  valid_range: [1, None]
+  used_in: ["configs/model_config.yaml:AI-001.parameters.units"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_001_LSTM_SEQUENCE_LENGTH:
+  value: null
+  unit: "dimensionless (timesteps)"
+  valid_range: [1, None]
+  used_in: ["configs/model_config.yaml:AI-001.parameters.sequence_length", "src/models/model_implementations.py:TensorFlowModelBase.__init__"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_001_LSTM_LOSS_FUNCTION:
+  value: null
+  unit: "dimensionless (name)"
+  valid_range: ["mse", "mae", "huber"]
+  used_in: ["configs/model_config.yaml:AI-001.parameters.loss_function"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_001_LSTM_OPTIMIZER:
+  value: null
+  unit: "dimensionless (name)"
+  valid_range: ["adam", "sgd", "rmsprop"]
+  used_in: ["configs/model_config.yaml:AI-001.parameters.optimizer"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_001_LSTM_EPOCHS:
+  value: null
+  unit: "dimensionless (count)"
+  valid_range: [1, None]
+  used_in: ["configs/model_config.yaml:AI-001.parameters.epochs"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_001_LSTM_BATCH_SIZE:
+  value: null
+  unit: "dimensionless (count)"
+  valid_range: [1, None]
+  used_in: ["configs/model_config.yaml:AI-001.parameters.batch_size"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_001_LSTM_LEARNING_RATE:
+  value: null
+  unit: "dimensionless (float)"
+  valid_range: [0.0, 1.0]
+  used_in: ["configs/model_config.yaml:AI-001.parameters.learning_rate"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+# GRU (AI-002) — same parameters as LSTM
+AI_002_GRU_LAYERS:
+  value: null
+  unit: "dimensionless (count)"
+  valid_range: [1, None]
+  used_in: ["configs/model_config.yaml:AI-002.parameters.layers"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_002_GRU_HIDDEN_UNITS:
+  value: null
+  unit: "dimensionless (count)"
+  valid_range: [1, None]
+  used_in: ["configs/model_config.yaml:AI-002.parameters.units"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_002_GRU_SEQUENCE_LENGTH:
+  value: null
+  unit: "dimensionless (timesteps)"
+  valid_range: [1, None]
+  used_in: ["configs/model_config.yaml:AI-002.parameters.sequence_length"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_002_GRU_LOSS_FUNCTION:
+  value: null
+  unit: "dimensionless (name)"
+  valid_range: ["mse", "mae", "huber"]
+  used_in: ["configs/model_config.yaml:AI-002.parameters.loss_function"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_002_GRU_OPTIMIZER:
+  value: null
+  unit: "dimensionless (name)"
+  valid_range: ["adam", "sgd", "rmsprop"]
+  used_in: ["configs/model_config.yaml:AI-002.parameters.optimizer"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_002_GRU_EPOCHS:
+  value: null
+  unit: "dimensionless (count)"
+  valid_range: [1, None]
+  used_in: ["configs/model_config.yaml:AI-002.parameters.epochs"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_002_GRU_BATCH_SIZE:
+  value: null
+  unit: "dimensionless (count)"
+  valid_range: [1, None]
+  used_in: ["configs/model_config.yaml:AI-002.parameters.batch_size"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_002_GRU_LEARNING_RATE:
+  value: null
+  unit: "dimensionless (float)"
+  valid_range: [0.0, 1.0]
+  used_in: ["configs/model_config.yaml:AI-002.parameters.learning_rate"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+# Random Forest (AI-003, AI-005)
+AI_003_RF_N_ESTIMATORS:
+  value: null
+  unit: "dimensionless (count)"
+  valid_range: [1, None]
+  used_in: ["configs/model_config.yaml:AI-003.parameters.n_estimators", "src/models/model_implementations.py:SklearnRegressionModel"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_003_RF_MAX_DEPTH:
+  value: null
+  unit: "dimensionless (count)"
+  valid_range: [1, None]
+  used_in: ["configs/model_config.yaml:AI-003.parameters.max_depth"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_003_RF_MAX_FEATURES:
+  value: null
+  unit: "dimensionless (count or fraction)"
+  valid_range: [0.0, 1.0]
+  used_in: ["configs/model_config.yaml:AI-003.parameters.max_features"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_003_RF_MIN_SAMPLES_SPLIT:
+  value: null
+  unit: "dimensionless (count or fraction)"
+  valid_range: [2, None]
+  used_in: ["configs/model_config.yaml:AI-003.parameters.min_samples_split"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_003_RF_MIN_SAMPLES_LEAF:
+  value: null
+  unit: "dimensionless (count or fraction)"
+  valid_range: [1, None]
+  used_in: ["configs/model_config.yaml:AI-003.parameters.min_samples_leaf"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_003_RF_RANDOM_STATE:
+  value: null
+  unit: "dimensionless (seed)"
+  valid_range: [0, None]
+  used_in: ["configs/model_config.yaml:AI-003.parameters.random_state"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+# XGBoost (AI-004, AI-006)
+AI_004_XGB_LEARNING_RATE:
+  value: null
+  unit: "dimensionless (float)"
+  valid_range: [0.0, 1.0]
+  used_in: ["configs/model_config.yaml:AI-004.parameters.learning_rate", "src/models/model_implementations.py:XGBoostModelBase.__init__"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_004_XGB_N_ESTIMATORS:
+  value: null
+  unit: "dimensionless (count)"
+  valid_range: [1, None]
+  used_in: ["configs/model_config.yaml:AI-004.parameters.n_estimators"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_004_XGB_MAX_DEPTH:
+  value: null
+  unit: "dimensionless (count)"
+  valid_range: [1, None]
+  used_in: ["configs/model_config.yaml:AI-004.parameters.max_depth"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_004_XGB_SUBSAMPLE:
+  value: null
+  unit: "dimensionless (fraction)"
+  valid_range: [0.0, 1.0]
+  used_in: ["configs/model_config.yaml:AI-004.parameters.subsample"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_004_XGB_COLSAMPLE_BYTREE:
+  value: null
+  unit: "dimensionless (fraction)"
+  valid_range: [0.0, 1.0]
+  used_in: ["configs/model_config.yaml:AI-004.parameters.colsample_bytree"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_004_XGB_RANDOM_STATE:
+  value: null
+  unit: "dimensionless (seed)"
+  valid_range: [0, None]
+  used_in: ["configs/model_config.yaml:AI-004.parameters.random_state"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+# Decision Tree (AI-010)
+AI_010_DT_MAX_DEPTH:
+  value: null
+  unit: "dimensionless (count)"
+  valid_range: [1, None]
+  used_in: ["configs/model_config.yaml:AI-010.parameters.max_depth"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_010_DT_CRITERION:
+  value: null
+  unit: "dimensionless (name)"
+  valid_range: ["gini", "entropy", "squared_error", "absolute_error"]
+  used_in: ["configs/model_config.yaml:AI-010.parameters.criterion"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_010_DT_SPLITTER:
+  value: null
+  unit: "dimensionless (name)"
+  valid_range: ["best", "random"]
+  used_in: ["configs/model_config.yaml:AI-010.parameters.splitter"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_010_DT_MIN_SAMPLES_SPLIT:
+  value: null
+  unit: "dimensionless (count or fraction)"
+  valid_range: [2, None]
+  used_in: ["configs/model_config.yaml:AI-010.parameters.min_samples_split"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_010_DT_MIN_SAMPLES_LEAF:
+  value: null
+  unit: "dimensionless (count or fraction)"
+  valid_range: [1, None]
+  used_in: ["configs/model_config.yaml:AI-010.parameters.min_samples_leaf"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_010_DT_RANDOM_STATE:
+  value: null
+  unit: "dimensionless (seed)"
+  valid_range: [0, None]
+  used_in: ["configs/model_config.yaml:AI-010.parameters.random_state"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+# CNN (AI-009)
+AI_009_CNN_ARCHITECTURE:
+  value: null
+  unit: "dimensionless (architecture name)"
+  valid_range: ["simple_cnn", "resnet", "unet"]
+  used_in: ["configs/model_config.yaml:AI-009.parameters.architecture"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_009_CNN_INPUT_RASTER_STACK:
+  value: null
+  unit: "dimensionless (list of raster names)"
+  valid_range: []
+  used_in: ["configs/model_config.yaml:AI-009.parameters.input_raster_stack"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_009_CNN_OUTPUT_CLASSES:
+  value: null
+  unit: "dimensionless (count)"
+  valid_range: [2, None]
+  used_in: ["configs/model_config.yaml:AI-009.parameters.output_classes"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_009_CNN_LEARNING_RATE:
+  value: null
+  unit: "dimensionless (float)"
+  valid_range: [0.0, 1.0]
+  used_in: ["configs/model_config.yaml:AI-009.parameters.learning_rate"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_009_CNN_EPOCHS:
+  value: null
+  unit: "dimensionless (count)"
+  valid_range: [1, None]
+  used_in: ["configs/model_config.yaml:AI-009.parameters.epochs"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_009_CNN_BATCH_SIZE:
+  value: null
+  unit: "dimensionless (count)"
+  valid_range: [1, None]
+  used_in: ["configs/model_config.yaml:AI-009.parameters.batch_size"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+# RL (AI-008)
+AI_008_RL_STATE_SPACE:
+  value: null
+  unit: "dimensionless (description)"
+  valid_range: []
+  used_in: ["configs/model_config.yaml:AI-008.parameters.state_space"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_008_RL_ACTION_SPACE:
+  value: null
+  unit: "dimensionless (description)"
+  valid_range: []
+  used_in: ["configs/model_config.yaml:AI-008.parameters.action_space"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_008_RL_REWARD_FUNCTION:
+  value: null
+  unit: "dimensionless (description)"
+  valid_range: []
+  used_in: ["configs/model_config.yaml:AI-008.parameters.reward_function"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_008_RL_ALGORITHM:
+  value: null
+  unit: "dimensionless (name)"
+  valid_range: ["q_learning", "sarsa", "dqn", "ppo"]
+  used_in: ["configs/model_config.yaml:AI-008.parameters.algorithm"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_008_RL_EPISODES:
+  value: null
+  unit: "dimensionless (count)"
+  valid_range: [1, None]
+  used_in: ["configs/model_config.yaml:AI-008.parameters.episodes"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_008_RL_LEARNING_RATE:
+  value: null
+  unit: "dimensionless (float)"
+  valid_range: [0.0, 1.0]
+  used_in: ["configs/model_config.yaml:AI-008.parameters.learning_rate"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
+
+AI_008_RL_DISCOUNT_FACTOR:
+  value: null
+  unit: "dimensionless (float)"
+  valid_range: [0.0, 1.0]
+  used_in: ["configs/model_config.yaml:AI-008.parameters.discount_factor"]
+  claimed_source: "UNRESOLVED — TD-008"
+  status: PLACEHOLDER
+  source_detail: ""
+  notes: ""
