@@ -1,199 +1,111 @@
-#!/usr/bin/env python3
-"""
-Audit audit test quality for Prompt 31, Step 3.
-
-Uses the ast module to find test quality issues:
-- Tests with no assertions
-- assert True, assert 1, comparisons of a value with itself
-- pytest.skip without reason
-- xfail without strict=True
-- try/except blocks that swallow errors
-- Assertions that only check not None
-- Mocks that replace the function under test
-
-Usage:
-    python scripts/audit_tests.py
-"""
-
-from __future__ import annotations
-
+#!/usr/bin/env python
+"""Static audit of test quality. Usage: python scripts/audit_tests.py [tests_dir]"""
 import ast
 import sys
 from pathlib import Path
 
-TEST_DIRS = ["tests"]
+CHECK_WITH_ATTRS = {"raises", "warns", "deprecated_call"}
 
 
-class TestAuditor(ast.NodeVisitor):
-    """AST visitor that finds test quality issues."""
-
-    def __init__(self, filepath: str):
-        self.filepath = filepath
-        self.issues: list[dict] = []
-        self._current_test: str | None = None
-
-    def visit_FunctionDef(self, node: ast.FunctionDef):
-        """Check each test function."""
-        if not node.name.startswith("test_"):
-            return
-        self._current_test = node.name
-        self.generic_visit(node)
-        self._current_test = None
-
-    def visit_Try(self, node: ast.Try):
-        """Detect try/except blocks that swallow errors."""
-        for handler in node.handlers:
-            body = handler.body
-            if len(body) == 1 and isinstance(body[0], ast.Pass):
-                self.issues.append({
-                    "file": self.filepath,
-                    "test": self._current_test or "module_level",
-                    "line": node.lineno,
-                    "issue": "try/except with bare pass (swallows all errors)",
-                    "severity": "high",
-                })
-            elif len(body) == 1 and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant):
-                self.issues.append({
-                    "file": self.filepath,
-                    "test": self._current_test or "module_level",
-                    "line": node.lineno,
-                    "issue": "try/except with bare expression (swallows errors)",
-                    "severity": "high",
-                })
-        self.generic_visit(node)
-
-    def visit_Assert(self, node: ast.Assert):
-        """Check assertion quality."""
-        test = self._current_test or "module_level"
-        issue = None
-
-        # Check for assert True
-        if isinstance(node.test, ast.Constant) and node.test.value is True:
-            issue = {
-                "file": self.filepath,
-                "test": test,
-                "line": node.lineno,
-                "issue": "assert True (always true, no real check)",
-                "severity": "high",
-            }
-
-        # Check for assert False
-        elif isinstance(node.test, ast.Constant) and node.test.value is False:
-            issue = {
-                "file": self.filepath,
-                "test": test,
-                "line": node.lineno,
-                "issue": "assert False (always false, never passes)",
-                "severity": "high",
-            }
-
-        # Check for assert x == x (comparing a value with itself)
-        elif isinstance(node.test, ast.Compare) and isinstance(node.test.left, ast.Name) and isinstance(node.test.comparators[0], ast.Name):
-            if node.test.left.id == node.test.comparators[0].id:
-                issue = {
-                    "file": self.filepath,
-                    "test": test,
-                    "line": node.lineno,
-                    "issue": f"assert {node.test.left.id} == {node.test.left.id} (comparing value with itself)",
-                    "severity": "high",
-                }
-
-        # Check for assert x is not None (weak assertion)
-        elif isinstance(node.test, ast.UnaryOp) and isinstance(node.test.op, ast.Not):
-            if isinstance(node.test.operand, ast.Name):
-                issue = {
-                    "file": self.filepath,
-                    "test": test,
-                    "line": node.lineno,
-                    "issue": f"assert not {node.test.operand.id} (weak assertion - only checks not None)",
-                    "severity": "medium",
-                }
-
-        if issue:
-            self.issues.append(issue)
-
-        self.generic_visit(node)
-
-    def visit_Call(self, node: ast.Call):
-        """Check for pytest.skip without reason and mock.patch usage."""
-        # Check for pytest.skip() without reason argument
-        if isinstance(node.func, ast.Attribute):
-            if isinstance(node.func.value, ast.Attribute) and node.func.value.attr == "skip":
-                if not node.args and not any(k.arg == "reason" for k in node.keywords):
-                    self.issues.append({
-                        "file": self.filepath,
-                        "test": self._current_test or "module_level",
-                        "line": node.lineno,
-                        "issue": "pytest.skip() without reason argument",
-                        "severity": "medium",
-                    })
-            elif node.args and not any(k.arg == "reason" for k in node.keywords):
-                # Has positional arg but no reason keyword
-                self.issues.append({
-                    "file": self.filepath,
-                    "test": self._current_test or "module_level",
-                    "line": node.lineno,
-                    "issue": "pytest.skip() without reason keyword argument",
-                    "severity": "medium",
-                })
-
-        # Check for mock.patch usage
-        if isinstance(node.func, ast.Attribute):
-            if isinstance(node.func.value, ast.Attribute) and node.func.value.attr == "patch":
-                self.issues.append({
-                    "file": self.filepath,
-                    "test": self._current_test or "module_level",
-                    "line": node.lineno,
-                    "issue": "mock.patch() used (mocks function under test - may hide real behavior)",
-                    "severity": "medium",
-                })
-        elif isinstance(node.func, ast.Attribute) and node.func.attr == "patch":
-            self.issues.append({
-                "file": self.filepath,
-                "test": self._current_test or "module_level",
-                "line": node.lineno,
-                "issue": "mock.patch() used (mocks function under test - may hide real behavior)",
-                "severity": "medium",
-            })
-
-        self.generic_visit(node)
+def dec_info(dec):
+    node, kws, has_args = dec, [], False
+    if isinstance(dec, ast.Call):
+        node, kws, has_args = dec.func, dec.keywords, bool(dec.args)
+    name = node.attr if isinstance(node, ast.Attribute) else getattr(node, "id", "")
+    return name, kws, has_args
 
 
-def audit_file(filepath: str) -> list[dict]:
-    """Audit a single test file."""
-    with open(filepath, "r") as f:
-        source = f.read()
-    tree = ast.parse(source, filename=filepath)
-    auditor = TestAuditor(filepath)
-    auditor.visit(tree)
-    return auditor.issues
+def has_check(func, helper_names):
+    for n in ast.walk(func):
+        if isinstance(n, ast.Assert):
+            return True
+        if isinstance(n, ast.With):
+            for item in n.items:
+                c = item.context_expr
+                if isinstance(c, ast.Call):
+                    f = c.func
+                    nm = f.attr if isinstance(f, ast.Attribute) else getattr(f, "id", "")
+                    if nm in CHECK_WITH_ATTRS:
+                        return True
+        if isinstance(n, ast.Call):
+            f = n.func
+            nm = f.attr if isinstance(f, ast.Attribute) else getattr(f, "id", "")
+            if nm.startswith("assert") or nm == "fail" or nm in helper_names:
+                return True
+    return False
+
+
+def audit_file(path):
+    findings = []
+    tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+    helpers = {
+        f.name for f in ast.walk(tree)
+        if isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef))
+        and not f.name.startswith("test")
+        and any(isinstance(x, ast.Assert) for x in ast.walk(f))
+    }
+    for f in ast.walk(tree):
+        if not isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef)) or not f.name.startswith("test"):
+            continue
+        where = f"{path}:{f.lineno} {f.name}"
+        if not has_check(f, helpers):
+            findings.append(("NO_ASSERT", where))
+        asserts = [n for n in ast.walk(f) if isinstance(n, ast.Assert)]
+        for a in asserts:
+            t = a.test
+            if isinstance(t, ast.Constant) and t.value:
+                findings.append(("TRIVIAL_ASSERT", f"{path}:{a.lineno} {f.name}: assert {t.value!r}"))
+            if isinstance(t, ast.Compare) and len(t.ops) == 1 and isinstance(t.ops[0], ast.Eq):
+                if ast.dump(t.left) == ast.dump(t.comparators[0]):
+                    findings.append(("SELF_COMPARE", f"{path}:{a.lineno} {f.name}"))
+        if asserts and all(
+            isinstance(a.test, ast.Compare) and len(a.test.ops) == 1
+            and isinstance(a.test.ops[0], ast.IsNot)
+            and isinstance(a.test.comparators[0], ast.Constant)
+            and a.test.comparators[0].value is None
+            for a in asserts
+        ):
+            findings.append(("WEAK_ONLY_NOT_NONE", where))
+        for n in ast.walk(f):
+            if isinstance(n, ast.Try):
+                for h in n.handlers:
+                    if all(isinstance(s, (ast.Pass, ast.Continue)) for s in h.body):
+                        findings.append(("SWALLOWED_EXCEPTION", f"{path}:{h.lineno} {f.name}"))
+            if isinstance(n, ast.Call):
+                fn = n.func
+                nm = fn.attr if isinstance(fn, ast.Attribute) else getattr(fn, "id", "")
+                if nm == "skip" and not n.args and not n.keywords:
+                    findings.append(("SKIP_NO_REASON", f"{path}:{n.lineno} {f.name}"))
+        for d in f.decorator_list:
+            name, kws, has_args = dec_info(d)
+            kwnames = {k.arg for k in kws}
+            if name == "skip" and not has_args and "reason" not in kwnames:
+                findings.append(("SKIP_NO_REASON", where))
+            if name == "skipif" and "reason" not in kwnames:
+                findings.append(("SKIP_NO_REASON", where))
+            if name == "xfail":
+                strict = any(k.arg == "strict" and isinstance(k.value, ast.Constant) and k.value.value is True
+                             for k in kws)
+                if not strict:
+                    findings.append(("XFAIL_NOT_STRICT (info)", where))
+    return findings
 
 
 def main():
-    test_dirs = ["tests"]
-    all_issues: list[dict] = []
-
-    for test_dir in test_dirs:
-        test_dir_path = Path(test_dir)
-        if not test_dir_path.exists():
-            print(f"Directory {test_dir} does not exist, skipping.")
-            continue
-        for py_file in sorted(test_dir_path.rglob("*.py")):
-            issues = audit_file(str(py_file))
-            for issue in issues:
-                issue["file"] = str(py_file)
-                all_issues.append(issue)
-
-    # Print results
-    if not all_issues:
-        print("No test quality issues found.")
-        return
-
-    print(f"Found {len(all_issues)} test quality issues:\n")
-    for issue in all_issues:
-        print(f"  {issue['file']}:{issue['line']} - {issue['test']}")
-        print(f"    {issue['issue']} (severity: {issue['severity']})")
-        print()
+    root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("tests")
+    allf = []
+    for p in sorted(root.rglob("test_*.py")):
+        allf.extend(audit_file(p))
+    out = ["# Test quality audit", ""]
+    for kind, where in allf:
+        out.append(f"- {kind}: {where}")
+    out.append("")
+    out.append(f"Total findings: {len(allf)}")
+    text = "\n".join(out)
+    print(text)
+    Path("reports").mkdir(exist_ok=True)
+    Path("reports/test_audit.md").write_text(text + "\n", encoding="utf-8")
+    sys.exit(1 if any(not k.endswith("(info)") for k, _ in allf) else 0)
 
 
 if __name__ == "__main__":

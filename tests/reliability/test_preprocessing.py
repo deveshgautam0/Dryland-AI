@@ -73,7 +73,9 @@ def test_common_pipeline_report_missing_empty():
     pipe = CommonPipeline()
     df = pd.DataFrame()
     report = pipe.report_missing(df)
-    assert report is not None
+    assert isinstance(report, dict)
+    assert report["total_rows"] == 0
+    assert report["columns_checked"] == 0
 
 
 def test_common_pipeline_check_units_none():
@@ -81,7 +83,8 @@ def test_common_pipeline_check_units_none():
     pipe = CommonPipeline()
     df = pd.DataFrame({"rainfall": [1.0, 2.0]})
     result = pipe.check_units(df, {"rainfall": "mm"})
-    assert result is not None
+    assert isinstance(result, dict)
+    assert "rainfall" in result
 
 
 def test_common_pipeline_no_target_crs():

@@ -57,11 +57,8 @@ def test_report_generator_save_report_readonly_dir(tmp_path):
     readonly_dir.mkdir()
     readonly_dir.chmod(0o444)  # Read-only
     try:
-        ReportGenerator(output_dir=readonly_dir).save_report(rep, filename="test.json")
-        # If it somehow wrote, that's also fine - but shouldn't crash silently
-    except (PermissionError, OSError):
-        # Expected - read-only directory
-        pass
+        with pytest.raises((PermissionError, OSError)):
+            ReportGenerator(output_dir=readonly_dir).save_report(rep, filename="test.json")
     finally:
         readonly_dir.chmod(0o755)  # Restore for cleanup
 

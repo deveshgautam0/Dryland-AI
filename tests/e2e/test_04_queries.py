@@ -631,12 +631,8 @@ def test_validate_date_rejects_invalid_date():
     from src.ontology.sparql_queries import _validate_date
 
     for bad in ["not-a-date", "2024-13-01", "2024-01-32", "01-01-2024", 12345]:
-        try:
+        with pytest.raises(ValueError):
             _validate_date(bad, "start_date")
-        except ValueError:
-            continue
-        else:
-            pytest.fail(f"_validate_date accepted invalid date {bad!r}")
 
 
 def test_validate_date_accepts_valid_formats():
@@ -659,12 +655,8 @@ def test_invalid_date_propagates_from_query_method():
     kg = _build_comprehensive_graph()
     engine = SPARQLQueryEngine(kg)
 
-    try:
+    with pytest.raises(ValueError):
         engine.get_rainfall_observations(start_date="not-a-date")
-    except ValueError:
-        pass
-    else:
-        pytest.fail("get_rainfall_observations accepted invalid start_date")
 
 
 # ------------------------------------------------------------------
@@ -677,12 +669,8 @@ def test_validate_number_rejects_non_numeric():
     from src.ontology.sparql_queries import _validate_number
 
     for bad in ["not-a-number", None, True, [1, 2], {"x": 1}]:
-        try:
+        with pytest.raises(ValueError):
             _validate_number(bad, "min_elevation")
-        except ValueError:
-            continue
-        else:
-            pytest.fail(f"_validate_number accepted invalid number {bad!r}")
 
 
 def test_validate_number_accepts_int_and_float():
@@ -699,9 +687,5 @@ def test_invalid_number_propagates_from_query_method():
     kg = _build_comprehensive_graph()
     engine = SPARQLQueryEngine(kg)
 
-    try:
+    with pytest.raises(ValueError):
         engine.get_elevation_data(min_elevation="not-a-number")
-    except ValueError:
-        pass
-    else:
-        pytest.fail("get_elevation_data accepted invalid min_elevation")

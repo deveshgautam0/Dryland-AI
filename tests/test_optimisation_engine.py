@@ -222,6 +222,23 @@ class TestChromosome:
         assert clone is not chrom
         assert clone.genes is not chrom.genes
 
+    def test_decode_and_evaluate_marks_infeasible_when_over_budget(
+        self, default_problem, evaluator
+    ):
+        """A chromosome whose solution exceeds budget must be marked infeasible."""
+        ga = GeneticAlgorithmOptimiser(
+            problem=default_problem,
+            evaluator=evaluator,
+            population_size=10,
+            generations=5,
+            random_seed=42,
+        )
+        # n_check_dams=11, height=2.0 -> cost 550000 INR > budget 500000 INR
+        chromosome = Chromosome(genes=[11.0, 0.0, 2.0, 0.0, 0.0])
+        ga._decode_and_evaluate(chromosome)
+        assert chromosome.feasible is False
+        assert "budget_limit" in chromosome.constraint_violations
+
     def test_chromosome_to_solution_dict(self):
         """to_solution_dict should convert genes to solution dict."""
         vars = [

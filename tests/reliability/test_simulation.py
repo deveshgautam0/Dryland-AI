@@ -33,6 +33,8 @@ def test_simulation_engine_init():
     """WaterHarvestingSimulationEngine must instantiate without error."""
     eng = WaterHarvestingSimulationEngine()
     assert eng is not None
+    assert eng.registry is not None
+    assert eng.registry.list() == []
 
 
 def test_simulation_build_inputs_missing_rainfall():
@@ -111,6 +113,7 @@ def test_simulation_run_missing_structures():
     )
     out = eng.run_simulation(scenario, inputs)
     assert out is not None
+    assert out.total_rainfall_mm == 45.0
 
 
 def test_simulation_duplicate_structure_id():

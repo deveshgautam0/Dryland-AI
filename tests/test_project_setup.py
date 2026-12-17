@@ -127,7 +127,7 @@ def test_ensure_all_project_dirs() -> None:
 
 def test_validate_dir_separation() -> None:
     """validate_dir_separation() must pass when raw/processed/outputs are distinct."""
-    validate_dir_separation()
+    assert validate_dir_separation() is None
 
 
 # ---------------------------------------------------------------------------
@@ -208,7 +208,11 @@ def test_load_yaml_missing_file(temp_dir: Path) -> None:
 def test_config_loader_validate_all(config_loader: ConfigLoader) -> None:
     """validate_all() must load all three config files without error."""
     config_loader.validate_all()
-    assert config_loader.get_project_config() is not None
+    proj = config_loader.get_project_config()
+    assert proj is not None
+    assert isinstance(proj.name, str) and len(proj.name) > 0
+    assert isinstance(proj.title, str) and len(proj.title) > 0
+    assert proj.study_area is not None
     assert config_loader.get_data_sources() is not None
     assert config_loader.get_model_config() is not None
 
@@ -219,7 +223,10 @@ def test_config_loader_validate_all(config_loader: ConfigLoader) -> None:
 
 def test_setup_logging_does_not_raise() -> None:
     """setup_logging() must not raise even if config has issues."""
-    setup_logging(config_path=str(PROJECT_ROOT / "configs" / "settings.yaml"))
+    logger = setup_logging(config_path=str(PROJECT_ROOT / "configs" / "settings.yaml"))
+    import logging
+
+    assert isinstance(logger, logging.Logger)
 
 
 def test_get_logger_returns_logger() -> None:
@@ -339,3 +346,5 @@ def test_utc_now_iso_format() -> None:
     from datetime import datetime
 
     datetime.fromisoformat(iso_str)
+    assert isinstance(iso_str, str)
+    assert len(iso_str) > 0
