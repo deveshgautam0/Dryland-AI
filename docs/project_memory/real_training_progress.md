@@ -7,6 +7,7 @@ Branch: `real-training` | Base commit: `52303da` | Tag: `real-training-start`
 - [x] Phase T0: Safety, environment and clean-up of earlier claims (branch real-training at 52303da, tag real-training-start at 4ae1253, progress file, Keras saving decision, earlier-claim corrections across docs, full suite x2 identical: 1345 passed/1 skipped/1 xfailed/0 failed)
 - [x] Phase T0: Safety, environment and clean-up of earlier claims (branch real-training at 52303da, tag real-training-start at 4ae1253, progress file, Keras saving decision, earlier-claim corrections across docs, full suite x2 identical: 1345 passed/1 skipped/1 xfailed/0 failed)
 - [x] Phase T1: Define the learning tasks honestly (docs/training/task_definitions.md) — IN PROGRESS
+- [x] Phase T1b: CGWB profiling, sign check, outliers, provenance corrections, forcing plan (docs/training/task_definitions.md updated with §5–6)
 - [ ] Phase T2: Assemble real input data for the training period (docs/data/data_verification.md)
 - [ ] Phase T3: Build the training dataset (src/training/dataset_builder.py, configs/experiments/train_task_a.yaml, docs/training/split_design.md, data/processed/training/, tests/training/test_leakage.py)
 - [ ] Phase T4: Metrics and baselines (src/training/metrics.py, tests/training/test_metrics.py, src/training/baselines.py)
