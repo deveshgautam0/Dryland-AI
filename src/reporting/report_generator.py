@@ -140,8 +140,6 @@ class ReportGenerator:
         ReportOutput
             Complete report output with all sections and exported files.
         """
-    """
-    """
         if not report_id or not report_id.strip():
             raise ValueError("report_id must be a non-empty string")
 
@@ -673,7 +671,7 @@ def generate_report(
     limitations: list[str] | None = None,
     output_dir: str | Path | None = None,
 ) -> ReportOutput:
-    """Generate a comprehensive simulation report.
+    """Convenience function to generate a simulation report.
 
     Parameters
     ----------
@@ -682,90 +680,30 @@ def generate_report(
     report_title : str
         Human-readable report title.
     experiment_record : ExperimentRecord, optional
-        Complete experiment record with scenario and optimisation results.
+        Complete experiment record.
     simulation_output : SimulationOutput, optional
         Latest simulation output.
     study_area_info : dict, optional
         Study-area information.
     dataset_sources : dict, optional
-        Dataset sources and coverage information.
+        Dataset sources and coverage.
     input_assumptions : dict, optional
-        Input assumptions used in the simulation.
+        Input assumptions.
     structure_details : dict, optional
         Water-harvesting structure details.
     ai_model_outputs : dict, optional
-        AI model outputs (where available).
-    limitations : list[str], optional
-        Documented limitations and uncertainty.
+        AI model outputs.
+    limitations : list of str, optional
+        Documented limitations.
     output_dir : str or Path, optional
-        Output directory for report files.
+        Output directory for the report.
+
     Returns
     -------
-    if not report_id:
-        raise ValueError("report_id must be a non-empty string")
-
-    return generator.generate_report(
-        report_id=report_id,
-        report_title=report_title,
-        experiment_record=experiment_record,
-        simulation_output=simulation_output,
-        study_area_info=study_area_info,
-        dataset_sources=dataset_sources,
-        input_assumptions=input_assumptions,
-        structure_details=structure_details,
-        ai_model_outputs=ai_model_outputs,
-        limitations=limitations,
-        )
-    )
-
-    report_id: str,
-    report_title: str,
-    experiment_record: ExperimentRecord | None = None,
-    simulation_output: SimulationOutput | None = None,
-    study_area_info: dict[str, Any] | None = None,
-    dataset_sources: dict[str, Any] | None = None,
-    input_assumptions: dict[str, Any] | None = None,
-    structure_details: dict[str, Any] | None = None,
-    ai_model_outputs: dict[str, Any] | None = None,
-    limitations: list[str] | None = None,
-    output_dir: str | Path | None = None,
-) -> ReportOutput:
-    """Generate a comprehensive simulation report.
-
-        Parameters
-        ----------
-        report_id : str
-            Unique report identifier.
-        report_title : str
-            Human-readable report title.
-        experiment_record : ExperimentRecord, optional
-            Complete experiment record with scenario and optimisation results.
-        simulation_output : SimulationOutput, optional
-            Latest simulation output.
-        study_area_info : dict, optional
-            Study-area information.
-        dataset_sources : dict, optional
-            Dataset sources and coverage information.
-        input_assumptions : dict, optional
-            Input assumptions used in the simulation.
-        structure_details : dict, optional
-            Water-harvesting structure details.
-        ai_model_outputs : dict, optional
-            AI model outputs (where available).
-        limitations : list of str, optional
-            Documented limitations and uncertainty.
-        output_dir : str or Path, optional
-            Output directory for report files.
-
-        Returns
-        -------
-        ReportOutput
-    if not report_id:
-        raise ValueError("report_id must be a non-empty string")
-    if not report_id or not report_id.strip():
+    ReportOutput
+        Complete report output.
+    """
     generator = ReportGenerator(output_dir=output_dir)
-
-        generator = ReportGenerator(output_dir=output_dir)
     return generator.generate_report(
         report_id=report_id,
         report_title=report_title,
