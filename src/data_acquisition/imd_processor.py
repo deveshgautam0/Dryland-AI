@@ -139,7 +139,7 @@ class IMDProcessor:
         ds = imd_obj.get_xarray()
         self.logger.info(
             "Converted IMD data to xarray: shape=%s, variables=%s",
-            dict(ds.dims),
+            dict(ds.sizes),
             list(ds.data_vars),
         )
 
@@ -232,7 +232,7 @@ class IMDProcessor:
 
         self.logger.info(
             "Monthly rainfall aggregation complete: shape=%s",
-            dict(result.dims),
+            dict(result.sizes),
         )
         return result
 
@@ -272,7 +272,7 @@ class IMDProcessor:
 
         self.logger.info(
             "Annual rainfall aggregation complete: shape=%s",
-            dict(result.dims),
+            dict(result.sizes),
         )
         return result
 
@@ -311,7 +311,7 @@ class IMDProcessor:
             lat_max,
             lon_min,
             lon_max,
-            dict(subset.dims),
+            dict(subset.sizes),
         )
         return subset
 
