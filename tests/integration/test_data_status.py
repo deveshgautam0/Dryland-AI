@@ -192,81 +192,6 @@ def _run_app_test() -> object:
 # Mutation-specific tests: each test targets a specific mutation
 # ---------------------------------------------------------------------------
 
-def test_verified_real_requires_both_conditions(tmp_path, monkeypatch):
-    """verified_real should be True only when both verified_real=True and
-    checksum matches. Tests M16 mutation: changing 'and' to 'or' should
-    change the result when verified_real=True but checksum doesn't match."""
-    import src.utils.data_status as ds_module
-    import src.utils.provenance as prov_mod
-
-    # Create a data file with valid checksum
-    data_file = tmp_path / "test_data.nc"
-    data_file.write_bytes(b"test data content")
-    checksum = __import__("hashlib").sha256(data_file.read_bytes()).hexdigest()
-    record = ProvenanceRecord(
-        source_name="Test Source",
-        url_or_access_method="https://example.org/test",
-        retrieval_date="2026-12-17T00:00:00Z",
-        retrieved_by="test_script.py",
-        sha256_checksum="wrong_checksum",
-        licence_or_terms="CC-BY-4.0",
-        crs="EPSG:4326",
-        spatial_extent={"west": 75.0, "south": 30.0, "east": 79.0, "north": 33.0},
-        temporal_extent={"start_date": "2021-01-01", "end_date": "2022-12-31"},
-        variables_and_units={"rainfall": "mm/day"},
-        verified_real=True,
-    )
-
-    # Patch load_provenance in ds_module (where it's imported)
-    def mock_load(path):
-        return record
-
-    monkeypatch.setattr(ds_module, 'load_provenance', mock_load)
-
-    try:
-        status = build_data_status()
-        # With verified_real=True but wrong checksum:
-        # - 'and': verified_real=False (both must be true) → real_source_count=0
-        # - 'or': verified_real=True (either one is true) → real_source_count=5
-        imd_in_status = [s for s in status.sources if s.name == "IMD"]
-        assert len(imd_in_status) == 1, f"Expected 1 IMD source, got {len(imd_in_status)}"
-        imd = imd_in_status[0]
-        assert imd.real_and_verified is False, (
-            f"With 'and', verified_real=True and checksum_ok=False → verified_real=False, "
-            f"but got real_and_verified={imd.real_and_verified}"
-        )
-        assert status.real_source_count == 0, (
-            f"With 'and', expected 0 verified sources, got {status.real_source_count}"
-        )
-    finally:
-        monkeypatch.setattr(ds_module, 'load_provenance', original_load)
-
-def test_banner_changes_with_data_mode(tmp_path, monkeypatch):
-    """Banner text should change when data_mode changes. Tests M17 mutation."""
-    import src.utils.data_status as ds_module
-    import src.utils.provenance as prov_mod
-
-    # Test with REAL mode
-    set_data_mode(DataMode.REAL)
-    assert get_data_mode() == DataMode.REAL
-    
-    # Build status with real data files in tmp_path
-    status_real = _build_status_from_tmp(tmp_path, monkeypatch)
-    banner_real = generate_banner(status_real)
-    assert "REAL DATA" in banner_real
-    assert status_real.run_id in banner_real
-
-    # Test with TEST mode
-    set_data_mode(DataMode.TEST)
-    assert get_data_mode() == DataMode.TEST
-    status_test = build_data_status()
-    banner_test = generate_banner(status_test)
-    assert "SYNTHETIC TEST DATA" in banner_test
-
-    # Banners should be different
-    assert banner_real != banner_test
-
-
 def test_real_and_verified_vs_found(tmp_path, monkeypatch):
     """real_and_verified should differ from found when verified_real=False.
     Tests M18 mutation: changing real_and_verified to found changes results
@@ -310,7 +235,7 @@ def test_real_and_verified_vs_found(tmp_path, monkeypatch):
         monkeypatch.setattr(ds_module, 'load_provenance', original_load)
 
 def test_verified_real_requires_both_conditions(tmp_path, monkeypatch):
-    """verified_real should be True only when both verified_real=True AND
+    """verified_real should be True only when both verified_real=True and
     checksum matches. Tests M16 mutation: changing 'and' to 'or' should
     change the result when verified_real=True but checksum doesn't match."""
     import src.utils.data_status as ds_module
@@ -320,13 +245,11 @@ def test_verified_real_requires_both_conditions(tmp_path, monkeypatch):
     data_file = tmp_path / "test_data.nc"
     data_file.write_bytes(b"test data content")
     checksum = __import__("hashlib").sha256(data_file.read_bytes()).hexdigest()
-
-    # Create provenance with verified_real=True but WRONG checksum
     record = ProvenanceRecord(
         source_name="Test Source",
         url_or_access_method="https://example.org/test",
         retrieval_date="2026-12-17T00:00:00Z",
-        retrieved_by="test",
+        retrieved_by="test_script.py",
         sha256_checksum="wrong_checksum",
         licence_or_terms="CC-BY-4.0",
         crs="EPSG:4326",
@@ -336,25 +259,36 @@ def test_verified_real_requires_both_conditions(tmp_path, monkeypatch):
         verified_real=True,
     )
 
-    # Temporarily patch the provenance loader to return our record with wrong checksum
-    original_load = prov_mod.load_provenance
+    # Patch load_provenance in ds_module (where it's imported)
     def mock_load(path):
-        record.sha256_checksum = checksum  # Set correct checksum for the file
         return record
 
-    monkeypatch.setattr(prov_mod, 'load_provenance', mock_load)
+    monkeypatch.setattr(ds_module, 'load_provenance', mock_load)
 
     try:
         status = build_data_status()
         # With verified_real=True but wrong checksum:
-        # - 'and': verified_real=False (both must be true)
-        # - 'or': verified_real=True (either one is true)
-        imd_status = [s for s in status.sources if s.name == "IMD"][0]
-        # We can't easily predict which, but the test should catch the difference
-        # when checksum doesn't match verified_real
+        # - 'and': verified_real=False (both must be true) → real_source_count=0
+        # - 'or': verified_real=True (either one is true) → real_source_count=5
+        imd_in_status = [s for s in status.sources if s.name == "IMD"]
+        assert len(imd_in_status) == 1, f"Expected 1 IMD source, got {len(imd_in_status)}"
+        imd = imd_in_status[0]
+        assert imd.real_and_verified is False, (
+            f"With 'and', verified_real=True and checksum_ok=False → verified_real=False, "
+            f"but got real_and_verified={imd.real_and_verified}"
+        )
+        assert imd.found is True, (
+            f"With 'and', expected found=True, got {imd.found}"
+        )
+        assert imd.checksum is None, (
+            f"With 'and' and checksum mismatch, expected checksum=None, "
+            f"got {imd.checksum}"
+        )
+        assert status.real_source_count == 0, (
+            f"With 'and', expected 0 verified sources, got {status.real_source_count}"
+        )
     finally:
-        prov_mod.load_provenance = original_load
-
+        monkeypatch.setattr(ds_module, 'load_provenance', original_load)
 
 def test_banner_changes_with_data_mode(tmp_path, monkeypatch):
     """Banner text should change when data_mode changes. Tests M17 mutation."""
