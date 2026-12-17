@@ -275,6 +275,16 @@ class TestVisualizerCreation:
         visualizer.clear_layers()
         assert len(visualizer.list_layers()) == 0
 
+    def test_render_map_empty_data_raises_clear_error(self, visualizer, tmp_output_dir):
+        """Rendering a map with no visible layers raises a clear error and
+        does not write an empty file."""
+        viz = GeospatialVisualizer(output_dir=tmp_output_dir, default_crs="EPSG:4326")
+        assert len(viz.list_layers()) == 0
+        with pytest.raises(ValueError, match="No visible layers to render"):
+            viz.render_map()
+        # No half-written/empty map file should remain.
+        assert not any(tmp_output_dir.iterdir())
+
 
 # ---------------------------------------------------------------------------
 # Layer management tests
