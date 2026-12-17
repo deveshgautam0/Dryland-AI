@@ -625,20 +625,20 @@ class TestIntegratedPipeline:
         assert any("TensorFlow" in e for e in errors) or result.status == IntegrationStatus.FAILED
 
     def test_run_data_to_ai_with_blocked_xgb_model(self, rainfall_series, et_series):
-        """Data→AI step should skip XGBoost models (not installed)."""
+        """Data→AI step trains XGBoost model (XGBoost installed)."""
         pipeline = IntegratedPipeline()
         result = pipeline.run_data_to_ai(
-            model_ids=["AI-004"],  # XGBoost runoff - blocked
+            model_ids=["AI-004"],  # XGBoost runoff
             rainfall_mm=rainfall_series,
             et_mm=et_series,
             soil_group=SoilGroup.C,
             land_use="agricultural",
             catchment_area_m2=10000.0,
         )
-        assert result.status in (IntegrationStatus.FAILED, IntegrationStatus.COMPLETED)
+        assert result.status == IntegrationStatus.COMPLETED
         output = result.output or {}
-        errors = output.get("errors", [])
-        assert any("XGBoost" in e for e in errors) or result.status == IntegrationStatus.FAILED
+        assert "AI-004" in output.get("predictions", {})
+        assert output["predictions"]["AI-004"]["is_trained"] is True
 
     def test_run_data_to_ai_unknown_model_id(self, rainfall_series, et_series):
         """Unknown model ID should be handled gracefully."""

@@ -33,6 +33,10 @@ dependencies:
   - notebook>=7.0,<8.0
   # Testing
   - pytest>=8.0,<9.0
+  # Deep learning (installed versions)
+  - tensorflow==2.16.2
+  - keras==3.16.0
+  - xgboost==2.1.4
   - pip
   - pip:
     - python-dotenv>=1.0.0,<2.0

@@ -9,8 +9,8 @@ Real signatures (copied from source):
 - SklearnClassificationModel.train(X, y, feature_names, target_name, ...)
 - SklearnRegressionModel.predict(X) -> ModelResult
 - SklearnClassificationModel.predict(X) -> ModelResult
-- TensorFlowModelBase.train/predict/evaluate -> DataPrepError
-- XGBoostModelBase.train/predict/evaluate -> DataPrepError
+- TensorFlowModelBase.train/predict/evaluate (AI-001, AI-002, AI-009)
+- XGBoostModelBase.train/predict/evaluate (AI-004, AI-006)
 - get_model_config(model_id) -> ModelSpecification
 
 All fixtures are SYNTHETIC test data in tmp_path — never written to data/.
@@ -35,35 +35,41 @@ def test_ai_model_invalid_model_id():
 
 
 def test_ai_model_blocked_tensorflow():
-    """AI-001/002/009 blocked models must raise DataPrepError on train."""
+    """AI-001/002/009 now train (TensorFlow installed); previously raised
+    DataPrepError because TensorFlow was missing."""
     for mid in ("AI-001", "AI-002", "AI-009"):
-        model = create_model(mid, random_seed=42)
-        X = np.random.default_rng(42).normal(size=(5, 3))
-        y = np.random.default_rng(42).normal(size=5)
-        with pytest.raises(DataPrepError, match="TensorFlow"):
-            model.train(
-                X=X, y=y,
-                feature_names=["f1", "f2", "f3"],
-                target_name="t",
-            )
-        with pytest.raises(DataPrepError, match="TensorFlow"):
-            model.predict(X)
+        model = create_model(mid, random_seed=42, sequence_length=2, epochs=2, batch_size=4)
+        X = np.random.default_rng(42).normal(size=(8, 3))
+        y = np.random.default_rng(42).normal(size=8)
+        model.train(
+            X=X, y=y,
+            feature_names=["f1", "f2", "f3"],
+            target_name="t",
+        )
+        assert model.is_trained is True
+        result = model.predict(X)
+        preds = np.asarray(result.predictions)
+        assert preds.ndim == 1 and len(preds) > 0
+        assert np.all(np.isfinite(preds))
 
 
 def test_ai_model_blocked_xgboost():
-    """AI-004/006 blocked models must raise DataPrepError on train."""
+    """AI-004/006 now train (XGBoost installed); previously raised
+    DataPrepError because XGBoost was missing."""
     for mid in ("AI-004", "AI-006"):
-        model = create_model(mid, random_seed=42)
-        X = np.random.default_rng(42).normal(size=(5, 3))
-        y = np.random.default_rng(42).normal(size=5)
-        with pytest.raises(DataPrepError, match="XGBoost"):
-            model.train(
-                X=X, y=y,
-                feature_names=["f1", "f2", "f3"],
-                target_name="t",
-            )
-        with pytest.raises(DataPrepError, match="XGBoost"):
-            model.predict(X)
+        model = create_model(mid, random_seed=42, n_estimators=10, max_depth=3)
+        X = np.random.default_rng(42).normal(size=(8, 3))
+        y = np.random.default_rng(42).normal(size=8)
+        model.train(
+            X=X, y=y,
+            feature_names=["f1", "f2", "f3"],
+            target_name="t",
+        )
+        assert model.is_trained is True
+        result = model.predict(X)
+        preds = np.asarray(result.predictions)
+        assert preds.ndim == 1 and len(preds) == 8
+        assert np.all(np.isfinite(preds))
 
 
 def test_ai_model_train_empty_X():

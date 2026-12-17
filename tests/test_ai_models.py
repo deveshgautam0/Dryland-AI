@@ -576,17 +576,19 @@ class TestTensorFlowModels:
             assert model.training_metadata is None
 
     def test_tf_train_raises(self) -> None:
-        """TF model train should raise DataPrepError (TF not installed)."""
+        """TF models now train on synthetic data (TensorFlow installed)."""
         for mid in ("AI-001", "AI-002", "AI-009"):
-            model = create_model(mid)
-            X = np.random.default_rng(42).normal(size=(10, 3))
-            y = np.random.default_rng(42).normal(size=10)
-            with pytest.raises(DataPrepError) as excinfo:
-                model.train(X=X, y=y, feature_names=["a", "b", "c"], target_name="t")
-            assert "TensorFlow" in str(excinfo.value)
+            model = create_model(mid, random_seed=42, sequence_length=3, epochs=2, batch_size=8)
+            X = np.random.default_rng(42).normal(size=(40, 3))
+            y = np.random.default_rng(42).normal(size=40)
+            model.train(X=X, y=y, feature_names=["a", "b", "c"], target_name="t")
+            assert model.is_trained is True
+            preds = np.asarray(model.predict(X).predictions)
+            assert preds.ndim == 1 and len(preds) > 0
+            assert np.all(np.isfinite(preds))
 
     def test_tf_predict_raises(self) -> None:
-        """TF model predict should raise DataPrepError."""
+        """TF model predict before training still raises DataPrepError."""
         for mid in ("AI-001", "AI-002", "AI-009"):
             model = create_model(mid)
             X = np.random.default_rng(42).normal(size=(5, 3))
@@ -594,11 +596,11 @@ class TestTensorFlowModels:
                 model.predict(X)
 
     def test_tf_blocker_documented(self) -> None:
-        """TF model blocker should be documented in get_available_models."""
+        """TF models are implementation-ready with no blocker (TF installed)."""
         status = get_available_models()
         for mid in ("AI-001", "AI-002", "AI-009"):
-            assert status[mid]["blocker"] is not None
-            assert "TensorFlow" in status[mid]["blocker"]
+            assert status[mid]["implementation_ready"] is True
+            assert status[mid]["blocker"] is None
 
 
 # ---------------------------------------------------------------------------
@@ -617,17 +619,19 @@ class TestXGBoostModels:
             assert not model.is_trained
 
     def test_xgb_train_raises(self) -> None:
-        """XGB model train should raise DataPrepError (XGBoost not installed)."""
+        """XGB models now train on synthetic data (XGBoost installed)."""
         for mid in ("AI-004", "AI-006"):
-            model = create_model(mid)
-            X = np.random.default_rng(42).normal(size=(10, 3))
-            y = np.random.default_rng(42).normal(size=10)
-            with pytest.raises(DataPrepError) as excinfo:
-                model.train(X=X, y=y, feature_names=["a", "b", "c"], target_name="t")
-            assert "XGBoost" in str(excinfo.value)
+            model = create_model(mid, random_seed=42, n_estimators=10, max_depth=3)
+            X = np.random.default_rng(42).normal(size=(40, 3))
+            y = np.random.default_rng(42).normal(size=40)
+            model.train(X=X, y=y, feature_names=["a", "b", "c"], target_name="t")
+            assert model.is_trained is True
+            preds = np.asarray(model.predict(X).predictions)
+            assert preds.ndim == 1 and len(preds) > 0
+            assert np.all(np.isfinite(preds))
 
     def test_xgb_predict_raises(self) -> None:
-        """XGB model predict should raise DataPrepError."""
+        """XGB model predict before training still raises DataPrepError."""
         for mid in ("AI-004", "AI-006"):
             model = create_model(mid)
             X = np.random.default_rng(42).normal(size=(5, 3))
@@ -635,11 +639,11 @@ class TestXGBoostModels:
                 model.predict(X)
 
     def test_xgb_blocker_documented(self) -> None:
-        """XGB model blocker should be documented in get_available_models."""
+        """XGB models are implementation-ready with no blocker (XGBoost installed)."""
         status = get_available_models()
         for mid in ("AI-004", "AI-006"):
-            assert status[mid]["blocker"] is not None
-            assert "XGBoost" in status[mid]["blocker"]
+            assert status[mid]["implementation_ready"] is True
+            assert status[mid]["blocker"] is None
 
 
 # ---------------------------------------------------------------------------

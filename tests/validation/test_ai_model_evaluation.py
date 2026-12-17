@@ -53,10 +53,10 @@ pytestmark = pytest.mark.validation
 ALL_MODEL_IDS = {f"AI-{i:03d}" for i in range(1, 11)}
 
 # Trainable models (dependencies installed)
-TRAINABLE_MODELS = {"AI-003", "AI-005", "AI-007", "AI-008", "AI-010"}
+TRAINABLE_MODELS = {f"AI-{i:03d}" for i in range(1, 11)}
 
-# Blocked models (missing frameworks)
-BLOCKED_MODELS = {"AI-001", "AI-002", "AI-004", "AI-006", "AI-009"}
+# Formerly-blocked models (TensorFlow / XGBoost now installed and working)
+FORMERLY_BLOCKED_MODELS = {"AI-001", "AI-002", "AI-004", "AI-006", "AI-009"}
 
 # Regression models
 REGRESSION_MODELS = {"AI-003", "AI-005"}
@@ -105,9 +105,9 @@ def test_trainable_models_can_be_instantiated():
         assert not model.is_trained
 
 
-def test_blocked_models_can_be_instantiated():
-    """All blocked models can be created (interface exists) but not trained."""
-    for mid in BLOCKED_MODELS:
+def test_formerly_blocked_models_can_be_instantiated():
+    """Formerly-blocked models can be created (interface exists)."""
+    for mid in FORMERLY_BLOCKED_MODELS:
         model = create_model(mid)
         assert isinstance(model, BaseAIModel)
         assert model.model_id == mid
@@ -297,43 +297,52 @@ def test_ai008_reinforcement_learning_evaluation_metrics():
 # ---------------------------------------------------------------------------
 
 
-def test_blocked_models_raise_on_train():
-    """Blocked models raise DataPrepError on train (missing framework)."""
-    for mid in BLOCKED_MODELS:
-        model = create_model(mid)
-        X = np.random.default_rng(42).normal(size=(10, 3))
-        y = np.random.default_rng(42).normal(size=10)
-        with pytest.raises(DataPrepError):
-            model.train(
-                X=X, y=y, feature_names=["a", "b", "c"], target_name="t",
-            )
+def test_formerly_blocked_models_train_on_synthetic_data():
+    """Formerly-blocked models (TF / XGBoost) now train on synthetic data."""
+    for mid in FORMERLY_BLOCKED_MODELS:
+        X = np.random.default_rng(42).normal(size=(40, 3))
+        y = np.random.default_rng(42).normal(size=40)
+        if mid in ("AI-001", "AI-002", "AI-009"):
+            model = create_model(mid, random_seed=42, sequence_length=3, epochs=2, batch_size=8)
+        else:
+            model = create_model(mid, random_seed=42, n_estimators=10, max_depth=3)
+        model.train(X=X, y=y, feature_names=["a", "b", "c"], target_name="t")
+        assert model.is_trained is True
+        result = model.predict(X)
+        preds = np.asarray(result.predictions)
+        assert preds.ndim == 1 and len(preds) > 0
+        assert np.all(np.isfinite(preds))
 
 
-def test_blocked_models_raise_on_predict():
-    """Blocked models raise DataPrepError on predict."""
-    for mid in BLOCKED_MODELS:
+def test_formerly_blocked_models_predict_before_train_raises():
+    """Predict-before-train still raises for formerly-blocked models."""
+    for mid in FORMERLY_BLOCKED_MODELS:
         model = create_model(mid)
         X = np.random.default_rng(42).normal(size=(5, 3))
         with pytest.raises(DataPrepError):
             model.predict(X)
 
 
-def test_blocked_models_raise_on_evaluate():
-    """Blocked models raise DataPrepError on evaluate."""
-    for mid in BLOCKED_MODELS:
-        model = create_model(mid)
-        X = np.random.default_rng(42).normal(size=(5, 3))
-        y = np.random.default_rng(42).normal(size=5)
-        with pytest.raises(DataPrepError):
-            model.evaluate(X, y)
+def test_formerly_blocked_models_evaluate_on_synthetic_data():
+    """Formerly-blocked models can evaluate after training."""
+    for mid in FORMERLY_BLOCKED_MODELS:
+        X = np.random.default_rng(42).normal(size=(40, 3))
+        y = np.random.default_rng(42).normal(size=40)
+        if mid in ("AI-001", "AI-002", "AI-009"):
+            model = create_model(mid, random_seed=42, sequence_length=3, epochs=2, batch_size=8)
+        else:
+            model = create_model(mid, random_seed=42, n_estimators=10, max_depth=3)
+        model.train(X=X, y=y, feature_names=["a", "b", "c"], target_name="t")
+        metrics = model.evaluate(X, y)
+        assert isinstance(metrics, dict)
 
 
-def test_blocked_models_documented_in_get_available_models():
-    """Blocked models have a non-None blocker in get_available_models."""
+def test_formerly_blocked_models_ready_in_get_available_models():
+    """Formerly-blocked models are implementation-ready with no blocker."""
     status = get_available_models()
-    for mid in BLOCKED_MODELS:
-        assert status[mid]["blocker"] is not None
-        assert status[mid]["implementation_ready"] is False
+    for mid in FORMERLY_BLOCKED_MODELS:
+        assert status[mid]["implementation_ready"] is True, mid
+        assert status[mid]["blocker"] is None, mid
 
 
 # ---------------------------------------------------------------------------
