@@ -31,9 +31,9 @@ pytestmark = [pytest.mark.validation, pytest.mark.real_data]
 
 
 def test_common_pipeline_validate_crs_none():
-    """CommonPipeline.validate_crs with None geometry column must raise clear error."""
+    """CommonPipeline.validate_crs with None CRS must raise clear error."""
     pipe = CommonPipeline(target_crs="EPSG:4326")
-    gdf = gpd.GeoDataFrame({"value": [1.0]}, geometry=[None], crs="EPSG:4326")
+    gdf = gpd.GeoDataFrame({"value": [1.0]}, geometry=[Point(73.0, 26.0)], crs=None)
     with pytest.raises(ValueError):
         pipe.validate_crs(gdf)
 
@@ -55,7 +55,7 @@ def test_common_pipeline_align_time_series_empty():
     pipe = CommonPipeline()
     df1 = pd.DataFrame({"date": pd.to_datetime([]), "val": []})
     df2 = pd.DataFrame({"date": pd.to_datetime([]), "val": []})
-    with pytest.raises((ValueError, CommonPipelineError)):
+    with pytest.raises(CommonPipelineError):
         pipe.align_time_series([df1, df2], date_column="date", freq="D", method="inner")
 
 
