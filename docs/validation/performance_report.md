@@ -10,8 +10,8 @@ See `reports/performance/environment.md` and `reports/performance/environment_pa
 
 Key hardware/software:
 - Python 3.11.15
-- TensorFlow: not installed (AI-001, AI-002, AI-009 blocked)
-- XGBoost: not installed (AI-004, AI-006 blocked)
+- TensorFlow 2.16.2, keras 3.3.3 (AI-001, AI-002, AI-009 train on synthetic data only)
+- XGBoost 2.1.4 (AI-004, AI-006 train on synthetic data only)
 - scikit-learn 1.5.2, pandas 2.3.3, numpy 1.26.4, rasterio 1.4.4, geopandas 0.14.4, streamlit 1.68.0, rdflib 7.6.0
 
 ## 2. Benchmark Methodology

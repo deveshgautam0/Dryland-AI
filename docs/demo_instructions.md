@@ -14,9 +14,8 @@ available pipeline stages:
 3. Ontology representation (DrylandHarvesting.owl loaded; triples added)
 4. [GAP] Semantic queries — BROKEN (SPARQL FILTER syntax bug; documented)
 5. AI model inputs (DataToAIAdapter)
-6. AI model execution (Random Forest runoff AI-003; AI-005 recharge;
-   Decision Tree suitability AI-010; GA AI-007; RL AI-008)
-   [TensorFlow AI-001/002/009 and XGBoost AI-004/006 blocked — frameworks missing]
+6. AI model execution (all 10 models trainable on synthetic data only;
+   TensorFlow and XGBoost installed; no model trained on real data)
 7. Water-harvesting simulation (check dam + farm pond; water balance closes)
 8. Optimisation (GA + RL within an assumed INR budget)
 9. Scenario comparison (baseline vs intervention; improvement over baseline)
@@ -41,19 +40,20 @@ observation or field measurement.
 
 ## AI models actually trained (on synthetic data only — NOT validated)
 
-- AI-003 Random Forest (runoff) — trained + predicts
-- AI-005 Random Forest (recharge) — trained + predicts
-- AI-010 Decision Tree (suitability) — trained + predicts
-- AI-007 Genetic Algorithm — runs optimisation (from-scratch implementation)
-- AI-008 Reinforcement Learning — runs optimisation (Q-learning)
+All 10 models are implemented and trainable on synthetic data (TensorFlow and XGBoost
+are installed; none are blocked by missing framework). None are trained on real data;
+no model is field-validated.
 
-## Models implemented but NOT trained / blocked
-
-- AI-001 LSTM — TensorFlow not installed; train/predict raise DataPrepError
-- AI-002 GRU — TensorFlow not installed; train/predict raise DataPrepError
-- AI-004 XGBoost (runoff) — XGBoost not installed; train/predict raise DataPrepError
-- AI-006 XGBoost (recharge) — XGBoost not installed; train/predict raise DataPrepError
-- AI-009 CNN — TensorFlow not installed
+- AI-001 LSTM (water yield) — trained + predicts (synthetic)
+- AI-002 GRU (water yield) — trained + predicts (synthetic)
+- AI-003 Random Forest (runoff) — trained + predicts (synthetic)
+- AI-004 XGBoost (runoff) — trained + predicts (synthetic)
+- AI-005 Random Forest (recharge) — trained + predicts (synthetic)
+- AI-006 XGBoost (recharge) — trained + predicts (synthetic)
+- AI-007 Genetic Algorithm — runs optimisation (from-scratch implementation, synthetic)
+- AI-008 Reinforcement Learning — runs optimisation (Q-learning, synthetic)
+- AI-009 CNN (suitability) — trained + predicts (synthetic)
+- AI-010 Decision Tree (suitability) — trained + predicts (synthetic)
 
 None of the above are trained on real data; no model is field-validated.
 
@@ -223,7 +223,7 @@ callable `render()`, and `AppTest` runs `app.py` without an exception.
 
 - No genuine data; all outputs synthetic and marked `is_simulated=True`.
 - Stage 4 SPARQL queries are broken; no semantic retrieval works.
-- 5 of 10 AI models blocked by missing TensorFlow/XGBoost.
+- No AI model blocked by framework (TensorFlow/XGBoost installed); all 10 trainable on synthetic data only
 - `src/gis/` and `src/reasoning/` are stubs.
 - Dashboard values come from `st.session_state` (manual); there is no
   automatic propagation from simulation output to the UI.

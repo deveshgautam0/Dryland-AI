@@ -10,8 +10,8 @@ Analysis Period: 2021-2022
 | Claim ID | Claim | Evidence | Data Used | Status |
 |----------|-------|----------|-----------|--------|
 | C-001 | All 10 AI algorithms (AI-001 to AI-010) are implemented | `src/models/model_implementations.py`, `tests/test_ai_models.py` | None (architecture only) | SUPPORTED |
-| C-002 | 5 models are trainable with installed dependencies | `tests/validation/test_ai_model_evaluation.py`, `scripts/evaluate_ai_models.py` | Synthetic proxy data | SUPPORTED |
-| C-003 | 5 models are blocked by missing frameworks | `tests/validation/test_ai_model_evaluation.py` | None | SUPPORTED |
+| C-002 | 10 models are trainable with installed dependencies | `tests/unit/test_ai.py`, `tests/validation/test_ai_model_evaluation.py` | Synthetic proxy data | SUPPORTED |
+| C-003 | 0 models are blocked by missing frameworks (TensorFlow, XGBoost installed) | `tests/unit/test_ai.py`, `docs/validation/ai_model_validation.md` | None | SUPPORTED |
 | C-004 | No model has been trained on real data | `docs/validation/ai_model_validation.md`, `docs/validation/training_data_audit.md` | None | SUPPORTED |
 | C-005 | Water balance closes within tolerance | `tests/validation/test_water_balance.py`, `tests/validation/test_real_data_function.py` | Synthetic test fixtures | SUPPORTED (internal validation only) |
 | C-006 | Storage stays within [0, capacity] | `tests/validation/test_water_balance.py`, `tests/validation/test_real_data_function.py` | Synthetic test fixtures | SUPPORTED (internal validation only) |
