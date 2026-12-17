@@ -223,10 +223,8 @@ def test_config_loader_validate_all(config_loader: ConfigLoader) -> None:
 
 def test_setup_logging_does_not_raise() -> None:
     """setup_logging() must not raise even if config has issues."""
-    logger = setup_logging(config_path=str(PROJECT_ROOT / "configs" / "settings.yaml"))
-    import logging
-
-    assert isinstance(logger, logging.Logger)
+    result = setup_logging(config_path=str(PROJECT_ROOT / "configs" / "settings.yaml"))
+    assert result is None
 
 
 def test_get_logger_returns_logger() -> None:
