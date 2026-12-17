@@ -130,10 +130,142 @@ Decision from user input: **undecided**. No option selected yet.
 
 ---
 
-## 5. Decisions needed from the user
+## 5. Phase T1b findings (using all 101 Himachal Pradesh stations as PIPELINE DEMO, NOT DRYLAND)
 
-1. **Study area:** not decided. This phase uses the existing Himachal Pradesh/Shimla files as a **PIPELINE DEMO, NOT DRYLAND**. Confirm whether to continue with Shimla/HP as a demo or wait for a real dryland study area + bounding box.
-2. **Task C (site suitability):** undecided. Choose A / B / C (§3).
-3. **Specific yield:** none provided → mark **UNRESOLVED**; Task B target remains an unverified derived estimate until supplied.
+Shimla district has 0 CGWB stations (T1), so the demo uses **all 101 Himachal Pradesh stations** across 11 districts.
+
+### 5.1 Data completeness per station (step 1 of T1b)
+
+For each station: expected 6-hourly timestamps between first and last reading, present, missing, completeness share, gaps > 1 day, longest gap. Missing rows count as missing. Profile over all 190,488 rows.
+
+| Metric | Value |
+|--------|-------|
+| Total stations | 101 |
+| Stations with completeness > 90% | **0** |
+| Stations with completeness > 80% | 1 (Amokhla, 0.806) |
+| Stations with completeness > 70% | 3 |
+| Stations with completeness > 60% | 16 |
+| Stations with completeness > 50% | 38 |
+| Best completeness | Amokhla, 0.806 (287 present / 356 expected) |
+| Worst completeness | Upper Bangani, 0.078 (47 present / 603 expected) |
+| Missing level values | 0 of 190,488 rows (0%) — every present row has a level reading |
+
+Full per-station table saved to `/tmp/cgwb_completeness.csv`.
+
+> **Honest consequence:** No station meets a 90% completeness bar. The best (Amokhla) is 80.6% with 38% of stations below 50%. Any modelling must use a much lower completeness threshold or impute heavily — neither is ideal.
+
+### 5.2 Level sign check (step 2 of T1b)
+
+**Constraint:** Forcing data (IMD + NASA POWER) covers only 2021–2022; groundwater covers 2022-01-27 to 2025-11-09. Overlap ≈ 2022-01-27 to 2022-12-31 (~10.5 months). NASA POWER local JSON contains **no numeric time-series values** (metadata only). Only IMD rainfall can be used, and only for 2022.
+
+**Coordinate problem:** 51 of 101 stations have Longitude < 35 (clearly latitude stored in longitude column — fields swapped); 5 stations have Latitude > 78. Only **1 station (Dehar)** has coordinates inside the IMD grid cell range (lat 30.75–31.5, lon 76.75–77.5), and Dehar's completeness is only 0.38. Grid-cell assignment is therefore unreliable for nearly all stations.
+
+**Analysis on Dehar (only station with valid IMD-grid coords), monthly 2022:**
+
+| Month | Mean level (m) | Rainfall (mm) |
+|-------|----------------|---------------|
+| 2022-01 | NaN (no level data) | 215.8 |
+| 2022-02 | −10.6119 | 60.7 |
+| 2022-03 | −10.7210 | 4.4 |
+| 2022-04 | −10.7226 | 5.1 |
+| 2022-05 | −10.6008 | 54.3 |
+| 2022-06 | −10.7496 | 92.9 |
+| 2022-07 | −10.4390 | 352.3 |
+| 2022-08 | −9.4360 | 287.0 |
+| 2022-09 | NaN | 110.2 |
+| 2022-10 | −4.7389 | 61.6 |
+| 2022-11 | −5.2556 | 1.4 |
+| 2022-12 | (not computed in sample) | — |
+
+- Monsoon (Jun–Sep 2022): mean level −10.21 m, total rain 842 mm
+- Post-monsoon (Oct–Dec 2022): mean level −6.44 m, total rain 64 mm
+- **Level change (post − monsoon): +3.76 m (level rose / became less negative)**
+
+**Interpretation:** The value numerically **rose** after the monsoon while rainfall collapsed, which is consistent with the water table rising after recharge under either of these interpretations:
+  - value = elevation relative to a datum (negative = below datum); recharge raises elevation → value increases ✓
+  - value = depth below ground stored with a negative sign (−depth); recharge reduces depth → −depth increases (less negative) ✓
+
+It is **inconsistent** with "depth below ground level stored as a positive-down number" (which would require the value to fall after recharge).
+
+**Verdict:** Evidence **tentatively supports "value rises when the water table rises"** (i.e., not a positive-down depth), BUT this is based on **one station (Dehar) at 38% completeness** with only ~10 months of overlap, and Dehar's coordinates may themselves be wrong given the widespread swap problem. Mark the sign convention **UNRESOLVED pending user confirmation** or a station with verified coordinates and full overlap.
+
+### 5.3 Outliers (step 3 of T1b)
+
+| Statistic | Value |
+|-----------|-------|
+| Global min | −229.604 m (station: Singhan) |
+| Global max | 407.498 m (station: Kaza) |
+| Records > +100 m | 1 (ShreeNainaDeviJi, 125.029 m) |
+| Records < −100 m | 4,687 (5 stations: Pubowal 2,371; Singhan 2,126; Jhoron 188; ShreeNainaDeviJi 2; Kaza 1) |
+| Records beyond ±300 m | 1 (Kaza, 407.498 m) |
+| Records == 0 | 0 |
+
+**Stations with any |level| > 100 m:** Pubowal, Singhan, Jhoron, ShreeNainaDeviJi, Kaza.
+
+Extreme-record detail saved to `/tmp/cgwb_beyond300m.csv`.
+
+**Proposed QC rules (thresholds taken from the data distribution; nothing removed yet):**
+1. Flag `|level| > 300 m` for manual review (1 record: Kaza 407.498 m).
+2. Flag `level < −100 m` for review (4,687 records, 5 stations) — plausible only in deep artesian/structural settings; needs verification.
+3. Flag `level > +100 m` for review (1 record: ShreeNainaDeviJi 125.029 m) — implausible as depth below ground; plausible only as elevation.
+4. Flag stations whose monthly mean level jumps by an implausible amount month-to-month (threshold TBD from data).
+5. Flag `RL_MSL` (100% NaN) as unavailable — cannot convert depth to elevation.
+
+**Nothing removed yet** — these are flags only.
+
+### 5.4 Provenance corrections (step 4 of T1b)
+
+The provenance sidecar (`data/raw/cgwb/...csv.provenance.json`, `verified_real: true`) contains two errors that must be corrected **in documentation** (the file itself is in `data/raw/` and must not be modified per the no-modify-data_raw rule):
+
+| Field | Provenance claims | Actual (from profiling) | Correction |
+|-------|-------------------|-------------------------|------------|
+| temporal_extent.start_date | 2021-01-01 | 2022-01-27 | Change to 2022-01-27 |
+| temporal_extent.end_date | 2025-12-31 | 2025-11-09 | Change to 2025-11-09 |
+| variables_and_units.water level | "meters (depth below ground level)" | Sign ambiguous; 86.6% of values negative; RL_MSL 100% NaN | Mark **UNVERIFIED** pending sign-check (step 5.2) |
+
+**Who wrote the description:** Per the provenance `"retrieved_by": "manual python script (urllib via NWIC CKAN API)"` — the description was written by the person who ran the manual retrieval script, sourcing the field description from the NWIC/CKGAN API record. It is **not** an independently verified physical description.
+
+The provenance file is left untouched; corrections are recorded here and in `docs/validation/`.
+
+### 5.5 Forcing-data plan at each station (step 5 of T1b — not yet run)
+
+| Source | Product | Native resolution | Local coverage | Coverage needed (2022–2025) | Requests needed |
+|--------|---------|-------------------|----------------|----------------------------|-----------------|
+| IMD (imdlib) | Daily rainfall (mm/day) | ~0.25° × 0.25° (~25 km) | 2021-01-01 to 2022-12-31 (local file only) | 2022-01-27 to 2025-12-31 | 1 request per grid cell (or per station) via imdlib `get_data(var_type='rain')`; 2023–2025 not yet fetched |
+| NASA POWER | Daily T2M, EVPTRNS, PRECTOTCORR, etc. | Point API (native ~0.5°×0.625°, interpolated to point) | 2021-01-01 to 2022-12-31 (local JSON has metadata only, no values) | 2022-01-27 to 2025-12-31 | 1 multi-parameter request per station per year (or per station total); 2023–2025 not yet fetched |
+
+**IMD grid-cell sharing (computed from raw lat/lon, UNRELIABLE due to coordinate swap):**
+- Only **6 unique IMD grid cells** are touched by the 101 stations.
+- Cell (31.5, 76.75) alone holds **79 of 101 stations**.
+- **However**, 51 stations have swapped lat/lon, so these cell assignments are **not trustworthy** — station-to-cell mapping must be redone after coordinate verification.
+
+**Number of requests (upper bound, before dedup):**
+- IMD: ~6 grid cells × (2022–2025 = 4 years) = ~24 imdlib calls (or up to 101 if done per station).
+- NASA POWER: 101 stations × 4 years = ~404 point requests (can batch parameters per station).
+- NASA POWER has rate limits; IMD imdlib may be slow/blocked. Both need to be respected; requests that fail twice → stop for that source and write manual download instructions.
+
+**Forcing × groundwater overlap problem:** even after fetching, IMD/NASA POWER forcing beyond 2022 would need to be obtained; groundwater runs to 2025-11 but local forcing stops at 2022-12. The overlap for any station is at most ~10.5 months (2022).
+
+### 5.6 Minimum-data check (updated)
+
+| Task | Stations usable | Days usable | Monsoon seasons (Jun–Sep) | Sufficient for deep models? |
+|------|----------------|-------------|---------------------------|-----------------------------|
+| A — Shimla district specifically | **0** (no Shimla-district stations) | 0 | 0 | **No — blocked (no labels)** |
+| A — Himachal Pradesh state-wide | 101 (but max 80.6% completeness, coords unreliable) | ~1,097 calendar days but with max 245-day gaps; forcing overlap only ~10.5 months (2022) | 3 partial (2022, 2023, 2024 — but forcing only 2022) | **Likely too small / blocked** (no forcing for 2023–2025 locally; coords unreliable) |
+| B — Recharge | Same as A (where a rise occurs) | Same as A | 3 partial | **Likely too small**; specific yield UNRESOLVED |
+| C — Suitability | Undecided (Task C choice pending) | n/a | n/a | Undecided |
+| D — Optimal siting | n/a (search) | n/a | n/a | Not applicable (not supervised) |
+
+**Specific yield: UNRESOLVED** — none provided by the user. Task B cannot produce a physically-grounded recharge estimate until a specific yield value/source is supplied.
+
+---
+
+## 6. Decisions needed from the user
+
+1. **Study area:** not decided. Currently using Himachal Pradesh files as **PIPELINE DEMO, NOT DRYLAND**. Confirm whether to continue with HP as a demo or wait for a real dryland study area + bounding box.
+2. **Task C (site suitability):** undecided. Choose A (real structure locations), B (documented guideline rules — needs citable source), or C (skip suitability).
+3. **Specific yield:** none provided → **UNRESOLVED**; Task B target remains an unverified derived estimate until supplied.
+4. **Level sign convention:** UNRESOLVED (step 5.2 tentative support only). User to confirm whether the level value rises or falls when the water table rises.
+5. **Coordinate reliability:** 51 stations have swapped lat/lon. User to confirm whether coordinates can be trusted or need re-sourcing.
 
 All outputs in this phase are labelled **PIPELINE DEMO, NOT DRYLAND**. I do not claim the system is validated.
