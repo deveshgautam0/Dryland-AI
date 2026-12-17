@@ -17,5 +17,11 @@
 | M13 | src/simulation/simulation_engine.py | CAUGHT |
 | M14 | src/data_acquisition/srtm_processor.py | CAUGHT |
 | M15 | src/simulation/water_balance.py | CAUGHT |
+| M16 | src/utils/data_status.py | BASELINE_FAILS |
+| M17 | src/utils/data_status.py | BASELINE_FAILS |
+| M18 | src/utils/data_status.py | BASELINE_FAILS |
+| M19 | src/simulation/water_balance.py | CAUGHT |
+| M20 | src/simulation/optimisation_engine.py | CAUGHT |
+| M21 | src/simulation/scenario.py | CAUGHT |
 
-Mutations: 15, survived: 0
+Mutations: 21, survived: 0
