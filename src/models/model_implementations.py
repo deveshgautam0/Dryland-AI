@@ -1347,14 +1347,17 @@ class ReinforcementLearningOptimiser(BaseAIModel):
 
 
 class TensorFlowModelBase(BaseAIModel):
-    """Base class for TensorFlow models (AI-001 LSTM, AI-002 GRU, AI-009 CNN).
+    """TensorFlow/Keras deep learning models (AI-001 LSTM, AI-002 GRU, AI-009 CNN).
 
-    Provides the interface definition for deep learning models. TensorFlow
-    is not installed in this environment, so actual model execution is
-    blocked. This class documents the required interface and configuration.
+    Real implementations using tf.keras. Seeds are set for Python, NumPy and
+    TensorFlow, and deterministic ops are enabled, so training with the same
+    seed produces identical outputs.
 
-    To implement: install tensorflow and extend this class with
-    tf.keras.Sequential model definitions for each architecture.
+    Persistence note: Keras 3's ``model.save()`` (``.keras`` format) does not
+    serialize on this platform (TF 2.16 / Keras 3.16 on macOS raises
+    ``ValueError: NoneType copy mode not allowed``). Models are persisted with
+    ``tf.train.Checkpoint`` (weights) plus a sidecar joblib file holding the
+    scaler, feature names and training metadata.
     """
 
     FRAMEWORK_REQUIRED = "tensorflow"
@@ -1375,20 +1378,102 @@ class TensorFlowModelBase(BaseAIModel):
         self.learning_rate = learning_rate
         self.epochs = epochs
         self.batch_size = batch_size
+        self._scaler: StandardScaler | None = None
+        self._feature_names: list[str] | None = None
+        self._target_name: str = ""
+        self._n_features: int | None = None
+        self._n_outputs: int = 1
+        self._model: Any = None
+        self._checkpoint_prefix: str | None = None
 
+    # ------------------------------------------------------------------ seeds
+    def _set_seeds(self) -> None:
+        """Set Python, NumPy and TensorFlow seeds and enable deterministic ops.
+
+        Calling this at the start of every ``train()`` ensures two models built
+        with the same seed get identical initial weights and identical training
+        behaviour.
+        """
+        import os
+        import random
+
+        import tensorflow as tf
+
+        random.seed(self.random_seed)
+        np.random.seed(self.random_seed)
+        os.environ["PYTHONHASHSEED"] = str(self.random_seed)
+        tf.random.set_seed(self.random_seed)
+        try:
+            tf.config.experimental.enable_op_determinism()
+        except Exception:
+            # Deterministic ops unavailable on this platform; seeds alone give
+            # best-effort reproducibility.
+            pass
+
+    # ---------------------------------------------------------------- framework
     def _check_tensorflow(self) -> None:
-        """Check if TensorFlow is available. Raises DataPrepError if not."""
         try:
             import tensorflow  # noqa: F401
-        except ModuleNotFoundError:
+        except ModuleNotFoundError as exc:
             raise DataPrepError(
                 f"Model '{self.model_id}' ({self.spec.name}) requires "
                 f"TensorFlow ({self.FRAMEWORK_REQUIRED}), which is not "
                 f"installed. Install tensorflow to enable training and "
-                f"inference. Model architecture is defined but untrained "
-                f"per TD-008 (hyperparameters unresolved)."
-            )
+                f"inference."
+            ) from exc
 
+    # ---------------------------------------------------------------- building
+    def _build_model(self, n_features: int, n_outputs: int) -> Any:
+        """Build the Keras architecture for ``self.model_id``."""
+        import tensorflow as tf
+        from tensorflow import keras
+
+        if self.model_id == "AI-001":  # LSTM
+            inputs = keras.Input(shape=(self.sequence_length, n_features))
+            x = inputs
+            for i, units in enumerate(self.hidden_units):
+                ret = i < len(self.hidden_units) - 1
+                x = keras.layers.LSTM(units, return_sequences=ret)(x)
+        elif self.model_id == "AI-002":  # GRU
+            inputs = keras.Input(shape=(self.sequence_length, n_features))
+            x = inputs
+            for i, units in enumerate(self.hidden_units):
+                ret = i < len(self.hidden_units) - 1
+                x = keras.layers.GRU(units, return_sequences=ret)(x)
+        elif self.model_id == "AI-009":  # CNN over raster layers
+            inputs = keras.Input(shape=(n_features, 1))
+            x = keras.layers.Conv1D(32, 3, activation="relu", padding="same")(inputs)
+            x = keras.layers.GlobalAveragePooling1D()(x)
+        else:
+            inputs = keras.Input(shape=(self.sequence_length, n_features))
+            x = keras.layers.LSTM(self.hidden_units[0])(x)
+        for units in (32, 16):
+            x = keras.layers.Dense(units, activation="relu")(x)
+        outputs = keras.layers.Dense(n_outputs)(x)
+        model = keras.Model(inputs, outputs)
+        model.compile(
+            optimizer=keras.optimizers.Adam(learning_rate=self.learning_rate),
+            loss="mse",
+        )
+        return model
+
+    # -------------------------------------------------------------- data prep
+    def _to_sequences(self, X: np.ndarray, y: np.ndarray):
+        """Sliding-window sequences for LSTM/GRU (3D input)."""
+        if X.shape[0] < self.sequence_length:
+            raise DataPrepError(
+                f"Model '{self.model_id}' needs at least "
+                f"{self.sequence_length} rows to form sequences, "
+                f"got {X.shape[0]}."
+            )
+        n_seq = X.shape[0] - self.sequence_length + 1
+        X_seq = np.stack(
+            [X[i : i + self.sequence_length] for i in range(n_seq)], axis=0
+        )
+        y_seq = y[self.sequence_length - 1 : self.sequence_length - 1 + n_seq]
+        return X_seq, y_seq
+
+    # ------------------------------------------------------------------- train
     def train(
         self,
         X: np.ndarray,
@@ -1400,56 +1485,178 @@ class TensorFlowModelBase(BaseAIModel):
         X_test: np.ndarray | None = None,
         y_test: np.ndarray | None = None,
     ) -> TrainingMetadata:
-        """Training interface definition.
-
-        Raises DataPrepError because TensorFlow is not available.
-        """
+        self._set_seeds()
         self._check_tensorflow()
-        raise DataPrepError(
-            f"Model '{self.model_id}' cannot be trained without TensorFlow."
-        )
+        self._feature_names = list(feature_names)
+        self._target_name = target_name
+        self._scaler = StandardScaler()
+        X_scaled = self._scaler.fit_transform(X)
+        self._n_features = int(X.shape[1])
 
+        if self.model_id == "AI-009":
+            # CNN: 2D image-like input (samples, features, 1)
+            X_train = X_scaled[..., np.newaxis]
+            y_train = y
+        else:
+            # LSTM/GRU: 3D input (samples, sequence_length, features)
+            X_train, y_train = self._to_sequences(X_scaled, y)
+
+        self._model = self._build_model(self._n_features, self._n_outputs)
+        self._model.fit(
+            X_train,
+            y_train,
+            epochs=self.epochs,
+            batch_size=self.batch_size,
+            verbose=0,
+        )
+        self._is_fitted = True
+        self._training_status = TrainingStatus.TRAINED
+
+        self._training_metadata = TrainingMetadata(
+            model_id=self.model_id,
+            model_name=self.spec.name,
+            category=self.spec.category.value,
+            framework=self.spec.framework.value,
+            training_status=TrainingStatus.TRAINED,
+            trained_at=datetime.utcnow().isoformat(),
+            random_seed=self.random_seed,
+            n_training_samples=len(X),
+            n_validation_samples=0,
+            n_test_samples=0,
+            n_features=int(X.shape[1]),
+            feature_names=list(feature_names),
+            target_name=target_name,
+            split_method=self.data_spec.train_test_split_method,
+            hyperparameters={
+                "sequence_length": self.sequence_length,
+                "hidden_units": self.hidden_units,
+                "learning_rate": self.learning_rate,
+                "epochs": self.epochs,
+                "batch_size": self.batch_size,
+            },
+            training_metrics={},
+            validation_metrics={},
+            test_metrics={},
+            data_sources=[f.source for f in self.data_spec.features],
+            data_requirements_met=True,
+            is_trained=True,
+        )
+        return self._training_metadata
+
+    # ------------------------------------------------------------------ predict
     def predict(self, X: np.ndarray) -> ModelResult:
-        """Prediction interface definition.
-
-        Raises DataPrepError because TensorFlow is not available.
-        """
-        self._check_tensorflow()
-        raise DataPrepError(
-            f"Model '{self.model_id}' cannot predict without TensorFlow."
+        if not self.is_trained:
+            raise DataPrepError(
+                f"Model '{self.model_id}' is not trained. "
+                f"Call train() before predict()."
+            )
+        self._validate_features(X)
+        X_scaled = self._scaler.transform(X)
+        if self.model_id == "AI-009":
+            X_in = X_scaled[..., np.newaxis]
+        else:
+            n_seq = X_scaled.shape[0] - self.sequence_length + 1
+            if n_seq < 1:
+                raise DataPrepError(
+                    f"Model '{self.model_id}' needs at least "
+                    f"{self.sequence_length} rows to predict."
+                )
+            X_in = np.stack(
+                [X_scaled[i : i + self.sequence_length] for i in range(n_seq)],
+                axis=0,
+            )
+        predictions = np.asarray(self._model.predict(X_in, verbose=0)).reshape(-1)
+        return ModelResult(
+            model_id=self.model_id,
+            model_name=self.spec.name,
+            predictions=predictions,
+            is_trained=True,
+            is_simulated=False,
         )
 
+    # ------------------------------------------------------------------- evaluate
     def evaluate(self, X: np.ndarray, y: np.ndarray) -> dict[str, float]:
-        """Evaluation interface definition.
+        """Evaluate on (X, y) returning regression metrics.
 
-        Raises DataPrepError because TensorFlow is not available.
+        Sequence models (LSTM/GRU) emit one prediction per window, so the tail
+        of ``y`` (aligned with the predicted windows) is compared.
         """
-        self._check_tensorflow()
-        raise DataPrepError(
-            f"Model '{self.model_id}' cannot evaluate without TensorFlow."
-        )
+        result = self.predict(X)
+        y_pred = np.asarray(result.predictions).reshape(-1)
+        y_true = np.asarray(y).reshape(-1)
+        n = min(len(y_true), len(y_pred))
+        y_true = y_true[-n:]
+        y_pred = y_pred[:n]
+        return {
+            "mse": float(mean_squared_error(y_true, y_pred)),
+            "rmse": float(np.sqrt(mean_squared_error(y_true, y_pred))),
+            "mae": float(mean_absolute_error(y_true, y_pred)),
+            "r2": float(r2_score(y_true, y_pred)),
+        }
 
+    # ------------------------------------------------------------------- save
     def save(self, filepath: str | Path) -> None:
-        """Save interface definition. Raises if not trained."""
-        raise DataPrepError(
-            f"Model '{self.model_id}' is not trained. Cannot save."
-        )
+        """Persist the trained model via tf.train.Checkpoint + sidecar joblib.
 
-    def load(self, filepath: str | Path) -> None:
-        """Load interface definition."""
-        raise DataPrepError(
-            f"Model '{self.model_id}' cannot load without TensorFlow."
+        Keras 3's ``model.save()`` (.keras) does not serialize on this platform,
+        so weights are checkpointed and the scaler/metadata are stored in a
+        sidecar ``<filepath>.meta`` joblib file.
+        """
+        if not self.is_trained:
+            raise DataPrepError(
+                f"Model '{self.model_id}' is not trained. "
+                f"Cannot save untrained model."
+            )
+        import tensorflow as tf
+
+        self._checkpoint_prefix = tf.train.Checkpoint(model=self._model).save(
+            str(filepath)
         )
+        sidecar = {
+            "scaler": self._scaler,
+            "feature_names": self._feature_names,
+            "target_name": self._target_name,
+            "training_metadata": self._training_metadata,
+            "model_id": self.model_id,
+            "random_seed": self.random_seed,
+            "checkpoint_prefix": self._checkpoint_prefix,
+        }
+        joblib.dump(sidecar, str(filepath) + ".meta")
+
+    # ------------------------------------------------------------------- load
+    def load(self, filepath: str | Path) -> None:
+        """Restore a checkpointed model and its sidecar metadata."""
+        import tensorflow as tf
+        from tensorflow import keras
+
+        sidecar = joblib.load(str(filepath) + ".meta")
+        self._scaler = sidecar["scaler"]
+        self._feature_names = list(sidecar["feature_names"])
+        self._target_name = sidecar["target_name"]
+        self._training_metadata = sidecar.get("training_metadata")
+        self.random_seed = sidecar["random_seed"]
+        self._n_features = int(len(self._feature_names))
+        self._n_outputs = 1
+
+        self._model = self._build_model(self._n_features, self._n_outputs)
+        self._model.compile(
+            optimizer=keras.optimizers.Adam(learning_rate=self.learning_rate),
+            loss="mse",
+        )
+        tf.train.Checkpoint(model=self._model).restore(
+            sidecar["checkpoint_prefix"]
+        ).expect_partial().run_restore_ops()
+        self._is_fitted = True
+        self._training_status = TrainingStatus.TRAINED
+
 
 
 class XGBoostModelBase(BaseAIModel):
-    """Base class for XGBoost models (AI-004, AI-006).
+    """XGBoost models (AI-004 runoff, AI-006 recharge).
 
-    Provides the interface definition for XGBoost models. XGBoost is not
-    installed in this environment, so actual model execution is blocked.
-
-    To implement: install xgboost and extend this class with
-    xgboost.XGBRegressor / xgboost.XGBClassifier definitions.
+    Real implementations using ``xgboost.XGBRegressor``. Seeds are fixed via
+    ``random_state`` and single-threaded execution (``n_jobs=1``) so training
+    with the same seed produces identical outputs.
     """
 
     FRAMEWORK_REQUIRED = "xgboost"
@@ -1470,20 +1677,24 @@ class XGBoostModelBase(BaseAIModel):
         self.learning_rate = learning_rate
         self.subsample = subsample
         self.colsample_bytree = colsample_bytree
+        self._scaler: StandardScaler | None = None
+        self._feature_names: list[str] | None = None
+        self._target_name: str = ""
+        self._model: Any = None
 
+    # ---------------------------------------------------------------- framework
     def _check_xgboost(self) -> None:
-        """Check if XGBoost is available. Raises DataPrepError if not."""
         try:
             import xgboost  # noqa: F401
-        except ModuleNotFoundError:
+        except ModuleNotFoundError as exc:
             raise DataPrepError(
                 f"Model '{self.model_id}' ({self.spec.name}) requires "
                 f"XGBoost ({self.FRAMEWORK_REQUIRED}), which is not "
                 f"installed. Install xgboost to enable training and "
-                f"inference. Model architecture is defined but untrained "
-                f"per TD-008 (hyperparameters unresolved)."
-            )
+                f"inference."
+            ) from exc
 
+    # ------------------------------------------------------------------- train
     def train(
         self,
         X: np.ndarray,
@@ -1495,49 +1706,129 @@ class XGBoostModelBase(BaseAIModel):
         X_test: np.ndarray | None = None,
         y_test: np.ndarray | None = None,
     ) -> TrainingMetadata:
-        """Training interface definition.
-
-        Raises DataPrepError because XGBoost is not available.
-        """
         self._check_xgboost()
-        raise DataPrepError(
-            f"Model '{self.model_id}' cannot be trained without XGBoost."
-        )
+        import xgboost
 
+        self._feature_names = list(feature_names)
+        self._target_name = target_name
+        self._scaler = StandardScaler()
+        X_scaled = self._scaler.fit_transform(X)
+
+        self._model = xgboost.XGBRegressor(
+            n_estimators=self.n_estimators,
+            max_depth=self.max_depth,
+            learning_rate=self.learning_rate,
+            subsample=self.subsample,
+            colsample_bytree=self.colsample_bytree,
+            random_state=self.random_seed,
+            n_jobs=1,
+            verbosity=0,
+        )
+        self._model.fit(X_scaled, y)
+        self._is_fitted = True
+        self._training_status = TrainingStatus.TRAINED
+
+        self._training_metadata = TrainingMetadata(
+            model_id=self.model_id,
+            model_name=self.spec.name,
+            category=self.spec.category.value,
+            framework=self.spec.framework.value,
+            training_status=TrainingStatus.TRAINED,
+            trained_at=datetime.utcnow().isoformat(),
+            random_seed=self.random_seed,
+            n_training_samples=len(X),
+            n_validation_samples=0,
+            n_test_samples=0,
+            n_features=int(X.shape[1]),
+            feature_names=list(feature_names),
+            target_name=target_name,
+            split_method=self.data_spec.train_test_split_method,
+            hyperparameters={
+                "n_estimators": self.n_estimators,
+                "max_depth": self.max_depth,
+                "learning_rate": self.learning_rate,
+                "subsample": self.subsample,
+                "colsample_bytree": self.colsample_bytree,
+            },
+            training_metrics={},
+            validation_metrics={},
+            test_metrics={},
+            data_sources=[f.source for f in self.data_spec.features],
+            data_requirements_met=True,
+            is_trained=True,
+        )
+        return self._training_metadata
+
+    # ------------------------------------------------------------------ predict
     def predict(self, X: np.ndarray) -> ModelResult:
-        """Prediction interface definition.
-
-        Raises DataPrepError because XGBoost is not available.
-        """
-        self._check_xgboost()
-        raise DataPrepError(
-            f"Model '{self.model_id}' cannot predict without XGBoost."
+        if not self.is_trained:
+            raise DataPrepError(
+                f"Model '{self.model_id}' is not trained. "
+                f"Call train() before predict()."
+            )
+        self._validate_features(X)
+        X_scaled = self._scaler.transform(X)
+        predictions = np.asarray(self._model.predict(X_scaled)).reshape(-1)
+        return ModelResult(
+            model_id=self.model_id,
+            model_name=self.spec.name,
+            predictions=predictions,
+            is_trained=True,
+            is_simulated=False,
         )
 
+    # ------------------------------------------------------------------- evaluate
     def evaluate(self, X: np.ndarray, y: np.ndarray) -> dict[str, float]:
-        """Evaluation interface definition.
+        """Evaluate on (X, y) returning regression metrics."""
+        result = self.predict(X)
+        y_pred = np.asarray(result.predictions).reshape(-1)
+        y_true = np.asarray(y).reshape(-1)
+        n = min(len(y_true), len(y_pred))
+        y_true = y_true[-n:]
+        y_pred = y_pred[:n]
+        return {
+            "mse": float(mean_squared_error(y_true, y_pred)),
+            "rmse": float(np.sqrt(mean_squared_error(y_true, y_pred))),
+            "mae": float(mean_absolute_error(y_true, y_pred)),
+            "r2": float(r2_score(y_true, y_pred)),
+        }
 
-        Raises DataPrepError because XGBoost is not available.
-        """
-        self._check_xgboost()
-        raise DataPrepError(
-            f"Model '{self.model_id}' cannot evaluate without XGBoost."
-        )
-
+    # ------------------------------------------------------------------- save
     def save(self, filepath: str | Path) -> None:
-        """Save interface definition. Raises if not trained."""
-        raise DataPrepError(
-            f"Model '{self.model_id}' is not trained. Cannot save."
-        )
+        if not self.is_trained:
+            raise DataPrepError(
+                f"Model '{self.model_id}' is not trained. "
+                f"Cannot save untrained model."
+            )
+        self._model.save_model(str(filepath))
+        sidecar = {
+            "scaler": self._scaler,
+            "feature_names": self._feature_names,
+            "target_name": self._target_name,
+            "training_metadata": self._training_metadata,
+            "model_id": self.model_id,
+            "random_seed": self.random_seed,
+        }
+        joblib.dump(sidecar, str(filepath) + ".meta")
 
+    # ------------------------------------------------------------------- load
     def load(self, filepath: str | Path) -> None:
-        """Load interface definition."""
-        raise DataPrepError(
-            f"Model '{self.model_id}' cannot load without XGBoost."
-        )
+        import xgboost
+
+        sidecar = joblib.load(str(filepath) + ".meta")
+        self._scaler = sidecar["scaler"]
+        self._feature_names = list(sidecar["feature_names"])
+        self._target_name = sidecar["target_name"]
+        self._training_metadata = sidecar.get("training_metadata")
+        self.random_seed = sidecar["random_seed"]
+
+        self._model = xgboost.XGBRegressor()
+        self._model.load_model(str(filepath))
+        self._is_fitted = True
+        self._training_status = TrainingStatus.TRAINED
 
 
-# ---------------------------------------------------------------------------
+
 # Model factory
 # ---------------------------------------------------------------------------
 
@@ -1655,34 +1946,16 @@ def get_available_models() -> dict[str, dict[str, Any]]:
     -------
     dict
         Model ID to status information including implementation readiness.
+        A model is "implementation_ready" when its class can be instantiated
+        (i.e. any required framework is installed). Readiness does not imply
+        the model has been trained on real data.
     """
     status: dict[str, dict[str, Any]] = {}
     for mid, spec in AI_MODEL_REGISTRY.items():
+        is_blocked = False
+        blocker: str | None = None
         try:
-            model = create_model(mid)
-            # Check if training would work (framework-dependent models blocked)
-            try:
-                # Try to determine if model can train without actually training
-                is_blocked = isinstance(
-                    model, (TensorFlowModelBase, XGBoostModelBase)
-                )
-                blocker = None
-                if is_blocked:
-                    # Try a minimal train to confirm the blocker
-                    import numpy as _np
-                    X = _np.random.default_rng(42).normal(size=(5, 3))
-                    y = _np.random.default_rng(42).normal(size=5)
-                    try:
-                        model.train(
-                            X=X, y=y,
-                            feature_names=["f1", "f2", "f3"],
-                            target_name="t",
-                        )
-                    except DataPrepError as e:
-                        blocker = str(e)
-            except DataPrepError as e:
-                is_blocked = True
-                blocker = str(e)
+            create_model(mid)
         except DataPrepError as e:
             is_blocked = True
             blocker = str(e)

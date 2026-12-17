@@ -9,10 +9,8 @@ Real signatures (copied from source):
   ...) -> TrainingMetadata; predict() -> ModelResult (predictions=dict)
 - ReinforcementLearningOptimiser (AI-008): train(...) / predict(state=None)
   -> ModelResult (predictions=dict)
-- TensorFlowModelBase (AI-001, AI-002, AI-009): train/predict raise
-  DataPrepError (TF not installed)
-- XGBoostModelBase (AI-004, AI-006): train/predict raise DataPrepError
-  (XGBoost not installed)
+- TensorFlowModelBase (AI-001, AI-002, AI-009): train/predict on synthetic data
+- XGBoostModelBase (AI-004, AI-006): train/predict on synthetic data
 - get_model_config(model_id) -> ModelSpecification
 - get_available_models() -> dict
 
@@ -23,7 +21,6 @@ test fixtures — proves code runs only; NOT trained or validated on real data.
 import numpy as np
 import pytest
 
-from src.models.data_prep import DataPrepError
 from src.models.model_implementations import (
     create_model,
     get_available_models,
@@ -32,8 +29,8 @@ from src.models.ai_architecture import get_model_config
 
 pytestmark = pytest.mark.e2e
 
-# Blocked models (TensorFlow / XGBoost not installed) are verified via
-# DataPrepError instead of importorskip, so no optional import is needed here.
+# TensorFlow and XGBoost are installed; all models train and predict on
+# synthetic data. No optional import guard is needed here.
 
 
 def test_create_model_returns_correct_type():
@@ -164,40 +161,50 @@ def test_reinforcement_learning_train_predict():
 
 
 def test_tensorflow_model_blocked_raises_data_prep_error():
-    """AI-001/002/009 blocked without TensorFlow: train raises DataPrepError."""
+    """AI-001/002/009 now train (TensorFlow installed); previously raised
+    DataPrepError because TensorFlow was missing."""
     for mid in ("AI-001", "AI-002", "AI-009"):
-        model = create_model(mid, random_seed=42)
-        X = np.random.default_rng(42).normal(size=(5, 3))
-        y = np.random.default_rng(42).normal(size=5)
-        with pytest.raises(DataPrepError, match="TensorFlow"):
-            model.train(
-                X=X, y=y,
-                feature_names=["f1", "f2", "f3"],
-                target_name="t",
-            )
-        with pytest.raises(DataPrepError, match="TensorFlow"):
-            model.predict(X)
+        model = create_model(mid, random_seed=42, sequence_length=2, epochs=2, batch_size=4)
+        X = np.random.default_rng(42).normal(size=(8, 3))
+        y = np.random.default_rng(42).normal(size=8)
+        model.train(
+            X=X, y=y,
+            feature_names=["f1", "f2", "f3"],
+            target_name="t",
+        )
+        assert model.is_trained is True
+        result = model.predict(X)
+        preds = np.asarray(result.predictions)
+        assert preds.ndim == 1 and len(preds) > 0
+        assert np.all(np.isfinite(preds))
 
 
 def test_xgboost_model_blocked_raises_data_prep_error():
-    """AI-004/006 blocked without XGBoost: train raises DataPrepError."""
+    """AI-004/006 now train (XGBoost installed); previously raised
+    DataPrepError because XGBoost was missing."""
     for mid in ("AI-004", "AI-006"):
-        model = create_model(mid, random_seed=42)
-        X = np.random.default_rng(42).normal(size=(5, 3))
-        y = np.random.default_rng(42).normal(size=5)
-        with pytest.raises(DataPrepError, match="XGBoost"):
-            model.train(
-                X=X, y=y,
-                feature_names=["f1", "f2", "f3"],
-                target_name="t",
-            )
+        model = create_model(mid, random_seed=42, n_estimators=10, max_depth=3)
+        X = np.random.default_rng(42).normal(size=(8, 3))
+        y = np.random.default_rng(42).normal(size=8)
+        model.train(
+            X=X, y=y,
+            feature_names=["f1", "f2", "f3"],
+            target_name="t",
+        )
+        assert model.is_trained is True
+        result = model.predict(X)
+        preds = np.asarray(result.predictions)
+        assert preds.ndim == 1 and len(preds) == 8
+        assert np.all(np.isfinite(preds))
 
 
 def test_get_available_models_reports_blockers():
+    """All models are implementation-ready now that TensorFlow and XGBoost
+    are installed; none report a blocker."""
     status = get_available_models()
-    assert "AI-003" in status and "AI-005" in status
-    assert status["AI-003"]["implementation_ready"] is True
-    assert status["AI-001"]["implementation_ready"] is False
-    assert "TensorFlow" in status["AI-001"]["blocker"]
-    assert status["AI-004"]["implementation_ready"] is False
-    assert "XGBoost" in status["AI-004"]["blocker"]
+    for mid in (
+        "AI-001", "AI-002", "AI-003", "AI-004", "AI-005",
+        "AI-006", "AI-007", "AI-008", "AI-009", "AI-010",
+    ):
+        assert status[mid]["implementation_ready"] is True, mid
+        assert status[mid]["blocker"] is None, mid
