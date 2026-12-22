@@ -228,44 +228,6 @@ docker compose up -d
 
 The dashboard will be available at `http://localhost:8501`.
 
-### Data Sources
-
-Six original sources from the proposal (all access methods unverified — see `docs/data_sources.md`):
-
-1. **IMD** — Rainfall (CSV)
-2. **NASA POWER** — Evapotranspiration (CSV, GeoTIFF)
-3. **NBSS&LUP (ICAR)** — Soil type & infiltration (Shapefile)
-4. **Bhuvan NRSC** — Land use & vegetation (GeoTIFF)
-5. **SRTM DEM** — Elevation & slope (GeoTIFF)
-6. **CGWB** — Groundwater levels (CSV)
-7. **India Water Portal** — Administrative & hydrological units (Shapefile, GeoJSON)
-
-No genuine data is downloaded or included in the repository. Data source access must be configured separately via `.env` with appropriate credentials.
-
-### Development Stages
-
-The implementation is divided into five stages (see `docs/implementation_plan.md`):
-
-| Stage | Objective |
-|-------|-----------|
-| STAGE 1 | Data acquisition and preprocessing |
-| STAGE 2 | Ontology and knowledge representation |
-| STAGE 3 | AI modelling and water-harvesting simulation |
-| STAGE 4 | Visualization, deployment and decision support |
-| STAGE 5 | Validation, testing and final delivery |
-
-No stage should begin until the previous stage's completion criteria are met.
-
-## Development Rules
-
-See `.github/copilot-instructions.md` for 15 permanent development rules, including:
-1. The original research proposal is the authoritative specification
-2. Never fabricate datasets, measurements, or model results
-3. Never substitute synthetic observations for genuine measurements
-4. Record the CRS for all spatial outputs
-5. Keep raw data unchanged; separate raw/processed/generated datasets
-6. Implement automated tests for calculations and data processing
-7. Document every model's inputs, outputs, and evaluation metrics
 
 ## Running Tests
 
