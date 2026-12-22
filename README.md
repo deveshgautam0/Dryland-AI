@@ -125,21 +125,6 @@ The implementation is divided into five stages (see `docs/implementation_plan.md
 
 No stage should begin until the previous stage's completion criteria are met.
 
-## Unresolved Technical Questions
-
-See `docs/technical_decisions.md` for 12 unresolved technical questions, including:
-- Watershed selection (TD-001)
-- Rainfall data years (TD-002)
-- CGWB groundwater observations (TD-003)
-- Spatial resolutions (TD-004)
-- AGRIF ontology selection (TD-005)
-- WaterML version (TD-006)
-- Jena vs RDF4J (TD-007)
-- Model architectures and hyperparameters (TD-008)
-- Hydrological equations (TD-009)
-- Validation data availability (TD-010)
-- Dashboard technology (TD-011)
-- 3D visualization technology (TD-012)
 
 ## Development Rules
 
@@ -234,6 +219,22 @@ The dashboard will be available at `http://localhost:8501`.
 ```bash
 pytest tests/
 ```
+
+## Unresolved Technical Questions
+
+See `docs/technical_decisions.md` for 12 unresolved technical questions, including:
+- Watershed selection (TD-001)
+- Rainfall data years (TD-002)
+- CGWB groundwater observations (TD-003)
+- Spatial resolutions (TD-004)
+- AGRIF ontology selection (TD-005)
+- WaterML version (TD-006)
+- Jena vs RDF4J (TD-007)
+- Model architectures and hyperparameters (TD-008)
+- Hydrological equations (TD-009)
+- Validation data availability (TD-010)
+- Dashboard technology (TD-011)
+- 3D visualization technology (TD-012)
 
 ## Deployment Status
 
