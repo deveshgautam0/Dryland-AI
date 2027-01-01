@@ -459,6 +459,10 @@ class GeospatialVisualizer:
         if filename is None:
             timestamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
             filename = f"geospatial_map_{timestamp}.png"
+        elif Path(filename).suffix == "":
+            # Ensure a valid image extension so downstream consumers
+            # (st.image, download buttons) treat the file as an image.
+            filename = f"{filename}.png"
         out_path = self.output_dir / filename
         fig.savefig(out_path, dpi=config.dpi, bbox_inches="tight")
         plt.close(fig)
@@ -595,8 +599,9 @@ class GeospatialVisualizer:
                 label=layer.name,
             )
         if layer.layer_type == LayerType.RASTER:
+            cmap = plt.get_cmap(layer.cmap or "viridis")
             return mpatches.Patch(
-                facecolor=plt.cm.get_cmap(layer.cmap or "viridis")(0.5),
+                facecolor=cmap(0.5),
                 edgecolor="none",
                 label=layer.name,
             )

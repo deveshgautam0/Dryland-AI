@@ -133,7 +133,7 @@ def render() -> None:
     col1, col2 = st.columns(2)
     with col1:
         if st.button("Select This Study Area", type="primary"):
-            st.session_state["study_area"] = selected_area
+            st.session_state["study_area"] = {**selected_area, "catchment_area_m2": selected_area["catchment_area_km2"] * 1e6}
             st.session_state["study_area_name"] = (
                 selected_name
                 if selected_name in study_areas
