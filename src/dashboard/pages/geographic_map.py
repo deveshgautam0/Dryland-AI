@@ -142,6 +142,16 @@ def _make_structure_gdfs() -> tuple[gpd.GeoDataFrame, gpd.GeoDataFrame]:
     return cd_gdf, fp_gdf
 
 
+def _section_hint(section_title: str) -> str:
+    hints = {
+        "Water-Harvesting Structures": "add a structure on the 'Structures' page and rerun the simulation, then return here.",
+        "Study Area & Watershed": "the study area geometry could not be built.",
+        "Environmental Layers (Rainfall, Elevation, Groundwater)": "no environmental layers are available for this selection.",
+        "Complete Map (All Layers)": "no layers are available.",
+    }
+    return hints.get(section_title, "no layers are available for this selection.")
+
+
 def _render_map_section(
     viz: GeospatialVisualizer,
     exporter: MapExporter,
@@ -153,7 +163,10 @@ def _render_map_section(
     st.subheader(section_title)
 
     if not layer_names:
-        st.warning("No layers available for this section.")
+        st.info(
+            f"No layers to render for this section yet. "
+            f"{_section_hint(section_title)}"
+        )
         return
 
     try:
@@ -365,7 +378,7 @@ def render() -> None:
         viz,
         exporter,
         "Water-Harvesting Structures",
-        ["Check Dams", "Farm Ponds"],
+        [n for n in ("Check Dams", "Farm Ponds") if n in viz._layers and viz._layers[n].visible],
         "structures",
     )
 

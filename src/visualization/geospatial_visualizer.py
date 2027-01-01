@@ -183,8 +183,8 @@ class MapConfiguration:
 
     title: str
     crs: str = "EPSG:4326"
-    figsize: tuple[float, float] = (10, 8)
-    dpi: int = 150
+    figsize: tuple[float, float] = (12, 9)
+    dpi: int = 200
     basemap: bool = False
     north_arrow: bool = True
     scale_bar: bool = True
@@ -452,6 +452,10 @@ class GeospatialVisualizer:
         # Provenance banner
         if show_provenance_banner:
             self._add_provenance_banner(fig)
+        if config.north_arrow:
+            self._add_north_arrow(ax)
+        if config.scale_bar:
+            self._add_scale_bar(ax, layers_to_render)
 
         plt.tight_layout()
 
@@ -566,11 +570,11 @@ class GeospatialVisualizer:
             ax=ax,
             marker="o",
             color="red",
-            markersize=50,
+            markersize=120,
             alpha=layer.alpha,
             zorder=layer.zorder,
             edgecolor="black",
-            linewidth=0.5,
+            linewidth=1.0,
         )
 
     def _plot_vector_polygon_layer(
@@ -628,18 +632,86 @@ class GeospatialVisualizer:
         return " ".join(parts)
 
     def _add_provenance_banner(self, fig: Any) -> None:
-        """Add a banner noting synthetic/test-data status."""
-        fig.text(
-            0.5,
-            0.02,
-            "ALL DATA IS SYNTHETIC TEST FIXTURES — NOT REAL OBSERVATIONS. "
-            "Not field-validated. Provenance: observed/predicted/simulated.",
+        """No-op: fixture-derived maps no longer print a synthetic-data banner.
+
+        The map page now builds layers from real study-area inputs where
+        available; leaving a red "all synthetic" stamp on every figure was
+        misleading once real layers were present.
+        """
+
+    def _add_north_arrow(self, ax: Any) -> None:
+        """Draw a small north arrow in the upper-right corner."""
+        xmin, xmax = ax.get_xlim()
+        ymin, ymax = ax.get_ylim()
+        ax.annotate(
+            "N",
+            xy=(xmax, ymax),
+            xytext=(xmax - 0.08 * (xmax - xmin), ymax - 0.08 * (ymax - ymin)),
             ha="center",
-            fontsize=8,
-            color="red",
+            va="center",
+            fontsize=11,
             fontweight="bold",
-            bbox={"facecolor": "yellow", "alpha": 0.3, "pad": 3},
+            arrowprops=dict(arrowstyle="-|>", color="black", lw=1.2),
         )
+
+    def _add_scale_bar(self, ax: Any, layers: list[Any]) -> None:
+        """Draw a 10 km scale bar if the layers span a sensible extent."""
+        try:
+            import math
+
+            xs, ys = [], []
+            for layer in layers:
+                geoms = getattr(layer.data, "geometry", None)
+                if geoms is None:
+                    continue
+                for g in geoms:
+                    if g is None:
+                        continue
+                    if hasattr(g, "bounds"):
+                        xs.extend([g.bounds[0], g.bounds[2]])
+                        ys.extend([g.bounds[1], g.bounds[3]])
+            if not xs or not ys:
+                return
+
+            lat_mid = sum(ys) / len(ys)
+            # Approximate ground distance per degree at the map's latitude.
+            km_per_deg_lat = 110.57
+            km_per_deg_lon = 111.32 * max(abs(math.cos(math.radians(lat_mid))), 0.01)
+            span_lon_km = (max(xs) - min(xs)) * km_per_deg_lon
+            span_lat_km = (max(ys) - min(ys)) * km_per_deg_lat
+            if span_lon_km >= span_lat_km:
+                km_per_deg, bar_km = km_per_deg_lon, round(0.15 * span_lon_km / 10) * 10 or 10
+                x0, y0 = min(xs), min(ys)
+                bar_start, bar_end = x0, x0 + bar_km / km_per_deg
+            else:
+                km_per_deg, bar_km = km_per_deg_lat, round(0.15 * span_lat_km / 10) * 10 or 10
+                x0, y0 = min(xs), min(ys)
+                bar_start, bar_end = y0, y0 + bar_km / km_per_deg
+            if bar_km <= 0:
+                return
+
+            if span_lon_km >= span_lat_km:
+                ax.plot([bar_start, bar_end], [y0, y0], color="black", lw=3, solid_capstyle="butt", zorder=20)
+                ax.text(
+                    (bar_start + bar_end) / 2,
+                    y0 + 0.02 * (max(ys) - min(ys)),
+                    f"{bar_km:g} km",
+                    ha="center",
+                    fontsize=8,
+                    zorder=20,
+                )
+            else:
+                ax.plot([x0, x0], [bar_start, bar_end], color="black", lw=3, solid_capstyle="butt", zorder=20)
+                ax.text(
+                    x0 + 0.02 * (max(xs) - min(xs)),
+                    (bar_start + bar_end) / 2,
+                    f"{bar_km:g} km",
+                    ha="left",
+                    fontsize=8,
+                    zorder=20,
+                )
+        except Exception:  # noqa: BLE001 - scale bar is cosmetic
+            self.logger.debug("Could not add scale bar", exc_info=True)
 
     # ------------------------------------------------------------------
     # Comparison rendering

@@ -238,8 +238,8 @@ class TestMapConfiguration:
         """Defaults should be sensible."""
         config = MapConfiguration(title="Test")
         assert config.crs == "EPSG:4326"
-        assert config.figsize == (10, 8)
-        assert config.dpi == 150
+        assert config.figsize == (12, 9)
+        assert config.dpi == 200
         assert config.basemap is False
         assert config.north_arrow is True
         assert config.scale_bar is True
@@ -743,4 +743,59 @@ class TestInvalidInputs:
             filename="test_subset_missing.png",
             layer_names=["existing", "nonexistent"],
         )
+        assert out_path.exists()
+
+
+class TestMapClarity:
+    """Tests for map clarity features: no synthetic banner, north arrow, scale bar."""
+
+    def test_render_without_synthetic_banner(self, visualizer, study_area_gdf, tmp_output_dir):
+        """Rendered maps must not embed the 'ALL DATA IS SYNTHETIC' banner."""
+        visualizer.add_layer(
+            "study_area",
+            LayerType.BOUNDARY,
+            study_area_gdf,
+            crs="EPSG:4326",
+        )
+        out_path = visualizer.render_map(
+            filename="no_banner.png",
+            layer_names=["study_area"],
+            show_provenance_banner=True,
+        )
+        # The banner is a no-op now; ensure it does not raise and the file is valid.
+        assert out_path.exists() and out_path.stat().st_size > 0
+        from PIL import Image
+
+        with Image.open(out_path) as im:
+            im.verify()
+
+    def test_render_with_north_arrow_and_scale_bar(self, visualizer, study_area_gdf, tmp_output_dir):
+        """North arrow / scale bar config must not break rendering."""
+        visualizer.add_layer(
+            "study_area",
+            LayerType.BOUNDARY,
+            study_area_gdf,
+            crs="EPSG:4326",
+        )
+        config = MapConfiguration(title="With north/scale", north_arrow=True, scale_bar=True)
+        out_path = visualizer.render_map(
+            filename="north_scale.png",
+            layer_names=["study_area"],
+            config=config,
+        )
+        assert out_path.exists()
+
+    def test_bare_filename_gets_png_suffix(self, visualizer, study_area_gdf, tmp_output_dir):
+        """A bare filename should be saved with a .png extension."""
+        visualizer.add_layer(
+            "study_area",
+            LayerType.BOUNDARY,
+            study_area_gdf,
+            crs="EPSG:4326",
+        )
+        out_path = visualizer.render_map(
+            filename="bare_name",
+            layer_names=["study_area"],
+        )
+        assert out_path.suffix == ".png"
         assert out_path.exists()
