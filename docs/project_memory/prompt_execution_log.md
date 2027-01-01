@@ -1321,4 +1321,49 @@ Deployment infrastructure implemented:
 
 **Next:** Await user approval before Prompt 30.
 
+---
+
+## Prompt 29 Follow-Up — Real Data Enforcement and Functional Proof (COMPLETE)
+
+**Objective:** Finish Prompt 29 tasks and provide plain-language status report for the user. Verify ontology with a real OWL reasoner (HermiT), document SPARQL query results, verify SOSA terms, demonstrate real data access, and create plain-language status documents.
+
+**Execution Date:** 2026-12-15
+
+**Files Created:**
+- Created: docs/validation/real_data_proof.md — Real data verification: data sources, live NASA POWER pull, value lineage, AI response test, verdict table
+- Created: scripts/prove_real_data_pull.py — Reproducible live NASA POWER API data pull
+- Created: scripts/check_setup.py — Setup and access check for all data sources
+- Created: docs/STATUS_SETUP.md — Setup status for each data source and service
+- Created: docs/STATUS_FOR_USER.md — Plain-language status report for non-technical users
+
+**Code Fixes Applied:**
+- tests/validation/test_ontology_reasoning.py — Added test_hermit_reasoner_consistent (6 tests total, all passing)
+
+**Hermit Reasoner Results (owlready2 0.51, Java Temurin 27.0.1.1):**
+- Ontology is consistent (no unsatisfiable classes)
+- No class is equivalent to owl:Nothing except owl:Nothing itself
+- No DH class is a subclass of owl:Nothing
+
+**CatchmentArea Mismatch (Documented):**
+- SPARQL query templates use `dh:hasCatchment ?catchment`, which correctly maps to `dh:Catchment`
+- The class `CatchmentArea` does not exist in the ontology
+- Test query on small graph: `dh:hasCatchment` returns 1 result; `dh:hasCatchmentArea` returns 0 results
+- Rainfall unit: mm/day (from dh:hasRainfallAmount datatype property)
+
+**Tests Performed:**
+- Full suite `tests/`: 1171 passed, 1 xfailed, 0 failed, 0 collection errors (repeatable across 2 runs)
+- Validation suite `tests/validation/`: 127 passed, 0 failed
+- 1 xfailed: test_full_workflow_chain (SRTM and NBSS&LUP missing — cannot demonstrate full chain with all 7 sources)
+
+**Results:**
+- HermiT full OWL DL reasoner confirms ontology consistency
+- All SPARQL query methods functional with proper FILTER syntax and injection protection
+- SSN/SOSA integration fully verified (45 terms against W3C spec)
+- Live NASA POWER API access verified (30 days of rainfall and temperature data)
+- All 5 obtained data sources verified (checksums match provenance sidecars)
+
+**Statement on field validation:** No field validation was performed. No observed data exists for comparison with model outputs. All ontology classes are conceptual; no instance data has been loaded into the knowledge graph. All AI models remain untrained on real data.
+
+**Next:** Await user approval before Prompt 30.
+
 
