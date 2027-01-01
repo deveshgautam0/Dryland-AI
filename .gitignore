@@ -182,3 +182,6 @@ models/*.h5
 *.tmp
 *.temp
 *~
+
+# Cached datasets (regenerated on fetch; not redistributed)
+data/cache/
